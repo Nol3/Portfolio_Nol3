@@ -1,20 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
-interface HeaderProps {
-  scrollProgress: number;
-}
-
-const NAV_ITEMS = [
-  { label: 'Sobre Mí', id: 'about' },
-  { label: 'Proyectos', id: 'projects' },
-  { label: 'Habilidades', id: 'skills' },
-];
-
-const Header = ({ scrollProgress }: HeaderProps) => {
+const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const { t, lang, setLang } = useLang();
+
+  const NAV_ITEMS = [
+    { label: t.header.about, id: 'about' },
+    { label: t.header.projects, id: 'projects' },
+    { label: t.header.skills, id: 'skills' },
+  ];
 
   useEffect(() => {
     const onScroll = () => {
@@ -82,8 +80,32 @@ const Header = ({ scrollProgress }: HeaderProps) => {
               onClick={() => scrollTo('contact')}
               className="ml-3 px-4 py-2 text-sm bg-blue-500 hover:bg-blue-400 active:bg-blue-600 text-white rounded-lg font-medium transition-all duration-200 shadow-lg shadow-blue-500/20"
             >
-              Contacto
+              {t.header.contact}
             </button>
+
+            {/* Language toggle */}
+            <div className="ml-2 flex items-center gap-1 p-1 bg-white/[0.04] border border-white/8 rounded-lg">
+              <button
+                onClick={() => setLang('es')}
+                aria-label="Cambiar a español"
+                aria-pressed={lang === 'es'}
+                className={`px-2 py-1 text-xs font-mono rounded-md transition-all duration-200 ${
+                  lang === 'es' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                ES
+              </button>
+              <button
+                onClick={() => setLang('en')}
+                aria-label="Switch to English"
+                aria-pressed={lang === 'en'}
+                className={`px-2 py-1 text-xs font-mono rounded-md transition-all duration-200 ${
+                  lang === 'en' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+            </div>
           </div>
 
           {/* Mobile toggle */}
@@ -99,7 +121,7 @@ const Header = ({ scrollProgress }: HeaderProps) => {
         {/* Mobile nav */}
         {mobileOpen && (
           <div className="md:hidden mt-3 py-3 border-t border-white/[0.06] flex flex-col gap-0.5">
-            {[...NAV_ITEMS, { label: 'Contacto', id: 'contact' }].map(({ label, id }) => (
+            {[...NAV_ITEMS, { label: t.header.contact, id: 'contact' }].map(({ label, id }) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
@@ -112,6 +134,28 @@ const Header = ({ scrollProgress }: HeaderProps) => {
                 {label}
               </button>
             ))}
+            <div className="flex items-center gap-1 px-4 pt-3">
+              <button
+                onClick={() => { setLang('es'); setMobileOpen(false); }}
+                aria-label="Cambiar a español"
+                aria-pressed={lang === 'es'}
+                className={`px-2.5 py-1.5 text-xs font-mono rounded-md transition-all duration-200 ${
+                  lang === 'es' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                ES
+              </button>
+              <button
+                onClick={() => { setLang('en'); setMobileOpen(false); }}
+                aria-label="Switch to English"
+                aria-pressed={lang === 'en'}
+                className={`px-2.5 py-1.5 text-xs font-mono rounded-md transition-all duration-200 ${
+                  lang === 'en' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+            </div>
           </div>
         )}
       </nav>

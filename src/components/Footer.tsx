@@ -1,8 +1,10 @@
 import React from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
+import { useLang } from '../i18n/LanguageContext';
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  const { t } = useLang();
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -25,20 +27,19 @@ const Footer = () => {
           </button>
 
           {/* Nav links */}
-          <div className="flex items-center gap-5 text-sm text-slate-500">
-            {['about', 'projects', 'skills', 'contact'].map((id) => (
+          <div className="flex items-center gap-5 text-sm text-slate-400">
+            {[
+              { id: 'about', label: t.header.about },
+              { id: 'projects', label: t.header.projects },
+              { id: 'skills', label: t.header.skills },
+              { id: 'contact', label: t.header.contact },
+            ].map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
-                className="hover:text-slate-300 transition-colors duration-200 capitalize"
+                className="hover:text-slate-300 transition-colors duration-200"
               >
-                {id === 'about'
-                  ? 'Sobre mí'
-                  : id === 'projects'
-                  ? 'Proyectos'
-                  : id === 'skills'
-                  ? 'Habilidades'
-                  : 'Contacto'}
+                {label}
               </button>
             ))}
           </div>
@@ -49,7 +50,7 @@ const Footer = () => {
               href="https://github.com/Nol3"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-slate-300 rounded-lg hover:bg-white/5 transition-all duration-200"
+              className="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-300 rounded-lg hover:bg-white/5 transition-all duration-200"
               aria-label="GitHub"
             >
               <Github size={15} />
@@ -58,14 +59,14 @@ const Footer = () => {
               href="https://www.linkedin.com/in/alejandro-cardenas-parejo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-slate-300 rounded-lg hover:bg-white/5 transition-all duration-200"
+              className="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-300 rounded-lg hover:bg-white/5 transition-all duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin size={15} />
             </a>
             <a
               href="mailto:alejandrocp.dev@gmail.com"
-              className="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-slate-300 rounded-lg hover:bg-white/5 transition-all duration-200"
+              className="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-300 rounded-lg hover:bg-white/5 transition-all duration-200"
               aria-label="Email"
             >
               <Mail size={15} />
@@ -75,8 +76,8 @@ const Footer = () => {
 
         {/* Bottom line */}
         <div className="mt-8 pt-6 border-t border-white/[0.04] text-center">
-          <p className="text-slate-600 text-xs font-mono">
-            © {year} Alejandro Cárdenas — Construido con React + TypeScript + Tailwind
+          <p className="text-slate-400 text-xs font-mono">
+            © {year} Alejandro Cárdenas — {t.footer.built}
           </p>
         </div>
       </div>

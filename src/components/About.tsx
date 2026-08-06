@@ -1,46 +1,17 @@
 import React from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useLang } from '../i18n/LanguageContext';
 
-const TIMELINE = [
-  {
-    year: '2021',
-    title: 'Inicio en programación',
-    desc: 'Primeros proyectos con HTML, CSS y JavaScript. Fundamentos de lógica y resolución de problemas.',
-    side: 'blue' as const,
-  },
-  {
-    year: '2022',
-    title: '42 Málaga',
-    desc: 'Programación de sistemas en C y C++, redes TCP/IP, administración de sistemas Linux, algoritmos y estructuras de datos.',
-    side: 'cyan' as const,
-  },
-  {
-    year: '2023',
-    title: 'Full Stack Development',
-    desc: 'Especialización en React, Node.js, TypeScript y FastAPI. Primeras aplicaciones full stack en producción.',
-    side: 'blue' as const,
-  },
-  {
-    year: '2024–Hoy',
-    title: 'Proyectos profesionales',
-    desc: 'Desarrollo de productos completos con Docker, despliegue en Vercel, integración de APIs e IA generativa.',
-    side: 'cyan' as const,
-  },
-];
+interface TimelineItem {
+  year: string;
+  title: string;
+  desc: string;
+  side: 'blue' | 'cyan';
+  link?: string;
+}
 
-const STACK = [
-  'JavaScript', 'TypeScript', 'React', 'Node.js', 'FastAPI',
-  'C', 'C++', 'SQL', 'MongoDB', 'Docker', 'Linux', 'Git',
-];
-
-const STATS = [
-  { value: '20+', label: 'Proyectos' },
-  { value: '3+', label: 'Años exp.' },
-  { value: '10+', label: 'Certificaciones' },
-  { value: '10+', label: 'Colaboraciones' },
-];
-
-const About = () => {
+const SIDES: TimelineItem['side'][] = ['blue', 'cyan', 'blue', 'cyan', 'blue'];const About = () => {
+  const { t } = useLang();
   const { ref: titleRef, visible: titleVisible } = useScrollReveal();
   const { ref: leftRef, visible: leftVisible } = useScrollReveal(0.1);
   const { ref: rightRef, visible: rightVisible } = useScrollReveal(0.1);
@@ -57,9 +28,9 @@ const About = () => {
           className={`reveal ${titleVisible ? 'visible' : ''} mb-16`}
         >
           <p className="text-blue-400 font-mono text-xs mb-3 tracking-[0.2em] uppercase">
-            01 — Sobre mí
+            {t.about.section}
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">¿Quién soy?</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white">{t.about.title}</h2>
           <span className="title-accent" />
         </div>
 
@@ -72,29 +43,39 @@ const About = () => {
             style={{ transitionDelay: '80ms' }}
           >
             <p className="text-slate-300 text-base md:text-lg leading-relaxed">
-              Soy un desarrollador full stack con más de 3 años de experiencia construyendo
-              productos digitales. Me formé en{' '}
-              <strong className="text-white font-semibold">42 Málaga</strong>, donde desarrollé
-              una base sólida en programación de sistemas, algoritmos, redes y administración
-              de infraestructura.
+              {t.about.p1}
             </p>
             <p className="text-slate-400 leading-relaxed">
-              Esa formación de bajo nivel diferencia mi perspectiva: entiendo lo que ocurre
-              debajo del framework. Trabajo con el stack moderno de JavaScript y Python, pero
-              sin perder de vista el rendimiento y la arquitectura real del sistema.
+              {t.about.p2}
             </p>
             <p className="text-slate-400 leading-relaxed">
-              Me apasionan los proyectos con impacto real, los retos técnicos complejos y el
-              diseño de interfaces que realmente importan al usuario.
+              {t.about.p3}
             </p>
+
+            {/* 42 link */}
+            <div className="pt-2">
+              <a
+                href="https://profile.intra.42.fr/users/alcarden"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white/[0.04] hover:bg-white/[0.07] border border-white/8 hover:border-white/15 text-slate-400 hover:text-white rounded-lg text-sm transition-all duration-200"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                {t.about.profile42}
+              </a>
+            </div>
 
             {/* Stack chips */}
             <div className="pt-4">
-              <p className="text-slate-600 text-xs font-mono uppercase tracking-[0.15em] mb-3">
-                Stack principal
+              <p className="text-slate-400 text-xs font-mono uppercase tracking-[0.15em] mb-3">
+                {t.about.stackLabel}
               </p>
               <div className="flex flex-wrap gap-2">
-                {STACK.map((tech) => (
+                {t.about.stack.map((tech) => (
                   <span
                     key={tech}
                     className="px-3 py-1.5 bg-blue-500/[0.06] border border-blue-500/15 rounded-md text-sm text-blue-300/75 font-mono hover:border-blue-400/30 hover:text-blue-200 hover:bg-blue-500/10 transition-all duration-200 cursor-default"
@@ -112,8 +93,8 @@ const About = () => {
             className={`reveal-right ${rightVisible ? 'visible' : ''}`}
             style={{ transitionDelay: '160ms' }}
           >
-            <p className="text-slate-600 text-xs font-mono uppercase tracking-[0.15em] mb-7">
-              Trayectoria
+            <p className="text-slate-400 text-xs font-mono uppercase tracking-[0.15em] mb-7">
+              {t.about.journey}
             </p>
 
             <div className="relative">
@@ -121,7 +102,10 @@ const About = () => {
               <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/40 via-cyan-500/25 to-transparent" />
 
               <div className="space-y-5">
-                {TIMELINE.map(({ year, title, desc, side }) => (
+                {t.about.timeline.map((item, i) => {
+                  const side = SIDES[i % SIDES.length];
+                  const { year, title, desc, link } = item;
+                  return (
                   <div key={year} className="relative pl-9">
                     {/* Node */}
                     <div
@@ -148,9 +132,24 @@ const About = () => {
                         <span className="text-white text-sm font-semibold">{title}</span>
                       </div>
                       <p className="text-slate-400 text-sm leading-relaxed">{desc}</p>
+                      {link && (
+                        <a
+                          href={link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 mt-3 text-xs font-mono text-blue-400 hover:text-blue-300 transition-colors duration-200"
+                        >
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7" />
+                            <path d="M8 7h9v9" />
+                          </svg>
+                          {t.about.viewCertificate}
+                        </a>
+                      )}
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -163,13 +162,55 @@ const About = () => {
           style={{ transitionDelay: '100ms' }}
         >
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/[0.06] border border-white/[0.06] rounded-2xl overflow-hidden">
-            {STATS.map(({ value, label }) => (
+            {t.about.stats.map(({ value, label, link }) => (
               <div
                 key={label}
                 className="bg-[#050a18] hover:bg-white/[0.02] p-6 md:p-8 text-center transition-colors duration-300"
               >
-                <div className="text-3xl md:text-4xl font-bold text-gradient mb-1.5">{value}</div>
-                <div className="text-slate-500 text-sm">{label}</div>
+                {link ? (
+                  <a href={link} target="_blank" rel="noopener noreferrer" className="block">
+                    <div className="text-3xl md:text-4xl font-bold text-gradient mb-1.5">{value}</div>
+                    <div className="text-slate-400 text-sm group-hover:text-slate-400 transition-colors duration-200">{label} ↗</div>
+                  </a>
+                ) : (
+                  <>
+                    <div className="text-3xl md:text-4xl font-bold text-gradient mb-1.5">{value}</div>
+                    <div className="text-slate-400 text-sm">{label}</div>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Certifications */}
+        <div className="mt-20">
+          <div className="flex items-center gap-4 mb-8">
+            <p className="text-slate-400 text-xs font-mono uppercase tracking-[0.2em] whitespace-nowrap">
+              {t.about.certificationsTitle}
+            </p>
+            <div className="flex-1 h-px bg-gradient-to-r from-white/8 to-transparent" />
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {t.about.certifications.map(({ year, name, org, link }) => (
+              <div key={`${year}-${name}`} className="card-glow rounded-xl p-5">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-xs font-mono font-medium text-cyan-400">{year}</span>
+                  <div className="w-px h-3 bg-white/10" />
+                  <span className="text-xs font-mono text-slate-400">{org}</span>
+                </div>
+                {link ? (
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white text-sm font-semibold hover:text-blue-300 transition-colors duration-200 inline-flex items-center gap-1"
+                  >
+                    {name} ↗
+                  </a>
+                ) : (
+                  <p className="text-white text-sm font-semibold">{name}</p>
+                )}
               </div>
             ))}
           </div>

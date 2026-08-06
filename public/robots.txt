@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nol3.vercel.app/sitemap.xml

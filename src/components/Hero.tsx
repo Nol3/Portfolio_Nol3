@@ -1,19 +1,14 @@
 import React from 'react';
-import { Github, Linkedin, Mail, ArrowRight, MapPin } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, MapPin, FileDown } from 'lucide-react';
 import { useTypewriter } from '../hooks/useTypewriter';
-import fotoPerfil from '../photo/Primera.jpeg';
+import { useLang } from '../i18n/LanguageContext';
 
-const ROLES = [
-  'Full Stack Developer',
-  'Systems Programmer',
-  'Cybersecurity Enthusiast',
-  'UI/UX Craftsman',
-];
-
-const TECH_BADGES = ['React', 'TypeScript', 'Node.js', 'FastAPI', 'C / C++', 'Docker'];
+const fotoPerfil = '/photo.jpeg';
+const CV_URL = '/CV_Alejandro_Cardenas.pdf';
 
 const Hero = () => {
-  const role = useTypewriter(ROLES);
+  const { t } = useLang();
+  const role = useTypewriter(t.hero.roles);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -44,13 +39,13 @@ const Hero = () => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
               <span className="text-emerald-400 text-xs font-medium tracking-wide">
-                Disponible para trabajar
+                {t.hero.available}
               </span>
             </div>
 
             {/* Name */}
             <div>
-              <p className="text-slate-500 text-sm font-mono mb-2 tracking-wider">Hola, soy</p>
+              <p className="text-slate-400 text-sm font-mono mb-2 tracking-wider">{t.hero.hello}</p>
               <h1 className="text-5xl md:text-6xl xl:text-7xl font-bold text-white leading-[1.05] tracking-tight">
                 Alejandro
                 <br />
@@ -60,18 +55,15 @@ const Hero = () => {
 
             {/* Typewriter */}
             <div className="h-7 flex items-center">
-              <span className="text-lg md:text-xl text-slate-300 font-mono">
+              <span className="text-lg md:text-xl text-slate-300 font-mono" aria-live="polite">
                 {role}
-                <span className="inline-block w-[2px] h-5 bg-blue-400 ml-0.5 align-middle animate-cursor-blink" />
+                <span className="inline-block w-[2px] h-5 bg-blue-400 ml-0.5 align-middle animate-cursor-blink" aria-hidden="true" />
               </span>
             </div>
 
             {/* Bio */}
             <p className="text-slate-400 leading-relaxed text-base md:text-lg max-w-xl">
-              Construyo aplicaciones web de alto rendimiento con atención al detalle.
-              Formado en{' '}
-              <span className="text-white font-medium">42 Málaga</span>
-              {' '}— redes, sistemas y bajo nivel son parte de mi ADN técnico.
+              {t.hero.bio}
             </p>
 
             {/* CTAs */}
@@ -80,15 +72,23 @@ const Hero = () => {
                 onClick={() => scrollTo('projects')}
                 className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-400/30"
               >
-                Ver proyectos
+                {t.hero.viewProjects}
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform duration-200" />
               </button>
               <button
                 onClick={() => scrollTo('contact')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/4 hover:bg-white/8 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white rounded-lg font-medium text-sm transition-all duration-200"
               >
-                Contacto
+                {t.hero.contact}
               </button>
+              <a
+                href={CV_URL}
+                download
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 hover:border-cyan-400/40 text-cyan-300 hover:text-cyan-200 rounded-lg font-medium text-sm transition-all duration-200"
+              >
+                <FileDown size={15} />
+                {t.hero.downloadCv}
+              </a>
             </div>
 
             {/* Social + location */}
@@ -97,7 +97,7 @@ const Hero = () => {
                 href="https://github.com/Nol3"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/8 rounded-lg transition-all duration-200"
+                className="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/8 rounded-lg transition-all duration-200"
                 aria-label="GitHub"
               >
                 <Github size={17} />
@@ -106,22 +106,22 @@ const Hero = () => {
                 href="https://www.linkedin.com/in/alejandro-cardenas-parejo/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/8 rounded-lg transition-all duration-200"
+                className="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/8 rounded-lg transition-all duration-200"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={17} />
               </a>
               <a
                 href="mailto:alejandrocp.dev@gmail.com"
-                className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/8 rounded-lg transition-all duration-200"
+                className="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/8 rounded-lg transition-all duration-200"
                 aria-label="Email"
               >
                 <Mail size={17} />
               </a>
               <div className="w-px h-5 bg-white/8 mx-2" />
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-mono">
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 font-mono">
                 <MapPin size={12} />
-                Málaga, España
+                {t.hero.location}
               </span>
             </div>
           </div>
@@ -144,7 +144,7 @@ const Hero = () => {
               <div className="absolute inset-[4px] rounded-full overflow-hidden">
                 <img
                   src={fotoPerfil}
-                  alt="Alejandro Cárdenas"
+                  alt={t.hero.photoAlt}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -154,7 +154,7 @@ const Hero = () => {
 
             {/* Tech badge pills */}
             <div className="flex flex-wrap gap-2 justify-center" style={{ maxWidth: 280 }}>
-              {TECH_BADGES.map((tech) => (
+              {t.hero.techBadges.map((tech) => (
                 <span
                   key={tech}
                   className="px-2.5 py-1 bg-white/[0.04] border border-white/8 rounded-md text-xs text-slate-400 font-mono hover:border-blue-500/30 hover:text-slate-200 hover:bg-blue-500/5 transition-all duration-200 cursor-default"
@@ -170,10 +170,10 @@ const Hero = () => {
         <div className="flex justify-center mt-20">
           <button
             onClick={() => scrollTo('about')}
-            className="flex flex-col items-center gap-2 text-slate-600 hover:text-slate-400 transition-colors duration-300 group"
+            className="flex flex-col items-center gap-2 text-slate-400 hover:text-slate-400 transition-colors duration-300 group"
           >
             <span className="text-[10px] font-mono tracking-[0.2em] uppercase group-hover:text-slate-300 transition-colors">
-              scroll
+              {t.hero.scroll}
             </span>
             <div className="w-px h-10 bg-gradient-to-b from-slate-600 to-transparent group-hover:from-slate-400 transition-colors" />
           </button>

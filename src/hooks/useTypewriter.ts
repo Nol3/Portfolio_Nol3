@@ -1,16 +1,24 @@
 import { useState, useEffect } from 'react';
 
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function useTypewriter(
   words: string[],
   typeSpeed = 80,
   deleteSpeed = 45,
   pauseMs = 2600
 ) {
-  const [displayed, setDisplayed] = useState('');
+  const [displayed, setDisplayed] = useState(() =>
+    prefersReducedMotion() ? words[0] : ''
+  );
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
     const current = words[wordIndex];
     let delay: number;
 

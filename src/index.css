@@ -12,6 +12,30 @@
   }
 
   body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
     background-color: #050a18;
     color: #e2e8f0;
     font-family: 'Space Grotesk', system-ui, sans-serif;

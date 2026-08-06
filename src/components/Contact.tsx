@@ -2,36 +2,17 @@ import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { Mail, Phone, MapPin, Send, CheckCircle, Github, Linkedin, AlertCircle } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useLang } from '../i18n/LanguageContext';
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
 
-const CONTACT_ITEMS = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'alejandrocp.dev@gmail.com',
-    href: 'mailto:alejandrocp.dev@gmail.com',
-  },
-  {
-    icon: Phone,
-    label: 'Teléfono',
-    value: '+34 622 713 901',
-    href: 'tel:+34622713901',
-  },
-  {
-    icon: MapPin,
-    label: 'Ubicación',
-    value: 'Málaga, España',
-    href: '#',
-  },
-];
-
 const INPUT_CLASS =
   'w-full px-4 py-3 bg-white/[0.04] border border-white/8 rounded-xl text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.06] transition-all duration-200 font-sans';
 
 const Contact = () => {
+  const { t } = useLang();
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -40,6 +21,12 @@ const Contact = () => {
   const { ref: titleRef, visible: titleVisible } = useScrollReveal();
   const { ref: leftRef, visible: leftVisible } = useScrollReveal(0.1);
   const { ref: rightRef, visible: rightVisible } = useScrollReveal(0.1);
+
+  const CONTACT_ITEMS = [
+    { icon: Mail, label: t.contact.email, value: 'alejandrocp.dev@gmail.com', href: 'mailto:alejandrocp.dev@gmail.com' },
+    { icon: Phone, label: t.contact.phone, value: '+34 622 713 901', href: 'tel:+34622713901' },
+    { icon: MapPin, label: t.contact.location, value: 'Málaga, España', href: 'https://www.google.com/maps/search/?api=1&query=Malaga' },
+  ];
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -71,8 +58,7 @@ const Contact = () => {
       } else if (err && typeof err === 'object' && 'text' in err) {
         msg = String((err as { text: unknown }).text);
       }
-      setError(`No se pudo enviar el mensaje: ${msg}`);
-    } finally {
+      setError(`${t.contact.error} ${msg}`);    } finally {
       setSubmitting(false);
     }
   };
@@ -88,10 +74,10 @@ const Contact = () => {
           className={`reveal ${titleVisible ? 'visible' : ''} mb-16`}
         >
           <p className="text-blue-400 font-mono text-xs mb-3 tracking-[0.2em] uppercase">
-            04 — Contacto
+            {t.contact.section}
           </p>
           <h2 className="text-4xl md:text-5xl font-bold text-white">
-            Hablemos
+            {t.contact.title}
           </h2>
           <span className="title-accent" />
         </div>
@@ -105,12 +91,10 @@ const Contact = () => {
           >
             <div className="space-y-3">
               <h3 className="text-xl font-semibold text-white">
-                ¿Tienes un proyecto en mente?
+                {t.contact.heading}
               </h3>
               <p className="text-slate-400 leading-relaxed text-sm">
-                Estoy siempre abierto a nuevos desafíos y oportunidades. Si quieres
-                colaborar, tienes una idea o simplemente quieres charlar de tecnología,
-                no dudes en escribirme.
+                {t.contact.text}
               </p>
             </div>
 
@@ -120,13 +104,15 @@ const Contact = () => {
                 <a
                   key={label}
                   href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="group flex items-center gap-4 p-4 card-glow rounded-xl"
                 >
                   <div className="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center group-hover:bg-blue-500/20 transition-colors duration-200 flex-shrink-0">
                     <Icon size={17} className="text-blue-400" />
                   </div>
                   <div>
-                    <p className="text-slate-500 text-xs mb-0.5">{label}</p>
+                    <p className="text-slate-400 text-xs mb-0.5">{label}</p>
                     <p className="text-slate-200 text-sm group-hover:text-white transition-colors duration-200">
                       {value}
                     </p>
@@ -171,9 +157,9 @@ const Contact = () => {
                     <CheckCircle size={28} className="text-emerald-400" />
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold text-lg mb-1">¡Mensaje enviado!</h4>
+                    <h4 className="text-white font-semibold text-lg mb-1">{t.contact.successTitle}</h4>
                     <p className="text-slate-400 text-sm">
-                      Gracias por contactarme. Te responderé lo antes posible.
+                      {t.contact.successText}
                     </p>
                   </div>
                 </div>
@@ -181,61 +167,65 @@ const Contact = () => {
                 <form onSubmit={onSubmit} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
-                        Nombre
+                      <label htmlFor="contact-name" className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
+                        {t.contact.name}
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         value={form.name}
                         onChange={onChange}
                         required
-                        placeholder="Tu nombre"
+                        placeholder={t.contact.namePlaceholder}
                         className={INPUT_CLASS}
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
-                        Email
+                      <label htmlFor="contact-email" className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
+                        {t.contact.emailLabel}
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         value={form.email}
                         onChange={onChange}
                         required
-                        placeholder="tu@email.com"
+                        placeholder={t.contact.emailPlaceholder}
                         className={INPUT_CLASS}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
-                      Asunto
+                    <label htmlFor="contact-subject" className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
+                      {t.contact.subject}
                     </label>
                     <input
+                      id="contact-subject"
                       type="text"
                       name="subject"
                       value={form.subject}
                       onChange={onChange}
                       required
-                      placeholder="¿En qué puedo ayudarte?"
+                      placeholder={t.contact.subjectPlaceholder}
                       className={INPUT_CLASS}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
-                      Mensaje
+                    <label htmlFor="contact-message" className="block text-slate-400 text-xs mb-1.5 font-mono uppercase tracking-wider">
+                      {t.contact.message}
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       value={form.message}
                       onChange={onChange}
                       required
                       rows={5}
-                      placeholder="Cuéntame sobre tu proyecto..."
+                      placeholder={t.contact.messagePlaceholder}
                       className={`${INPUT_CLASS} resize-none`}
                     />
                   </div>
@@ -252,12 +242,12 @@ const Contact = () => {
                     {submitting ? (
                       <>
                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        Enviando...
+                        {t.contact.sending}
                       </>
                     ) : (
                       <>
                         <Send size={15} />
-                        Enviar mensaje
+                        {t.contact.send}
                       </>
                     )}
                   </button>

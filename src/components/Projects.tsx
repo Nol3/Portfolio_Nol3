@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useLang } from '../i18n/LanguageContext';
 
 interface Project {
   id: number;
@@ -9,25 +10,19 @@ interface Project {
   description: string;
   image: string;
   tags: string[];
-  github: string;
+  github?: string;
   demo?: string;
   accentFrom: string;
   accentTo: string;
   borderColor: string;
 }
 
-const PROJECTS: Project[] = [
+const PROJECTS: Omit<Project, 'title' | 'description' | 'tags'>[] = [
   {
     id: 1,
     num: '01',
-    title: 'TripRecommendator',
-    description:
-      'Plataforma de recomendaciones de viaje impulsada por IA. Integra múltiples APIs externas para generar sugerencias personalizadas de destinos. Arquitectura orientada a servicios con gestión asíncrona de peticiones y respuestas de LLM.',
-    image:
-      'https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['JavaScript', 'API Integration', 'AI / LLM', 'Vercel'],
-    github: 'https://github.com/Nol3/TripRecommendator',
-    demo: 'https://trip-recommendator-two.vercel.app/',
+    image: '/projects/vuln_scanner.png',
+    github: 'https://github.com/Nol3/Escaner-de-vulnerabilidades',
     accentFrom: 'from-blue-500/15',
     accentTo: 'to-cyan-500/5',
     borderColor: 'border-blue-500/15',
@@ -35,14 +30,8 @@ const PROJECTS: Project[] = [
   {
     id: 2,
     num: '02',
-    title: 'PokéAPI Explorer',
-    description:
-      'Aplicación React con tipado estricto TypeScript que consume la PokéAPI y genera imágenes complementarias mediante IA. Implementa gestión de estado eficiente, lazy loading de recursos y renders optimizados. Desplegada en Vercel con CI automático.',
-    image:
-      'https://images.pexels.com/photos/1293261/pexels-photo-1293261.jpeg?auto=compress&cs=tinysrgb&w=800',
-    tags: ['React', 'TypeScript', 'AI Images', 'Vite', 'REST API'],
-    github: 'https://github.com/Nol3/PokeApi_Globant',
-    demo: 'https://poke-api-9egb.vercel.app/',
+    image: '/projects/limiter.png',
+    github: 'https://github.com/Nol3/Internet_Limiter',
     accentFrom: 'from-cyan-500/15',
     accentTo: 'to-blue-500/5',
     borderColor: 'border-cyan-500/15',
@@ -50,12 +39,9 @@ const PROJECTS: Project[] = [
   {
     id: 3,
     num: '03',
-    title: 'ft_transcendence',
-    description:
-      'Plataforma completa de torneos de Pong online. Backend Django + frontend Angular comunicados por WebSockets en tiempo real, autenticación OAuth2, sistema ELO y motor de juego en C/WASM. Hardening de seguridad de extremo a extremo: WAF con ModSecurity, gestión de secretos con Vault, rate limiting y cabeceras CSP/HSTS.',
-    image: '/projects/transcendence.png',
-    tags: ['Angular', 'Django', 'WebSockets', 'Docker', 'ModSecurity', 'PostgreSQL'],
-    github: 'https://github.com/Nol3/Transcendence',
+    image: '/projects/trip_recommendator.png',
+    github: 'https://github.com/Nol3/TripRecommendator',
+    demo: 'https://trip-recommendator-two.vercel.app/',
     accentFrom: 'from-blue-500/15',
     accentTo: 'to-cyan-500/5',
     borderColor: 'border-blue-500/15',
@@ -63,12 +49,9 @@ const PROJECTS: Project[] = [
   {
     id: 4,
     num: '04',
-    title: 'Inception',
-    description:
-      'Infraestructura completa en Docker Compose construida desde cero: NGINX con TLS, WordPress + PHP-FPM y MariaDB, cada uno en su propio contenedor con Dockerfile propio (sin imágenes prefabricadas). Redes internas aisladas, volúmenes persistentes y arranque orquestado de servicios.',
-    image: '/projects/inception.png',
-    tags: ['Docker', 'NGINX', 'MariaDB', 'WordPress', 'Linux', 'TLS'],
-    github: 'https://github.com/Nol3/Inception',
+    image: '/projects/pokeapi.png',
+    github: 'https://github.com/Nol3/PokeApi_Globant',
+    demo: 'https://poke-api-9egb.vercel.app/',
     accentFrom: 'from-cyan-500/15',
     accentTo: 'to-blue-500/5',
     borderColor: 'border-cyan-500/15',
@@ -76,11 +59,25 @@ const PROJECTS: Project[] = [
   {
     id: 5,
     num: '05',
-    title: 'ft_irc',
-    description:
-      'Servidor IRC funcional escrito en C++98 desde cero, sin librerías de red externas. Manejo de múltiples clientes concurrentes con poll(), parsing completo del protocolo (JOIN, KICK, MODE, PRIVMSG, TOPIC...) y gestión de canales. Compatible con clientes IRC reales. Proyecto en pareja — contribución como co-autor.',
+    image: '/projects/transcendence.png',
+    github: 'https://github.com/Nol3/Transcendence',
+    accentFrom: 'from-blue-500/15',
+    accentTo: 'to-cyan-500/5',
+    borderColor: 'border-blue-500/15',
+  },
+  {
+    id: 6,
+    num: '06',
+    image: '/projects/inception.png',
+    github: 'https://github.com/Nol3/Inception',
+    accentFrom: 'from-cyan-500/15',
+    accentTo: 'to-blue-500/5',
+    borderColor: 'border-cyan-500/15',
+  },
+  {
+    id: 7,
+    num: '07',
     image: '/projects/ft_irc.png',
-    tags: ['C++', 'Sockets TCP/IP', 'poll()', 'Concurrencia', 'Linux'],
     github: 'https://github.com/Kendaluski/ft_irc',
     accentFrom: 'from-blue-500/15',
     accentTo: 'to-cyan-500/5',
@@ -88,8 +85,15 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const ProjectCard = ({ project, reversed }: { project: Project; reversed: boolean }) => {
+const ProjectCard = ({ project, content, reversed }: { project: (typeof PROJECTS)[number]; content: { title: string; description: string; tags: string[] }; reversed: boolean }) => {
   const { ref, visible } = useScrollReveal(0.08);
+  const { t } = useLang();
+  const openRepo = () => {
+    if (project.github) {
+      window.open(project.github, '_blank', 'noopener,noreferrer');
+    }
+  };
+  const stopClick = (e: React.MouseEvent) => e.stopPropagation();
 
   return (
     <div
@@ -98,14 +102,25 @@ const ProjectCard = ({ project, reversed }: { project: Project; reversed: boolea
       style={{ transitionDelay: `${project.id * 80}ms` }}
     >
       <div
-        className={`grid md:grid-cols-[1fr_1.15fr] rounded-2xl overflow-hidden border ${project.borderColor} bg-card hover:bg-card-hover transition-all duration-500 hover:border-opacity-40`}
+        className={`grid md:grid-cols-[1fr_1.15fr] rounded-2xl overflow-hidden border ${project.borderColor} bg-card hover:bg-card-hover transition-all duration-500 hover:border-opacity-40 ${project.github ? 'cursor-pointer' : ''}`}
         style={{ direction: reversed ? 'rtl' : 'ltr' }}
+        role={project.github ? 'link' : undefined}
+        tabIndex={project.github ? 0 : undefined}
+        aria-label={project.github ? content.title : undefined}
+        onClick={openRepo}
+        onKeyDown={(e) => {
+          if (project.github && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            openRepo();
+          }
+        }}
       >
         {/* Image */}
         <div className="relative overflow-hidden" style={{ direction: 'ltr' }}>
           <img
             src={project.image}
-            alt={project.title}
+            alt={content.title}
+            loading="lazy"
             className="w-full h-52 md:h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
           />
           {/* Gradient overlays */}
@@ -117,20 +132,24 @@ const ProjectCard = ({ project, reversed }: { project: Project; reversed: boolea
           />
           {/* Quick-action badges */}
           <div className="absolute top-4 left-4 flex gap-2">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 bg-[#050a18]/80 backdrop-blur-sm rounded-lg flex items-center justify-center text-slate-400 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-200"
-              aria-label="GitHub"
-            >
-              <Github size={14} />
-            </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={stopClick}
+                className="w-8 h-8 bg-[#050a18]/80 backdrop-blur-sm rounded-lg flex items-center justify-center text-slate-400 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-200"
+                aria-label="GitHub"
+              >
+                <Github size={14} />
+              </a>
+            )}
             {project.demo && (
               <a
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={stopClick}
                 className="w-8 h-8 bg-[#050a18]/80 backdrop-blur-sm rounded-lg flex items-center justify-center text-slate-400 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-200"
                 aria-label="Demo"
               >
@@ -144,13 +163,13 @@ const ProjectCard = ({ project, reversed }: { project: Project; reversed: boolea
         <div className="p-8 flex flex-col justify-center" style={{ direction: 'ltr' }}>
           <p className="text-blue-400/60 font-mono text-xs mb-3 tracking-widest">{project.num}</p>
           <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors duration-300">
-            {project.title}
+            {content.title}
           </h3>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6">{project.description}</p>
+          <p className="text-slate-400 text-sm leading-relaxed mb-6">{content.description}</p>
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {project.tags.map((tag) => (
+            {content.tags.map((tag) => (
               <span
                 key={tag}
                 className="px-2.5 py-1 bg-blue-500/[0.06] border border-blue-500/12 rounded text-xs text-blue-300/60 font-mono"
@@ -162,28 +181,36 @@ const ProjectCard = ({ project, reversed }: { project: Project; reversed: boolea
 
           {/* Links */}
           <div className="flex gap-4 items-center">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-500 hover:text-white text-sm transition-colors duration-200"
-            >
-              <Github size={14} />
-              Código
-            </a>
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={stopClick}
+                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white text-sm transition-colors duration-200"
+              >
+                <Github size={14} />
+                {t.projects.github}
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 text-slate-400 text-xs font-mono uppercase tracking-wide">
+                {t.projects.personal}
+              </span>
+            )}
             {project.demo ? (
               <a
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={stopClick}
                 className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm font-medium transition-colors duration-200"
               >
-                Demo en vivo
+                {t.projects.demo}
                 <ArrowUpRight size={14} />
               </a>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-slate-600 text-xs font-mono uppercase tracking-wide">
-                Proyecto de sistemas / infraestructura
+              <span className="inline-flex items-center gap-1.5 text-slate-400 text-xs font-mono uppercase tracking-wide">
+                {t.projects.systems}
               </span>
             )}
           </div>
@@ -195,6 +222,7 @@ const ProjectCard = ({ project, reversed }: { project: Project; reversed: boolea
 
 const Projects = () => {
   const { ref: titleRef, visible: titleVisible } = useScrollReveal();
+  const { t } = useLang();
 
   return (
     <section id="projects" className="py-24 bg-surface relative">
@@ -207,10 +235,10 @@ const Projects = () => {
           className={`reveal ${titleVisible ? 'visible' : ''} mb-16`}
         >
           <p className="text-blue-400 font-mono text-xs mb-3 tracking-[0.2em] uppercase">
-            02 — Proyectos
+            {t.projects.section}
           </p>
           <h2 className="text-4xl md:text-5xl font-bold text-white">
-            Lo que he construido
+            {t.projects.title}
           </h2>
           <span className="title-accent" />
         </div>
@@ -218,7 +246,12 @@ const Projects = () => {
         {/* Cards */}
         <div className="space-y-8">
           {PROJECTS.map((project, i) => (
-            <ProjectCard key={project.id} project={project} reversed={i % 2 === 1} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              content={t.projects.items[i]}
+              reversed={i % 2 === 1}
+            />
           ))}
         </div>
 
@@ -231,7 +264,7 @@ const Projects = () => {
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.04] hover:bg-white/[0.07] border border-white/8 hover:border-white/15 text-slate-300 hover:text-white rounded-lg text-sm font-medium transition-all duration-200"
           >
             <Github size={15} />
-            Ver todos los repositorios
+            {t.projects.allRepos}
           </a>
         </div>
       </div>

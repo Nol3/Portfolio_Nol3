@@ -36,7 +36,7 @@ function App() {
         }}
       />
 
-      <Header scrollProgress={scrollProgress} />
+      <Header />
       <main>
         <Hero />
         <About />
