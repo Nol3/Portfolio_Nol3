@@ -121,6 +121,24 @@ const Contact = () => {
               ))}
             </div>
 
+            {/* Availability & languages */}
+            <div className="card-glow rounded-xl p-5">
+              <p className="text-slate-400 text-xs font-mono uppercase tracking-[0.15em] mb-3">
+                {t.contact.availabilityTitle}
+              </p>
+              <ul className="space-y-2.5">
+                {t.contact.availability.map(({ label, value }) => (
+                  <li key={label} className="flex gap-3 text-sm">
+                    <span className="text-cyan-400 flex-shrink-0" aria-hidden="true">▸</span>
+                    <span className="text-slate-400 leading-relaxed">
+                      <span className="text-slate-200 font-medium">{label}:</span>{' '}
+                      {value}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Social */}
             <div className="flex gap-3 pt-2">
               <a

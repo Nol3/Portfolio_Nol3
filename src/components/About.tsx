@@ -1,6 +1,7 @@
 import React from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n/LanguageContext';
+import CountUp from './CountUp';
 
 interface TimelineItem {
   year: string;
@@ -165,16 +166,20 @@ const SIDES: TimelineItem['side'][] = ['blue', 'cyan', 'blue', 'cyan', 'blue'];c
             {t.about.stats.map(({ value, label, link }) => (
               <div
                 key={label}
-                className="bg-[#050a18] hover:bg-white/[0.02] p-6 md:p-8 text-center transition-colors duration-300"
+                className="bg-[#050a18] hover:bg-white/[0.02] p-6 md:p-8 text-center transition-all duration-300 hover:-translate-y-0.5"
               >
                 {link ? (
                   <a href={link} target="_blank" rel="noopener noreferrer" className="block">
-                    <div className="text-3xl md:text-4xl font-bold text-gradient mb-1.5">{value}</div>
+                    <div className="text-3xl md:text-4xl font-bold text-gradient mb-1.5">
+                      <CountUp value={value} />
+                    </div>
                     <div className="text-slate-400 text-sm group-hover:text-slate-400 transition-colors duration-200">{label} ↗</div>
                   </a>
                 ) : (
                   <>
-                    <div className="text-3xl md:text-4xl font-bold text-gradient mb-1.5">{value}</div>
+                    <div className="text-3xl md:text-4xl font-bold text-gradient mb-1.5">
+                      <CountUp value={value} />
+                    </div>
                     <div className="text-slate-400 text-sm">{label}</div>
                   </>
                 )}

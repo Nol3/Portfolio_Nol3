@@ -1,0 +1,19 @@
+{
+  "name": "Alejandro Cárdenas — Ingeniero de Software × Ciberseguridad, Redes y DevOps",
+  "short_name": "AC.dev",
+  "description": "Portfolio de Alejandro Cárdenas: ciberseguridad, redes, DevOps y sistemas de bajo nivel. Proyectos con código público y verificable.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050a18",
+  "theme_color": "#050a18",
+  "lang": "es",
+  "categories": ["portfolio", "technology", "developer"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

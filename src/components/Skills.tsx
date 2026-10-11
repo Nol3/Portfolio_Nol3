@@ -84,16 +84,17 @@ const Skills = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white">
             {t.skills.title}
           </h2>
+          <p className="mt-4 text-slate-400 text-sm font-mono">{t.skills.note}</p>
           <span className="title-accent" />
         </div>
 
         {/* Main categories */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {t.skills.categories.map((cat, i) => (
             <SkillCard
               key={cat.name}
               name={cat.name}
-              accent={i === 1 ? 'cyan' : 'blue'}
+              accent={i % 2 === 1 ? 'cyan' : 'blue'}
               skills={cat.skills}
               delay={i * 100}
             />

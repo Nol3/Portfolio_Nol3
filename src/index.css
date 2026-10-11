@@ -158,4 +158,70 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* Animated gradient text (pans slowly) */
+  .text-gradient-pan {
+    background: linear-gradient(100deg, #60a5fa, #22d3ee, #818cf8, #60a5fa);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-pan 14s ease infinite;
+  }
+
+  /* Fade the horizontal edges of a marquee strip */
+  .marquee-mask {
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+
+  /* Spotlight that follows the pointer inside a card (set --mx/--my in JS) */
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(96, 165, 250, 0.13),
+      transparent 62%
+    );
+    pointer-events: none;
+  }
+
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
+  /* Terminal window */
+  .terminal-shell {
+    font-variant-ligatures: none;
+    text-shadow: 0 0 6px rgba(56, 189, 248, 0.18);
+  }
+
+  .terminal-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .terminal-scroll::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.35);
+    border-radius: 6px;
+  }
+
+  /* Thin scanline sweep used over the terminal */
+  .scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14%;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(96, 165, 250, 0.055),
+      transparent
+    );
+    pointer-events: none;
+  }
 }

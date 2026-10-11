@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import CursorGlow from './components/CursorGlow';
+import BackToTop from './components/BackToTop';
+import Terminal from './components/Terminal';
 import About from './components/About';
+import Approach from './components/Approach';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
+import Evidence from './components/Evidence';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -26,7 +33,6 @@ function App() {
         className="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-400 z-[100] transition-[width] duration-100"
         style={{ width: `${scrollProgress}%` }}
       />
-
       {/* Noise grain overlay for depth */}
       <div
         className="fixed inset-0 pointer-events-none z-[60] opacity-[0.022]"
@@ -36,17 +42,22 @@ function App() {
         }}
       />
 
+      <CursorGlow />
       <Header />
       <main>
         <Hero />
         <About />
+        <Approach />
+        <Experience />
         <Projects />
         <Skills />
+        <Terminal />
+        <Evidence />
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }
-
 export default App;
