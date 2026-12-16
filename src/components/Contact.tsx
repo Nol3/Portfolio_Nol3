@@ -4,9 +4,18 @@ import { Mail, Phone, MapPin, Send, CheckCircle, Github, Linkedin, AlertCircle }
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n/LanguageContext';
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined;
+
+/** Only treat EmailJS as configured when real values are present (not the .env.example placeholders). */
+const EMAILJS_READY = Boolean(
+  EMAILJS_SERVICE_ID &&
+    EMAILJS_TEMPLATE_ID &&
+    EMAILJS_PUBLIC_KEY &&
+    !EMAILJS_SERVICE_ID.startsWith('your_') &&
+    !EMAILJS_PUBLIC_KEY.startsWith('your_')
+);
 
 const INPUT_CLASS =
   'w-full px-4 py-3 bg-white/[0.04] border border-white/8 rounded-xl text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.06] transition-all duration-200 font-sans';
@@ -16,6 +25,7 @@ const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [mailtoOpened, setMailtoOpened] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const { ref: titleRef, visible: titleVisible } = useScrollReveal();
@@ -36,17 +46,26 @@ const Contact = () => {
     e.preventDefault();
     setError(null);
     setSubmitting(true);
+    if (!EMAILJS_READY) {
+      // No EmailJS keys in this build: fall back to the visitor's mail client with the message prefilled.
+      const subject = encodeURIComponent(form.subject || 'Contacto desde nol3.vercel.app');
+      const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+      window.location.href = `mailto:alejandrocp.dev@gmail.com?subject=${subject}&body=${body}`;
+      setMailtoOpened(true);
+      setSubmitting(false);
+      return;
+    }
     try {
       await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
+        EMAILJS_SERVICE_ID as string,
+        EMAILJS_TEMPLATE_ID as string,
         {
           name: form.name,
           email: form.email,
           subject: form.subject,
           message: form.message,
         },
-        { publicKey: EMAILJS_PUBLIC_KEY }
+        { publicKey: EMAILJS_PUBLIC_KEY as string }
       );
       setSubmitted(true);
       setForm({ name: '', email: '', subject: '', message: '' });
@@ -169,8 +188,25 @@ const Contact = () => {
             style={{ transitionDelay: '160ms' }}
           >
             <div className="card-glow rounded-2xl p-8">
-              {submitted ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
+              {mailtoOpened ? (
+                <div className="flex flex-col items-center justify-center py-12 text-center gap-4" role="status" aria-live="polite">
+                  <div className="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center">
+                    <Mail size={28} className="text-blue-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-white font-semibold text-lg mb-1">{t.contact.mailtoTitle}</h4>
+                    <p className="text-slate-400 text-sm">{t.contact.mailtoText}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMailtoOpened(false)}
+                    className="text-xs font-mono text-slate-400 hover:text-white transition-colors duration-200"
+                  >
+                    ← {t.contact.send}
+                  </button>
+                </div>
+              ) : submitted ? (
+                <div className="flex flex-col items-center justify-center py-12 text-center gap-4" role="status" aria-live="polite">
                   <div className="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
                     <CheckCircle size={28} className="text-emerald-400" />
                   </div>

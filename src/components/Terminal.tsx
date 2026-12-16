@@ -131,6 +131,12 @@ const Terminal = () => {
       return;
     }
 
+    if (key === 'open f1-steward') {
+      window.open('/demos/f1-steward/', '_blank', 'noopener,noreferrer');
+      tc.openDemo.forEach((line) => push('out', line));
+      return;
+    }
+
     const out = outputs[key];
     if (out) {
       out.forEach((line) =>

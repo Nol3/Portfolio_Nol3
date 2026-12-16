@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ArrowRight, MapPin, FileDown, Shield, Terminal, Server } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, MapPin, FileDown, Shield, Terminal, Server, Rocket } from 'lucide-react';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { useLang } from '../i18n/LanguageContext';
 import { fadeUp, staggerContainer } from '../motion';
@@ -42,7 +41,7 @@ const Hero = () => {
           className="grid lg:grid-cols-[1fr_360px] gap-12 lg:gap-16 items-center"
         >
           {/* ── Left: Text ── */}
-          <div className="space-y-7">
+          <div className="space-y-6">
             {/* Availability badge */}
             <motion.div
               variants={fadeUp}
@@ -113,6 +112,35 @@ const Hero = () => {
               >
                 <FileDown size={15} />
                 {t.hero.downloadCv}
+              </a>
+            </motion.div>
+
+            {/* Flagship project hook */}
+            <motion.div variants={fadeUp}>
+              <a
+                href="/demos/f1-steward/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex w-full max-w-xl items-center gap-3.5 rounded-2xl border border-blue-500/25 bg-blue-500/[0.05] hover:border-blue-400/45 hover:bg-blue-500/[0.09] px-4 py-3 transition-all duration-200"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-300 flex-shrink-0">
+                  <Rocket size={16} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-blue-400">
+                    {t.hero.featured.eyebrow}
+                  </span>
+                  <span className="block text-sm font-semibold text-white">
+                    {t.hero.featured.name}
+                  </span>
+                  <span className="block text-xs text-slate-400 leading-snug">
+                    {t.hero.featured.line}
+                  </span>
+                </span>
+                <span className="ml-auto hidden sm:inline-flex items-center gap-1 text-xs font-medium text-cyan-300 whitespace-nowrap group-hover:text-cyan-200">
+                  {t.hero.featured.cta}
+                  <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-200" />
+                </span>
               </a>
             </motion.div>
 
@@ -208,7 +236,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex justify-center mt-20"
+          className="flex justify-center mt-14"
         >
           <button
             onClick={() => scrollTo('about')}

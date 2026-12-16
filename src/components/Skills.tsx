@@ -1,4 +1,3 @@
-import React from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n/LanguageContext';
 
@@ -89,7 +88,7 @@ const Skills = () => {
         </div>
 
         {/* Main categories */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {t.skills.categories.map((cat, i) => (
             <SkillCard
               key={cat.name}

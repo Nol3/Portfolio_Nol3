@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
 
@@ -28,9 +28,20 @@ const Header = () => {
         }
       }
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Close the mobile menu with Escape.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -113,7 +124,9 @@ const Header = () => {
           <button
             className="md:hidden w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-200"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -121,7 +134,7 @@ const Header = () => {
 
         {/* Mobile nav */}
         {mobileOpen && (
-          <div className="md:hidden mt-3 py-3 border-t border-white/[0.06] flex flex-col gap-0.5">
+          <div id="mobile-nav" className="md:hidden mt-3 py-3 border-t border-white/[0.06] flex flex-col gap-0.5">
             {[...NAV_ITEMS, { label: t.header.contact, id: 'contact' }].map(({ label, id }) => (
               <button
                 key={id}

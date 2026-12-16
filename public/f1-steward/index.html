@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>F1-Steward — Explainable F1 Race Steward (RAG, telemetría, forense y triaje)</title>
+  <meta name="description" content="F1-Steward: steward de F1 explicable y open source (MIT). RAG sobre reglamentos FIA con citas verificadas, telemetría FastF1 con LangGraph y HITL, steward forense con PDF firmado y triaje determinista con reglas, panel de 3 comisarios y FTS5." />
+  <meta name="keywords" content="F1-Steward, F1 Steward, race steward, F1, FIA, RAG, citas verificadas, FastF1, LangGraph, FastAPI, React, telemetría, steward forense, triaje determinista, FTS5, human-in-the-loop, open source" />
+  <meta name="author" content="Alejandro Cárdenas Parejo" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#050a18" />
+  <link rel="canonical" href="https://nol3.vercel.app/f1-steward/" />
+  <link rel="icon" type="image/svg+xml" href="/demos/f1-steward/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="F1-Steward" />
+  <meta property="og:title" content="F1-Steward — Explainable F1 Race Steward" />
+  <meta property="og:description" content="RAG con citas verificadas, telemetría FastF1, steward forense con PDF firmado y triaje determinista. 541 tests, CI verde, demo pública y código MIT." />
+  <meta property="og:url" content="https://nol3.vercel.app/f1-steward/" />
+  <meta property="og:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="F1-Steward — Explainable F1 Race Steward" />
+  <meta name="twitter:description" content="RAG con citas verificadas, telemetría, steward forense con firma humana y triaje determinista. Demo pública y repo MIT." />
+  <meta name="twitter:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "F1-Steward",
+      "alternateName": ["F1 Steward", "F1 LLM Lab"],
+      "url": "https://nol3.vercel.app/f1-steward/",
+      "sameAs": ["https://github.com/Nol3/F1-Steward", "https://nol3.vercel.app/demos/f1-steward/"],
+      "codeRepository": "https://github.com/Nol3/F1-Steward",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, Linux, macOS",
+      "programmingLanguage": ["Python", "TypeScript"],
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+      "description": "Explainable open-source F1 race steward: FIA regulations RAG with verified citations, FastF1 telemetry agent with LangGraph and HITL, video forensic steward with signed PDF and deterministic incident triage (kinematics, symbolic rules, three-voter panel, FTS5).",
+      "keywords": "F1-Steward, F1 Steward, race steward, FIA regulations, RAG, FastF1, LangGraph, FastAPI, React, telemetry, human-in-the-loop, FTS5",
+      "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"}
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #050a18; color: #e2e8f0; line-height: 1.6; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 72px; }
+    .eyebrow { color: #38bdf8; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: 12px 0; color: #fff; }
+    h2 { margin-top: 36px; font-size: 1.35rem; color: #fff; }
+    p.lead { color: #cbd5e1; font-size: 1.1rem; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #1e4b6e; background: #0f2238; font-weight: 600; }
+    .btn.primary { background: #38bdf8; color: #04101f; border-color: #38bdf8; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .chip { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid #1e3a5f; background: #081528; color: #cbd5e1; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; }
+    th, td { border: 1px solid #1e293b; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #0b1830; color: #fff; }
+    code { background: #0b1830; border: 1px solid #1e293b; border-radius: 5px; padding: 1px 5px; font-size: .88em; }
+    .note { border-left: 3px solid #38bdf8; padding: 10px 14px; background: #081528; color: #cbd5e1; font-size: .92rem; }
+    footer { margin-top: 44px; color: #64748b; font-size: 12px; border-top: 1px solid #1e293b; padding-top: 16px; }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">F1-Steward · Explainable F1 Race Steward</p>
+    <h1>F1-Steward: un steward de F1 explicable y open source</h1>
+    <p class="lead"><strong>F1-Steward</strong> (también escrito <strong>F1 Steward</strong>) reúne RAG sobre reglamentos de la FIA con citas verificadas, un agente de telemetría FastF1 con LangGraph y aprobación humana, un steward forense de vídeo que firma expedientes PDF y un triaje determinista con reglas simbólicas, panel de tres comisarios y FTS5/BM25.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://nol3.vercel.app/demos/f1-steward/">Abrir la demo pública</a>
+      <a class="btn" href="https://github.com/Nol3/F1-Steward">Código en GitHub (MIT)</a>
+      <a class="btn" href="https://nol3.vercel.app/">Portfolio</a>
+    </div>
+    <div class="chips">
+      <span class="chip">541 tests · CI verde</span>
+      <span class="chip">76.90 % cobertura en clon limpio</span>
+      <span class="chip">Python · FastAPI · LangGraph · React</span>
+      <span class="chip">MIT · sin claves en la demo</span>
+    </div>
+
+    <h2>Por qué es distinto de un demo típico de steward con LLM</h2>
+    <table>
+      <thead><tr><th>Capacidad</th><th>Demo típico</th><th>F1-Steward</th></tr></thead>
+      <tbody>
+        <tr><td>Evidencia de reglamento</td><td>Respuesta del LLM con citas</td><td>Citas verificadas contra las fuentes; artículo inexistente marcado <code>invalid</code>; el texto verificado no se reescribe con otro LLM</td></tr>
+        <tr><td>Vídeo / forense</td><td>Normalmente no hay vídeo</td><td>Vídeo → expediente PDF, tira de fotogramas anotada, firma humana y caso sintético reproducible</td></tr>
+        <tr><td>Triaje de telemetría</td><td>LLM o panel de personas LLM</td><td>Determinista y auditable: cinemática, predicados con procedencia, reglas Apéndice L, panel 3 (Strict / LetThemRace / Data) con consenso 2/3, ablación de título y FTS5</td></tr>
+        <tr><td>Control humano</td><td>Solo UI</td><td><code>interrupt()</code> / <code>Command(resume)</code>, checkpointer SQLite, <code>thread_id</code>, API y PDF firmado</td></tr>
+        <tr><td>Coste y límites</td><td>Sin tope por petición</td><td>Presupuesto USD por petición (HTTP 402), rate limit, timeout, errores sin filtrar excepciones</td></tr>
+        <tr><td>Evaluación</td><td>Una métrica suelta</td><td>Evals con <code>n</code>: 541 tests, 76.90 % cobertura, 8 packs de regresión de triaje, 6 conversaciones P2, 9 clips P3</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Módulos</h2>
+    <ul>
+      <li><strong>FIA Virtual Steward:</strong> RAG híbrido (Qdrant + BM25 + reranking) + índice FTS5 SQLite; <code>/regulations/ask</code> y <code>/regulations/search</code>.</li>
+      <li><strong>F1 Race Engineer:</strong> herramientas FastF1, LangGraph, memoria SQLite por hilo, HITL y presupuesto de coste.</li>
+      <li><strong>Steward forense:</strong> vídeo → observación por afirmación → taxonomía → expediente MD/JSON/PDF → firma humana; subgrafo LangGraph con <code>thread_id</code>.</li>
+      <li><strong>Triaje determinista:</strong> <code>POST /incidents/triage</code>; sin LLM ni claves; reglas simbólicas, panel de tres comisarios, vecinos por cinemática y citas FTS5.</li>
+    </ul>
+
+    <h2>Honestidad y límites</h2>
+    <ul>
+      <li>No es un oráculo ni una sanción oficial; la decisión final la firma una persona. Proyecto no afiliado a la FIA ni a la Fórmula 1.</li>
+      <li>El set de regresión de triaje es sintético (n=8): 8/8 en modo completo, 5/8 solo telemetría, 6/8 con el título como pista (fuga de etiqueta). No es una muestra real de la FIA.</li>
+      <li>El corpus local no incluye el Apéndice L ni las DSG; si no hay fuente, no se inventa una cita.</li>
+      <li>Ninguna página puede garantizar el puesto #1 en Google: se publican sitemap, contenido estructurado y enlaces cruzados, pero la indexación y la autoridad las decide el buscador.</li>
+    </ul>
+
+    <p class="note">La demo pública es estática y lleva fixtures precargados: no expone claves ni backend. El backend FastAPI, el RAG, LangGraph y el pipeline forense se ejecutan en local desde el repositorio (MIT).</p>
+
+    <footer>
+      Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://github.com/Nol3/F1-Steward">github.com/Nol3/F1-Steward</a> · Licencia MIT.
+    </footer>
+  </main>
+</body>
+</html>

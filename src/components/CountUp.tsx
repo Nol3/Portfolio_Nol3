@@ -75,10 +75,23 @@ export default function CountUp({
     };
   }, [inView, reduced, parsed, target, duration]);
 
+  // 1581 -> "1.581" in Spanish, "1,581" in English; 74.3 -> "74,3" / "74.3".
+  const formatted = useMemo(() => {
+    try {
+      const locale = document.documentElement.lang === 'en' ? 'en-US' : 'es-ES';
+      return new Intl.NumberFormat(locale, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      }).format(shown);
+    } catch {
+      return shown.toFixed(decimals);
+    }
+  }, [shown, decimals]);
+
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {shown.toFixed(decimals)}
+      {formatted}
       {suffix}
     </span>
   );

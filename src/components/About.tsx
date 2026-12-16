@@ -1,4 +1,3 @@
-import React from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n/LanguageContext';
 import CountUp from './CountUp';
@@ -11,7 +10,9 @@ interface TimelineItem {
   link?: string;
 }
 
-const SIDES: TimelineItem['side'][] = ['blue', 'cyan', 'blue', 'cyan', 'blue'];const About = () => {
+const SIDES: TimelineItem['side'][] = ['blue', 'cyan', 'blue', 'cyan', 'blue'];
+
+const About = () => {
   const { t } = useLang();
   const { ref: titleRef, visible: titleVisible } = useScrollReveal();
   const { ref: leftRef, visible: leftVisible } = useScrollReveal(0.1);
@@ -105,7 +106,8 @@ const SIDES: TimelineItem['side'][] = ['blue', 'cyan', 'blue', 'cyan', 'blue'];c
               <div className="space-y-5">
                 {t.about.timeline.map((item, i) => {
                   const side = SIDES[i % SIDES.length];
-                  const { year, title, desc, link } = item;
+                  const { year, title, desc } = item;
+                  const link = 'link' in item ? item.link : undefined;
                   return (
                   <div key={year} className="relative pl-9">
                     {/* Node */}
@@ -197,7 +199,10 @@ const SIDES: TimelineItem['side'][] = ['blue', 'cyan', 'blue', 'cyan', 'blue'];c
             <div className="flex-1 h-px bg-gradient-to-r from-white/8 to-transparent" />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {t.about.certifications.map(({ year, name, org, link }) => (
+            {t.about.certifications.map((item) => {
+              const { year, name, org } = item;
+              const link = 'link' in item ? item.link : undefined;
+              return (
               <div key={`${year}-${name}`} className="card-glow rounded-xl p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-xs font-mono font-medium text-cyan-400">{year}</span>
@@ -217,7 +222,8 @@ const SIDES: TimelineItem['side'][] = ['blue', 'cyan', 'blue', 'cyan', 'blue'];c
                   <p className="text-white text-sm font-semibold">{name}</p>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

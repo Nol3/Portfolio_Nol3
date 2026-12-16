@@ -12,15 +12,21 @@ export const translations = {
     },
     hero: {
       hello: 'Hola, soy',
-      positioning: 'Ingeniero de Software × Ciberseguridad, Redes y DevOps',
+      positioning: 'Ingeniero de Software × Ciberseguridad, Redes y DevOps · IA aplicada',
       roles: [
         'raw sockets en C',
+        'agentes LLM con LangGraph',
         'drivers de kernel en Python',
-        'microservicios contenerizados',
-        'hardening bajo OWASP Top 10',
+        'RAG con citas verificables',
       ],
       rolePrefix: 'Construyo',
       downloadCv: 'Descargar CV',
+      featured: {
+        eyebrow: 'Proyecto principal',
+        name: 'F1 Steward',
+        line: 'RAG sobre los reglamentos de la FIA con citas verificables, agente de telemetría con HITL y steward forense que firma expedientes.',
+        cta: 'Abrir workbench',
+      },
       bio: (
         <>
           Construyo, despliego y aseguro sistemas que tienen que aguantar
@@ -155,20 +161,77 @@ export const translations = {
       personal: 'Proyecto personal de seguridad',
       allRepos: 'Ver todos los repositorios',
       featured: {
-        badge: 'Proyecto en curso · Ingeniería de aplicaciones LLM',
-        title: 'F1 LLM Lab',
-        subtitle: 'RAG sobre los reglamentos de la FIA + agente de telemetría con FastF1 y LangGraph',
+        badge: 'Proyecto principal · AI Engineering sobre datos reales de F1',
+        status: ['Repo público', 'MIT', 'CI en verde'],
+        title: 'F1 Steward',
+        subtitle: 'Un comisario de IA que cita el reglamento, calcula con datos y firma expedientes',
         description:
-          'Laboratorio de ingeniería LLM sobre datos reales de Fórmula 1, con dos proyectos: un comisario virtual que responde citando el artículo exacto del reglamento (RAG híbrido con verificación de citas y evaluación contra ground truth real) y un ingeniero de carrera que analiza telemetría mediante herramientas deterministas con schemas Pydantic, memoria persistente y aprobación humana (HITL). La telemetría nunca entra en el contexto del LLM: las herramientas calculan los agregados y el modelo solo ve resúmenes.',
-        bullets: [
-          { value: '1581', label: 'chunks indexados con jerarquía' },
-          { value: '15', label: 'casos de evaluación con ground truth' },
-          { value: '2', label: 'plataformas de observabilidad' },
-          { value: '4', label: 'herramientas FastF1 con schemas Pydantic' },
+          'RAG híbrido sobre los reglamentos y las decisiones reales de la FIA, agente de telemetría con FastF1 + LangGraph, un steward forense que convierte un clip en un expediente firmado y un triaje determinista con reglas simbólicas, panel de tres comisarios y FTS5. La telemetría nunca entra en el contexto del LLM: las herramientas calculan los agregados y el modelo solo ve resúmenes. Las citas se verifican contra las fuentes y las decisiones que importan pasan por aprobación humana real (interrupt() + Command(resume)).',
+        pillars: [
+          {
+            n: '01',
+            name: 'Reglamento',
+            tag: 'RAG híbrido · citas verificables',
+            desc: 'Responde citando el artículo exacto con recuperación densa + BM25 + RRF y reranking local sobre 1.581 chunks y 45 decisiones FIA. Una cita que no está en las fuentes se bloquea.',
+          },
+          {
+            n: '02',
+            name: 'Race Engineer',
+            tag: 'LangGraph · FastF1 · HITL',
+            desc: 'Router de 6 nodos, 4 herramientas con schemas Pydantic, memoria SQLite por hilo y pausa hasta aprobación humana antes de una orden de parada.',
+          },
+          {
+            n: '03',
+            name: 'Steward forense',
+            tag: 'Vídeo → expediente → firma',
+            desc: 'Clip → fotogramas → observación con doble opinión → categoría y precedentes FIA → expediente md/json/PDF que solo vale si lo firma una persona.',
+          },
+          {
+            n: '04',
+            name: 'Triaje determinista',
+            tag: 'Reglas · panel de 3 · FTS5',
+            desc: 'Cinemática en el contacto, predicados con procedencia, reglas simbólicas del Apéndice L, panel Strict / LetThemRace / Data con consenso 2/3 y citas FTS5. Sin LLM, sin claves y mismo resultado siempre.',
+          },
         ],
-        stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'RAGAS', 'LangSmith', 'Langfuse', 'FastAPI', 'pytest'],
-        note: 'El código se publica cuando cierre la fase actual de desarrollo.',
-        mediaLabel: 'Demo generada por el agente: comparativa de telemetría VER vs NOR — Monza 2024',
+        decisions: [
+          {
+            title: 'La telemetría no entra al LLM',
+            desc: 'pandas agrega 2 × 632 muestras × 8 canales; el modelo solo ve el resumen.',
+          },
+          {
+            title: 'Cita que no existe, cita bloqueada',
+            desc: 'verify_citations marca en rojo los artículos ausentes. Que el artículo exista no prueba que respalde la frase, y se dice.',
+          },
+          {
+            title: 'Se abstiene cuando no sabe',
+            desc: 'En la evaluación forense con n=9 acierta «hay algo que revisar» en 8/9, pero solo afirma contacto en 1/9.',
+          },
+        ],
+        bullets: [
+          { value: '541', label: 'tests en verde · smoke suite en ~4 s' },
+          { value: '76.9', label: '% cobertura medida · umbral 70 %' },
+          { value: '1581', label: 'chunks FIA indexados con jerarquía' },
+          { value: '24', label: 'casos con ground truth (15 RAG + 9 forenses)' },
+        ],
+        legendTitle: 'Código de color del workbench',
+        legend: [
+          { color: 'blue', label: 'dato determinista (pandas / Python)' },
+          { color: 'amber', label: 'LLM' },
+          { color: 'green', label: 'verificado' },
+          { color: 'red', label: 'bloqueado' },
+        ],
+        limitsTitle: 'Límites medidos, en la misma tarjeta',
+        limits:
+          'Evaluación forense con n=9: detección 8/9, contacto afirmado 1/9, categoría 1/4, coches 10 %; el clip de control negativo falla. Coste $0,0038 por análisis; 113 s de media en frío y 0,04 s con caché. Es un triaje que se abstiene, no un oráculo.',
+        stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'Ragas', 'LangSmith', 'Langfuse', 'FastAPI', 'React', 'pytest'],
+        mediaLabel: 'Salida del agente: comparativa de telemetría VER vs NOR — Monza 2024',
+        demoLabel: 'Abrir workbench',
+        demoHint: 'Datos precargados · sin claves ni backend',
+        demo: 'https://nol3.vercel.app/demos/f1-steward/',
+        repo: 'https://github.com/Nol3/F1-Steward',
+        repoLabel: 'Código en GitHub',
+        caseLabel: 'Caso de estudio',
+        note: 'Demo pública estática; el orquestador completo se ejecuta en local con uv sync.',
       },
       cursus: {
         title: 'Bajo el capó — 42 Cursus',
@@ -231,8 +294,10 @@ export const translations = {
       categories: [
         { name: 'Ciberseguridad & Redes', skills: ['OWASP Top 10', 'Pentesting', 'Raw Sockets (C)', 'Wireshark', 'CVE / NVD', 'Hardening Linux', 'UFW / iptables', 'TLS / SSL', 'SSH', 'WinDivert (kernel)'] },
         { name: 'Backend & Datos', skills: ['Python', 'FastAPI', 'C / C++', 'Node.js', 'REST APIs', 'WebSockets', 'Celery / Redis', 'PostgreSQL', 'MongoDB', 'JWT / OAuth2', 'Pydantic v2'] },
+        { name: 'IA aplicada & LLM', skills: ['LangChain / LCEL', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'Ragas', 'LangSmith', 'Langfuse', 'FastF1', 'HITL (interrupt)', 'Verificación de citas'] },
         { name: 'Frontend & Calidad', skills: ['React 19', 'Angular (SSR)', 'TypeScript', 'WebAssembly', 'Tailwind CSS', 'Vite', 'pytest', 'Playwright (E2E)', 'TDD'] },
         { name: 'Infra & DevOps', skills: ['Docker / Compose', 'Traefik', 'Nginx', 'Linux (Debian, Ubuntu, Kali)', 'Git / GitHub Flow', 'CI/CD', 'Vercel', 'VMware'] },
+        { name: 'Sistemas & Bajo nivel', skills: ['C / C++', 'Raw Sockets', 'POSIX: pipes, fork, señales', 'Hilos: mutex, semáforos', 'WebAssembly', 'WinDivert (driver)'] },
       ],
       extraLabel: 'Operación & Metodología',
       extra: ['ITIL', 'Incidencias L1 / L1.5', 'Resolución remota', 'Scrum / Kanban', 'Code review', 'Documentación técnica', 'Bash / Shell'],
@@ -250,6 +315,7 @@ export const translations = {
       welcome: [
         'Última conexión: Málaga, España · disponibilidad inmediata',
         'Cargando perfil de Alejandro Cárdenas ....... [OK]',
+        'Proyecto principal: F1 Steward — demo en /demos/f1-steward/',
         '25 proyectos validados en 42 Málaga · Common Core 100% · 40+ repos públicos',
         '',
         'Este terminal es real. Escribe un comando y pulsa Enter.',
@@ -260,6 +326,7 @@ export const translations = {
         { cmd: 'whoami', desc: 'Quién soy, en cuatro líneas' },
         { cmd: 'cat perfil.txt', desc: 'Perfil profesional' },
         { cmd: 'ls proyectos/', desc: 'Proyectos con enlaces' },
+        { cmd: 'open f1-steward', desc: 'Abre la demo del proyecto principal' },
         { cmd: 'cat skills.json', desc: 'Stack técnico completo' },
         { cmd: 'cat experiencia.log', desc: 'Trayectoria profesional' },
         { cmd: 'contact', desc: 'Cómo contactarme' },
@@ -281,18 +348,24 @@ export const translations = {
         'hasta microservicios contenerizados bajo criterios OWASP Top 10.',
       ],
       projects: [
-        '01 · Escáner de Vulnerabilidades — C (raw sockets) + FastAPI + React 19',
+        '01 · F1 Steward — RAG FIA + agente de telemetría LangGraph + steward forense',
+        '     repo: https://github.com/Nol3/F1-Steward',
+        '     demo: https://nol3.vercel.app/demos/f1-steward/',
+        '02 · Escáner de Vulnerabilidades — C (raw sockets) + FastAPI + React 19',
         '     https://github.com/Nol3/Escaner-de-vulnerabilidades',
-        '02 · Limitador de Ancho de Banda — Python + WinDivert a nivel kernel',
+        '03 · Limitador de Ancho de Banda — Python + WinDivert a nivel kernel',
         '     https://github.com/Nol3/Internet_Limiter',
-        '03 · ft_transcendence — microservicios Docker + Traefik + Angular/Django',
+        '04 · ft_transcendence — microservicios Docker + Traefik + Angular/Django',
         '     https://github.com/Nol3/Transcendence',
-        '04 · Inception — infraestructura Docker Compose con TLS y NGINX',
+        '05 · Inception — infraestructura Docker Compose con TLS y NGINX',
         '     https://github.com/Nol3/Inception',
-        '05 · minishell — shell POSIX en C: parsing, pipes y señales',
+        '06 · minishell — shell POSIX en C: parsing, pipes y señales',
         '     https://github.com/Nol3/Minishell',
-        '06 · F1 LLM Lab — RAG sobre la FIA + agente de telemetría (en curso)',
-        '     demo: nol3.vercel.app/#terminal',
+      ],
+      openDemo: [
+        'Abriendo el workbench de F1 Steward ....... [OK]',
+        '  https://nol3.vercel.app/demos/f1-steward/',
+        'Reglamento · Race Engineer · Steward forense — datos precargados, sin claves.',
       ],
       skills: [
         'lenguajes    C · C++ · Python · TypeScript · JavaScript · SQL · Bash',
@@ -338,6 +411,13 @@ export const translations = {
       subtitle:
         'Todo lo que afirmo en esta página tiene un enlace. Si quieres comprobar cómo trabajo antes de decidir, abre cualquiera de estos repositorios — o pásame vuestro código.',
       items: [
+        {
+          label: 'Proyecto principal',
+          title: 'F1 Steward — repo público y demo',
+          desc: 'RAG sobre reglamentos FIA con citas verificables, agente de telemetría LangGraph con HITL y steward forense que firma expedientes. 541 tests en verde, 74,3 % de cobertura, CI en Actions y licencia MIT.',
+          link: 'https://github.com/Nol3/F1-Steward',
+          linkLabel: 'Abrir repositorio',
+        },
         {
           label: 'Código fuente',
           title: '40+ repositorios públicos',
@@ -391,6 +471,8 @@ export const translations = {
       sending: 'Enviando...',
       successTitle: '¡Mensaje enviado!',
       successText: 'Gracias por contactarme. Te responderé lo antes posible.',
+      mailtoTitle: 'Tu cliente de correo está abierto',
+      mailtoText: 'He preparado el mensaje para que solo tengas que pulsar enviar. Si no se abre, escríbeme directamente a alejandrocp.dev@gmail.com.',
       error: 'No se pudo enviar el mensaje:',
     },
     footer: {
@@ -409,15 +491,21 @@ export const translations = {
     },
     hero: {
       hello: 'Hello, I\'m',
-      positioning: 'Software Engineer × Cybersecurity, Networking & DevOps',
+      positioning: 'Software Engineer × Cybersecurity, Networking & DevOps · Applied AI',
       roles: [
         'raw sockets in C',
+        'LLM agents with LangGraph',
         'kernel drivers in Python',
-        'containerized microservices',
-        'OWASP Top 10 hardening',
+        'RAG with verified citations',
       ],
       rolePrefix: 'I build',
       downloadCv: 'Download CV',
+      featured: {
+        eyebrow: 'Flagship project',
+        name: 'F1 Steward',
+        line: 'RAG over FIA regulations with verifiable citations, a telemetry agent with HITL and a forensic steward that signs dossiers.',
+        cta: 'Open workbench',
+      },
       bio: (
         <>
           I build, deploy and secure systems that have to hold up in
@@ -552,20 +640,77 @@ export const translations = {
       personal: 'Personal security project',
       allRepos: 'View all repositories',
       featured: {
-        badge: 'Work in progress · LLM application engineering',
-        title: 'F1 LLM Lab',
-        subtitle: 'RAG over FIA regulations + telemetry agent with FastF1 and LangGraph',
+        badge: 'Flagship project · AI engineering on real F1 data',
+        status: ['Public repo', 'MIT', 'CI green'],
+        title: 'F1 Steward',
+        subtitle: 'An AI steward that cites the rulebook, computes with data and signs dossiers',
         description:
-          'An LLM engineering lab built on real Formula 1 data, with two projects: a virtual steward that answers citing the exact article of the regulations (hybrid RAG with citation verification and evaluation against real ground truth) and a race engineer that analyses telemetry through deterministic tools with Pydantic schemas, persistent memory and human approval (HITL). Telemetry never enters the LLM context: the tools compute the aggregates and the model only ever sees summaries.',
-        bullets: [
-          { value: '1581', label: 'chunks indexed with hierarchy' },
-          { value: '15', label: 'evaluation cases with ground truth' },
-          { value: '2', label: 'observability platforms' },
-          { value: '4', label: 'FastF1 tools with Pydantic schemas' },
+          'Hybrid RAG over FIA regulations and real steward decisions, a FastF1 + LangGraph telemetry agent, a forensic steward that turns a clip into a signed dossier and deterministic triage with symbolic rules, a 3-voter panel and FTS5. Telemetry never enters the LLM context: tools compute the aggregates and the model only sees summaries. Citations are verified against the sources and decisions that matter go through real human approval (interrupt() + Command(resume)).',
+        pillars: [
+          {
+            n: '01',
+            name: 'Regulations',
+            tag: 'Hybrid RAG · verified citations',
+            desc: 'Answers citing the exact article through dense retrieval + BM25 + RRF and local reranking over 1,581 chunks and 45 FIA decisions. A citation that is not in the sources is blocked.',
+          },
+          {
+            n: '02',
+            name: 'Race Engineer',
+            tag: 'LangGraph · FastF1 · HITL',
+            desc: '6-node router, 4 tools with Pydantic schemas, SQLite memory per thread and a pause for human approval before any pit call.',
+          },
+          {
+            n: '03',
+            name: 'Forensic Steward',
+            tag: 'Video → dossier → signature',
+            desc: 'Clip → frames → dual-opinion observation → FIA category and precedents → md/json/PDF dossier that only counts once a person signs it.',
+          },
+          {
+            n: '04',
+            name: 'Deterministic Triage',
+            tag: 'Rules · 3-voter panel · FTS5',
+            desc: 'Contact kinematics, provenance-tagged predicates, Appendix L symbolic rules, Strict / LetThemRace / Data panel with 2-of-3 consensus and FTS5 citations. No LLM, no keys, same result every time.',
+          },
         ],
-        stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'RAGAS', 'LangSmith', 'Langfuse', 'FastAPI', 'pytest'],
-        note: 'The code will be published once the current development phase closes.',
-        mediaLabel: 'Demo generated by the agent: VER vs NOR telemetry comparison — Monza 2024',
+        decisions: [
+          {
+            title: 'Telemetry never reaches the LLM',
+            desc: 'pandas aggregates 2 × 632 samples × 8 channels; the model only sees the summary.',
+          },
+          {
+            title: 'A citation that does not exist is blocked',
+            desc: 'verify_citations flags missing articles in red. An article existing does not prove it supports the claim, and the UI says so.',
+          },
+          {
+            title: 'It abstains when it does not know',
+            desc: 'On the n=9 forensic eval it flags "something to review" in 8/9 cases but only asserts contact in 1/9.',
+          },
+        ],
+        bullets: [
+          { value: '541', label: 'tests green · smoke suite in ~4 s' },
+          { value: '76.9', label: '% measured coverage · 70 % threshold' },
+          { value: '1581', label: 'FIA chunks indexed with hierarchy' },
+          { value: '24', label: 'ground-truth cases (15 RAG + 9 forensic)' },
+        ],
+        legendTitle: 'Workbench colour code',
+        legend: [
+          { color: 'blue', label: 'deterministic data (pandas / Python)' },
+          { color: 'amber', label: 'LLM' },
+          { color: 'green', label: 'verified' },
+          { color: 'red', label: 'blocked' },
+        ],
+        limitsTitle: 'Measured limits, on the same card',
+        limits:
+          'Forensic evaluation with n=9: detection 8/9, asserted contact 1/9, category 1/4, cars 10 %; the negative control clip fails. Cost $0.0038 per analysis; 113 s average cold, 0.04 s cached. It is triage that abstains, not an oracle.',
+        stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'Ragas', 'LangSmith', 'Langfuse', 'FastAPI', 'React', 'pytest'],
+        mediaLabel: 'Agent output: VER vs NOR telemetry comparison — Monza 2024',
+        demoLabel: 'Open workbench',
+        demoHint: 'Preloaded data · no keys, no backend',
+        demo: 'https://nol3.vercel.app/demos/f1-steward/',
+        repo: 'https://github.com/Nol3/F1-Steward',
+        repoLabel: 'Code on GitHub',
+        caseLabel: 'Case study',
+        note: 'Static public demo; the full orchestrator runs locally with uv sync.',
       },
       cursus: {
         title: 'Under the hood — 42 Cursus',
@@ -628,8 +773,10 @@ export const translations = {
       categories: [
         { name: 'Cybersecurity & Networking', skills: ['OWASP Top 10', 'Pentesting', 'Raw Sockets (C)', 'Wireshark', 'CVE / NVD', 'Linux Hardening', 'UFW / iptables', 'TLS / SSL', 'SSH', 'WinDivert (kernel)'] },
         { name: 'Backend & Data', skills: ['Python', 'FastAPI', 'C / C++', 'Node.js', 'REST APIs', 'WebSockets', 'Celery / Redis', 'PostgreSQL', 'MongoDB', 'JWT / OAuth2', 'Pydantic v2'] },
+        { name: 'Applied AI & LLM', skills: ['LangChain / LCEL', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'Ragas', 'LangSmith', 'Langfuse', 'FastF1', 'HITL (interrupt)', 'Citation verification'] },
         { name: 'Frontend & Quality', skills: ['React 19', 'Angular (SSR)', 'TypeScript', 'WebAssembly', 'Tailwind CSS', 'Vite', 'pytest', 'Playwright (E2E)', 'TDD'] },
         { name: 'Infra & DevOps', skills: ['Docker / Compose', 'Traefik', 'Nginx', 'Linux (Debian, Ubuntu, Kali)', 'Git / GitHub Flow', 'CI/CD', 'Vercel', 'VMware'] },
+        { name: 'Systems & Low level', skills: ['C / C++', 'Raw Sockets', 'POSIX: pipes, fork, signals', 'Threads: mutex, semaphores', 'WebAssembly', 'WinDivert (driver)'] },
       ],
       extraLabel: 'Operations & Methodology',
       extra: ['ITIL', 'L1 / L1.5 Incident Management', 'Remote Troubleshooting', 'Scrum / Kanban', 'Code Review', 'Technical Documentation', 'Bash / Shell'],
@@ -647,6 +794,7 @@ export const translations = {
       welcome: [
         'Last login: Málaga, Spain · available immediately',
         'Loading Alejandro Cárdenas profile ....... [OK]',
+        'Flagship project: F1 Steward — demo at /demos/f1-steward/',
         '25 validated projects at 42 Málaga · Common Core 100% · 40+ public repos',
         '',
         'This terminal is real. Type a command and press Enter.',
@@ -657,6 +805,7 @@ export const translations = {
         { cmd: 'whoami', desc: 'Who I am, in four lines' },
         { cmd: 'cat perfil.txt', desc: 'Professional profile' },
         { cmd: 'ls proyectos/', desc: 'Projects with links' },
+        { cmd: 'open f1-steward', desc: 'Open the flagship project demo' },
         { cmd: 'cat skills.json', desc: 'Full technical stack' },
         { cmd: 'cat experiencia.log', desc: 'Professional track record' },
         { cmd: 'contact', desc: 'How to reach me' },
@@ -678,18 +827,24 @@ export const translations = {
         'through to containerized microservices under OWASP Top 10 standards.',
       ],
       projects: [
-        '01 · Vulnerability Scanner — C (raw sockets) + FastAPI + React 19',
+        '01 · F1 Steward — FIA RAG + LangGraph telemetry agent + forensic steward',
+        '     repo: https://github.com/Nol3/F1-Steward',
+        '     demo: https://nol3.vercel.app/demos/f1-steward/',
+        '02 · Vulnerability Scanner — C (raw sockets) + FastAPI + React 19',
         '     https://github.com/Nol3/Escaner-de-vulnerabilidades',
-        '02 · Bandwidth Limiter — Python + WinDivert at kernel level',
+        '03 · Bandwidth Limiter — Python + WinDivert at kernel level',
         '     https://github.com/Nol3/Internet_Limiter',
-        '03 · ft_transcendence — Docker microservices + Traefik + Angular/Django',
+        '04 · ft_transcendence — Docker microservices + Traefik + Angular/Django',
         '     https://github.com/Nol3/Transcendence',
-        '04 · Inception — Docker Compose infrastructure with TLS and NGINX',
+        '05 · Inception — Docker Compose infrastructure with TLS and NGINX',
         '     https://github.com/Nol3/Inception',
-        '05 · minishell — POSIX shell in C: parsing, pipes and signals',
+        '06 · minishell — POSIX shell in C: parsing, pipes and signals',
         '     https://github.com/Nol3/Minishell',
-        '06 · F1 LLM Lab — RAG over FIA rules + telemetry agent (in progress)',
-        '     demo: nol3.vercel.app/#terminal',
+      ],
+      openDemo: [
+        'Opening the F1 Steward workbench ....... [OK]',
+        '  https://nol3.vercel.app/demos/f1-steward/',
+        'Regulations · Race Engineer · Forensic Steward — preloaded data, no keys.',
       ],
       skills: [
         'languages    C · C++ · Python · TypeScript · JavaScript · SQL · Bash',
@@ -735,6 +890,13 @@ export const translations = {
       subtitle:
         'Everything I claim on this page has a link. If you want to see how I work before deciding, open any of these repositories — or hand me your code.',
       items: [
+        {
+          label: 'Flagship project',
+          title: 'F1 Steward — public repo and demo',
+          desc: 'RAG over FIA regulations with verified citations, a LangGraph telemetry agent with HITL and a forensic steward that signs dossiers. 541 tests green, 76.9 % coverage, GitHub Actions CI and MIT license.',
+          link: 'https://github.com/Nol3/F1-Steward',
+          linkLabel: 'Open repository',
+        },
         {
           label: 'Source code',
           title: '40+ public repositories',
@@ -788,6 +950,8 @@ export const translations = {
       sending: 'Sending...',
       successTitle: 'Message sent!',
       successText: 'Thanks for reaching out. I\'ll get back to you as soon as possible.',
+      mailtoTitle: 'Your mail client is open',
+      mailtoText: 'The message is ready — just hit send. If nothing opens, email me directly at alejandrocp.dev@gmail.com.',
       error: 'Could not send the message:',
     },
     footer: {
@@ -795,6 +959,6 @@ export const translations = {
       tagline: 'Software Engineer × Cybersecurity, Networking & DevOps',
     },
   },
-} as const;
+};
 
 export type Translation = typeof translations.es;

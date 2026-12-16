@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import CursorGlow from './components/CursorGlow';
@@ -28,6 +27,12 @@ function App() {
 
   return (
     <div className="bg-deep min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[110] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-500 focus:text-white focus:text-sm focus:font-medium"
+      >
+        Saltar al contenido
+      </a>
       {/* Scroll progress bar */}
       <div
         className="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-400 z-[100] transition-[width] duration-100"
@@ -44,7 +49,7 @@ function App() {
 
       <CursorGlow />
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Approach />

@@ -1,11 +1,10 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, BadgeCheck, Globe } from 'lucide-react';
+import { ExternalLink, Github, BadgeCheck, Globe, Rocket } from 'lucide-react';
 import { SectionTitle } from './SectionTitle';
 import { fadeUp, inView, staggerContainer } from '../motion';
 import { useLang } from '../i18n/LanguageContext';
 
-const ICONS = [Github, BadgeCheck, Globe];
+const ICONS = [Rocket, Github, BadgeCheck, Globe];
 
 const Evidence = () => {
   const { t } = useLang();
@@ -35,7 +34,7 @@ const Evidence = () => {
           initial="hidden"
           whileInView="visible"
           viewport={inView}
-          className="grid md:grid-cols-3 gap-5"
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
         >
           {ev.items.map((item, i) => {
             const Icon = ICONS[i % ICONS.length];
