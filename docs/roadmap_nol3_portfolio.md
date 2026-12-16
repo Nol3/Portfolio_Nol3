@@ -53,9 +53,11 @@ Estado de referencia: `nol3.vercel.app` desplegado por Vercel desde `main`; land
       landing con FAQ + JSON-LD y demo con el pack real FastF1 en Triage; 4/4 en verde.
 - [x] **Scripts de auditoría**: `npm run test:e2e`, `npm run audit:axe`, `npm run audit:lighthouse`
       y `npm run audit`; `reports/`, `test-results/` y `playwright-report/` quedan fuera de git.
-- [~] **Lighthouse automatizado**: `scripts/audit-lighthouse.mjs` ejecuta Lighthouse sobre home,
+- [x] **Lighthouse automatizado**: `scripts/audit-lighthouse.mjs` ejecuta Lighthouse sobre home,
       landing y demo, guarda JSON + resumen y aplica umbrales (performance ≥70, accessibility ≥90,
-      best-practices ≥90, SEO ≥90); resultados de la última pasada en `RAG_F1\docs\2026-12-16_q1_q2_q3_cierre.md`.
+      best-practices ≥90, SEO ≥90). Última pasada en vivo (2026-12-16): home **93/100/100/100**,
+      landing **99/100/100/100**, demo **85/100/100/100** (performance/accessibility/best-practices/SEO),
+      3/3 dentro de umbral; resumen en `RAG_F1\docs\auditoria_2026-12-16\lighthouse_summary.json`.
 - [ ] **Presupuesto de rendimiento**: vigilar tamaño del bundle JS (>430 KB en la demo) y cargar
       vídeos/imágenes con `loading="lazy"` cuando aplique.
 
