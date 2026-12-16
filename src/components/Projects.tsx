@@ -133,10 +133,14 @@ const Featured = () => {
               <Rocket size={12} />
               {f.badge}
             </span>
-            {f.status.map((s) => (
+            {f.status.map((s, i) => (
               <span
                 key={s}
-                className="px-2.5 py-1 rounded-full border border-emerald-500/25 bg-emerald-500/[0.07] text-[11px] font-mono text-emerald-300"
+                className={`px-2.5 py-1 rounded-full border text-[11px] font-mono ${
+                  i === 1
+                    ? 'border-white/10 bg-white/[0.03] text-slate-300'
+                    : 'border-emerald-500/25 bg-emerald-500/[0.07] text-emerald-300'
+                }`}
               >
                 {s}
               </span>
@@ -203,7 +207,7 @@ const Featured = () => {
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2">
                   {f.legendTitle}
                 </p>
-                <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
                   {f.legend.map((l) => (
                     <span key={l.label} className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
                       <span className={`w-2 h-2 rounded-full ${LEGEND_DOT[l.color] ?? 'bg-slate-400'}`} />

@@ -66,10 +66,10 @@ const Hero = () => {
               </h1>
               <motion.p
                 variants={fadeUp}
-                className="mt-4 inline-flex flex-wrap items-center gap-2 text-sm md:text-base text-slate-300 font-medium"
+                className="mt-4 flex items-start gap-2 text-sm md:text-base text-slate-300 font-medium"
               >
-                <Shield size={15} className="text-cyan-400" aria-hidden="true" />
-                {t.hero.positioning}
+                <Shield size={15} className="text-cyan-400 flex-shrink-0 mt-0.5 sm:mt-1" aria-hidden="true" />
+                <span>{t.hero.positioning}</span>
               </motion.p>
             </motion.div>
 
@@ -121,23 +121,23 @@ const Hero = () => {
                 href="/demos/f1-steward/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex w-full max-w-xl items-center gap-3.5 rounded-2xl border border-blue-500/25 bg-blue-500/[0.05] hover:border-blue-400/45 hover:bg-blue-500/[0.09] px-4 py-3 transition-all duration-200"
+                className="group flex w-full max-w-xl items-start gap-3.5 rounded-2xl border border-blue-500/30 bg-blue-500/[0.07] hover:border-blue-400/50 hover:bg-blue-500/[0.11] px-4 py-3.5 transition-all duration-200 shadow-lg shadow-blue-950/20"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-300 flex-shrink-0">
-                  <Rocket size={16} />
+                <span className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-300 flex-shrink-0">
+                  <Rocket size={17} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-blue-400">
+                  <span className="block text-[10px] font-mono uppercase tracking-[0.22em] text-blue-300">
                     {t.hero.featured.eyebrow}
                   </span>
-                  <span className="block text-sm font-semibold text-white">
+                  <span className="block text-base font-semibold text-white">
                     {t.hero.featured.name}
                   </span>
-                  <span className="block text-xs text-slate-400 leading-snug">
+                  <span className="block text-[13px] text-slate-300 leading-snug mt-0.5">
                     {t.hero.featured.line}
                   </span>
                 </span>
-                <span className="ml-auto hidden sm:inline-flex items-center gap-1 text-xs font-medium text-cyan-300 whitespace-nowrap group-hover:text-cyan-200">
+                <span className="ml-auto hidden sm:inline-flex items-center gap-1 self-center rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 whitespace-nowrap group-hover:border-cyan-400/40 group-hover:text-cyan-200 transition-colors duration-200">
                   {t.hero.featured.cta}
                   <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-200" />
                 </span>

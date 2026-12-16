@@ -224,7 +224,7 @@ export const translations = {
         limits:
           'Evaluación forense con n=9: detección 8/9, contacto afirmado 1/9, categoría 1/4, coches 10 %; el clip de control negativo falla. El set de triaje es sintético (n=8): 8/8 en modo completo, 5/8 solo con telemetría. Coste $0,0038 por análisis; 113 s de media en frío y 0,04 s con caché. Es un triaje que se abstiene, no un oráculo.',
         stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'Ragas', 'LangSmith', 'Langfuse', 'FastAPI', 'React', 'pytest'],
-        mediaLabel: 'Salida del agente: comparativa de telemetría VER vs NOR — Monza 2024',
+        mediaLabel: 'Salida del agente: telemetría VER vs NOR · Monza 2024',
         demoLabel: 'Abrir workbench',
         demoHint: 'Datos precargados · sin claves ni backend',
         demo: 'https://nol3.vercel.app/demos/f1-steward/',
@@ -703,7 +703,7 @@ export const translations = {
         limits:
           'Forensic evaluation with n=9: detection 8/9, asserted contact 1/9, category 1/4, cars 10 %; the negative control clip fails. The triage set is synthetic (n=8): 8/8 in full mode, 5/8 with telemetry only. Cost $0.0038 per analysis; 113 s average cold, 0.04 s cached. It is triage that abstains, not an oracle.',
         stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'Ragas', 'LangSmith', 'Langfuse', 'FastAPI', 'React', 'pytest'],
-        mediaLabel: 'Agent output: VER vs NOR telemetry comparison — Monza 2024',
+        mediaLabel: 'Agent output: VER vs NOR telemetry · Monza 2024',
         demoLabel: 'Open workbench',
         demoHint: 'Preloaded data · no keys, no backend',
         demo: 'https://nol3.vercel.app/demos/f1-steward/',
