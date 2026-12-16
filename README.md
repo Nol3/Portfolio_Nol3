@@ -1,46 +1,26 @@
 # Portfolio — Alejandro Cárdenas
 
-Portfolio personal de [Alejandro Cárdenas](https://nol3.vercel.app/) — Full Stack Developer formado en 42 Málaga.
+Personal portfolio (React + TypeScript + Vite + Tailwind) deployed at **https://nol3.vercel.app/**.
 
-## Stack
+## Featured project: F1-Steward
 
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- EmailJS (formulario de contacto)
-- i18n ES/EN integrado
+**F1-Steward — explainable open-source Formula 1 race steward** (MIT): FIA regulations RAG with
+verified citations, FastF1 telemetry agent with LangGraph + human-in-the-loop, video forensic
+steward with signed PDF dossiers and deterministic incident triage (kinematics, symbolic rules,
+3-voter panel, FTS5/BM25).
 
-## Desarrollo
+- Live workbench: https://nol3.vercel.app/demos/f1-steward/
+- Landing: https://nol3.vercel.app/f1-steward/
+- Source code: https://github.com/Nol3/F1-Steward
+- Release: https://github.com/Nol3/F1-Steward/releases/tag/v1.1.0
+
+The interactive demo lives in `public/demos/f1-steward/` (static build with preloaded fixtures,
+no keys or backend exposed). The landing page lives in `public/f1-steward/index.html`.
+
+## Development
 
 ```bash
 npm install
 npm run dev
-```
-
-## Producción
-
-```bash
 npm run build
-npm run preview
 ```
-
-## Variables de entorno
-
-Copiar `.env.example` a `.env` y rellenar las credenciales de EmailJS:
-
-```
-VITE_EMAILJS_SERVICE_ID=
-VITE_EMAILJS_TEMPLATE_ID=
-VITE_EMAILJS_PUBLIC_KEY=
-```
-
-## Deploy
-
-Automatizado en Vercel (`nol3.vercel.app`).
-
-## Estructura
-
-- `src/components/` — secciones de la página (Hero, About, Projects, Skills, Contact, Header, Footer)
-- `src/hooks/` — `useScrollReveal`, `useTypewriter`
-- `src/i18n/` — traducciones ES/EN (`translations.ts`, `LanguageContext.tsx`)
-- `public/` — imágenes, favicon, og-image, robots.txt, sitemap.xml
