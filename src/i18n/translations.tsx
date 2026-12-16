@@ -190,7 +190,7 @@ export const translations = {
             n: '04',
             name: 'Triaje determinista',
             tag: 'Reglas · panel de 3 · FTS5',
-            desc: 'Cinemática en el contacto, predicados con procedencia, reglas simbólicas del Apéndice L, panel Strict / LetThemRace / Data con consenso 2/3 y citas FTS5. Sin LLM, sin claves y mismo resultado siempre.',
+            desc: 'Cinemática en el contacto, predicados con procedencia, reglas simbólicas del Apéndice L, panel Strict / LetThemRace / Data con consenso 2/3 y citas FTS5. Incluye adaptador FastF1 real (decímetros → metros) y unidades explícitas. Sin LLM, sin claves y mismo resultado siempre.',
           },
         ],
         decisions: [

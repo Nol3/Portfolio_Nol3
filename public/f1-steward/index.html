@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>F1-Steward — Explainable F1 Race Steward (RAG, telemetría, forense y triaje)</title>
-  <meta name="description" content="F1-Steward: steward de F1 explicable y open source (MIT). RAG sobre reglamentos FIA con citas verificadas, telemetría FastF1 con LangGraph y HITL, steward forense con PDF firmado y triaje determinista con reglas, panel de 3 comisarios y FTS5." />
+  <meta name="description" content="F1-Steward: steward de F1 explicable y open source (MIT). RAG sobre reglamentos FIA con citas verificadas, telemetría FastF1 con LangGraph y HITL, steward forense con PDF firmado, triaje determinista con reglas, panel de 3 comisarios y FTS5, y adaptador FastF1 real (decímetros a metros)." />
   <meta name="keywords" content="F1-Steward, F1 Steward, race steward, F1, FIA, RAG, citas verificadas, FastF1, LangGraph, FastAPI, React, telemetría, steward forense, triaje determinista, FTS5, human-in-the-loop, open source" />
   <meta name="author" content="Alejandro Cárdenas Parejo" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -40,6 +40,13 @@
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
       "description": "Explainable open-source F1 race steward: FIA regulations RAG with verified citations, FastF1 telemetry agent with LangGraph and HITL, video forensic steward with signed PDF and deterministic incident triage (kinematics, symbolic rules, three-voter panel, FTS5).",
       "keywords": "F1-Steward, F1 Steward, race steward, FIA regulations, RAG, FastF1, LangGraph, FastAPI, React, telemetry, human-in-the-loop, FTS5",
+      "featureList": [
+        "RAG híbrido sobre reglamentos FIA con citas verificadas",
+        "Agente de telemetría FastF1 con LangGraph y HITL",
+        "Steward forense de vídeo con expediente PDF firmado",
+        "Triaje determinista con reglas, panel de 3 comisarios y FTS5",
+        "Adaptador FastF1 real con contrato de unidades (decímetros a metros)"
+      ],
       "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"}
     }
   </script>
@@ -122,7 +129,7 @@
       <tbody>
         <tr><td>Evidencia de reglamento</td><td>Respuesta del LLM con citas</td><td>Citas verificadas contra las fuentes; artículo inexistente marcado <code>invalid</code>; el texto verificado no se reescribe con otro LLM</td></tr>
         <tr><td>Vídeo / forense</td><td>Normalmente no hay vídeo</td><td>Vídeo → expediente PDF, tira de fotogramas anotada, firma humana y caso sintético reproducible</td></tr>
-        <tr><td>Triaje de telemetría</td><td>LLM o panel de personas LLM</td><td>Determinista y auditable: cinemática, predicados con procedencia, reglas Apéndice L, panel 3 (Strict / LetThemRace / Data) con consenso 2/3, ablación de título y FTS5</td></tr>
+        <tr><td>Triaje de telemetría</td><td>LLM o panel de personas LLM</td><td>Determinista y auditable: cinemática, predicados con procedencia, reglas Apéndice L, panel 3 (Strict / LetThemRace / Data) con consenso 2/3, ablación de título, FTS5 y adaptador FastF1 real (decímetros → metros, unidades explícitas)</td></tr>
         <tr><td>Control humano</td><td>Solo UI</td><td><code>interrupt()</code> / <code>Command(resume)</code>, checkpointer SQLite, <code>thread_id</code>, API y PDF firmado</td></tr>
         <tr><td>Coste y límites</td><td>Sin tope por petición</td><td>Presupuesto USD por petición (HTTP 402), rate limit, timeout, errores sin filtrar excepciones</td></tr>
         <tr><td>Evaluación</td><td>Una métrica suelta</td><td>Evals con <code>n</code>: 545 tests, 76.97 % cobertura, 8 packs de regresión de triaje, 6 conversaciones P2, 9 clips P3</td></tr>
@@ -134,7 +141,7 @@
       <li><strong>FIA Virtual Steward:</strong> RAG híbrido (Qdrant + BM25 + reranking) + índice FTS5 SQLite; <code>/regulations/ask</code> y <code>/regulations/search</code>.</li>
       <li><strong>F1 Race Engineer:</strong> herramientas FastF1, LangGraph, memoria SQLite por hilo, HITL y presupuesto de coste.</li>
       <li><strong>Steward forense:</strong> vídeo → observación por afirmación → taxonomía → expediente MD/JSON/PDF → firma humana; subgrafo LangGraph con <code>thread_id</code>.</li>
-      <li><strong>Triaje determinista:</strong> <code>POST /incidents/triage</code>; sin LLM ni claves; reglas simbólicas, panel de tres comisarios, vecinos por cinemática y citas FTS5.</li>
+      <li><strong>Triaje determinista:</strong> <code>POST /incidents/triage</code>; sin LLM ni claves; reglas simbólicas, panel de tres comisarios, vecinos por cinemática y citas FTS5. Incluye adaptador FastF1 real (decímetros → metros) y la demo trae 3 packs sintéticos + 1 ejemplo real de Monza 2024 (VER/NOR).</li>
     </ul>
 
     <h2>Honestidad y límites</h2>
@@ -146,6 +153,32 @@
     </ul>
 
     <p class="note">La demo pública es estática y lleva fixtures precargados: no expone claves ni backend. El backend FastAPI, el RAG, LangGraph y el pipeline forense se ejecutan en local desde el repositorio (MIT).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿F1-Steward da sanciones oficiales?</summary>
+      <p>No. Es un steward explicable de investigación: propone <code>PENALTY</code>, <code>NFA</code> o <code>REVIEW</code> con evidencia y la decisión final la firma una persona. No está afiliado a la FIA ni a la Fórmula 1.</p>
+    </details>
+    <details>
+      <summary>¿Usa un LLM para el triaje de telemetría?</summary>
+      <p>No en la ruta por defecto. La cinemática, las reglas simbólicas, el panel de tres comisarios y las citas FTS5 son deterministas; el LLM queda para el RAG y el agente de carrera, con presupuesto y aprobación humana.</p>
+    </details>
+    <details>
+      <summary>¿Puedo probar la demo sin claves ni backend?</summary>
+      <p>Sí. La demo pública lleva resultados precargados y también permite analizar los packs en modo estático; el backend FastAPI se arranca en local desde el repositorio MIT.</p>
+    </details>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "¿F1-Steward da sanciones oficiales?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un steward explicable de investigación: propone PENALTY, NFA o REVIEW con evidencia y la decisión final la firma una persona. No está afiliado a la FIA ni a la Fórmula 1."}},
+          {"@type": "Question", "name": "¿Usa un LLM para el triaje de telemetría?", "acceptedAnswer": {"@type": "Answer", "text": "No en la ruta por defecto. La cinemática, las reglas simbólicas, el panel de tres comisarios y las citas FTS5 son deterministas; el LLM queda para el RAG y el agente de carrera, con presupuesto y aprobación humana."}},
+          {"@type": "Question", "name": "¿Puedo probar la demo sin claves ni backend?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La demo pública lleva resultados precargados y también permite analizar los packs en modo estático; el backend FastAPI se arranca en local desde el repositorio MIT."}}
+        ]
+      }
+    </script>
 
     <footer>
       Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://github.com/Nol3/F1-Steward">github.com/Nol3/F1-Steward</a> · Licencia MIT.
