@@ -29,9 +29,13 @@ Estado de referencia: `nol3.vercel.app` desplegado por Vercel desde `main`; land
 - [x] Imagen OG de la demo 1200×630 y título canónico `F1-Steward — Explainable F1 Race Steward`.
 - [x] Backlinks propios: README del perfil `github.com/Nol3`, README del repo de F1-Steward y
       descripción/topics del repo.
-- [ ] **Google Search Console**: propiedad `https://nol3.vercel.app/` sin verificar (el modal no
-      respondió a la automatización). Verificar con etiqueta HTML y solicitar indexación de `/`,
-      `/demos/f1-steward/` y `/f1-steward/`.
+- [x] **Google Search Console**: propiedad `https://nol3.vercel.app/` verificada (archivo
+      `public/googlec341ecc98db2c4a8.html`, servido en producción). Comprobado en Inspección de
+      URLs el 2026-12-17: la home `/` **está indexada**; `/f1-steward/` y `/demos/f1-steward/`
+      todavía no («Google no reconoce esta URL»); `/sitemap.xml` enviado y leído el 17-dic-2026
+      (estado Correcto, 3 URLs descubiertas). «Solicitar indexación» intentado para `/` y
+      `/f1-steward/`: Google responde **«Cuota superada»** (límite diario de la propiedad) →
+      reintentar mañana.
 - [ ] **Backlink externo**: publicar un post técnico o entrada de directorio que enlace la landing;
       sin autoridad externa el ranking de marca no se puede garantizar.
 - [ ] **Monitorizar queries de marca** (`F1-Steward`, `F1 Steward`, `site:nol3.vercel.app f1-steward`).
