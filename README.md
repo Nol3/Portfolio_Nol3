@@ -11,6 +11,7 @@ steward with signed PDF dossiers and deterministic incident triage (kinematics, 
 
 - Live workbench: https://nol3.vercel.app/demos/f1-steward/
 - Landing: https://nol3.vercel.app/f1-steward/
+- Case study: https://nol3.vercel.app/f1-steward/caso-estudio/
 - Source code: https://github.com/Nol3/F1-Steward
 - Release: https://github.com/Nol3/F1-Steward/releases/tag/v1.1.0
 

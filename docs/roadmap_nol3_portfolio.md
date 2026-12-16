@@ -63,8 +63,9 @@ Estado de referencia: `nol3.vercel.app` desplegado por Vercel desde `main`; land
 
 ## P2 — evolución
 
-- [ ] Añadir una sección de caso de estudio con el antes/después del triaje y el benchmark n=8
-      (con la etiqueta de sintético bien visible).
+- [x] **Caso de estudio**: `/f1-steward/caso-estudio/` con `Article` + `FAQPage` +
+      `BreadcrumbList`, arquitectura, decisiones, cifras (incluido el 1/4 real), límites y enlaces
+      a demo/repo; enlazado desde la landing, el `sitemap.xml` y `llms.txt`; E2E y axe lo cubren.
 - [ ] Enlazar la ficha de F1-Steward desde el README del perfil y desde un post técnico.
 - [ ] Revisar copy ES/EN cuando cambien métricas de tests/cobertura (hoy `translations.tsx` es la
       fuente de la ficha).

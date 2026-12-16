@@ -33,4 +33,23 @@ test.describe('F1-Steward — landing y demo', () => {
     await expect(page.getByRole('button', { name: /Descargar el resultado del triaje en JSON/i })).toBeVisible();
     await expect(page.locator('body')).toContainText(/triage-kinematics-2026\.1/);
   });
+
+  test('el caso de estudio tiene Article + FAQPage + BreadcrumbList y enlaces a demo y repo', async ({ page }) => {
+    await page.goto('/f1-steward/caso-estudio/');
+    await expect(page).toHaveTitle(/Caso de estudio F1-Steward/);
+    await expect(page.locator('h1')).toContainText(/F1-Steward/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://nol3.vercel.app/f1-steward/caso-estudio/',
+    );
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = blocks.map((block) => JSON.parse(block)['@type']);
+    expect(types).toEqual(expect.arrayContaining(['Article', 'FAQPage', 'BreadcrumbList']));
+    const article = blocks.map((block) => JSON.parse(block)).find((item) => item['@type'] === 'Article');
+    expect(article.headline).toMatch(/F1-Steward/);
+    await expect(page.locator('body')).toContainText(/1\/4/);
+    await expect(page.locator('body')).toContainText(/545/);
+    await expect(page.locator('a[href="https://nol3.vercel.app/demos/f1-steward/"]').first()).toBeVisible();
+    await expect(page.locator('a[href="https://github.com/Nol3/F1-Steward"]').first()).toBeVisible();
+  });
 });

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caso de estudio F1-Steward: steward de F1 explicable, RAG, FastF1 y triaje determinista</title>
+  <meta name="description" content="Caso de estudio de F1-Steward: cómo se construyó un steward de F1 open source con RAG verificado, agente FastF1 con HITL, steward forense con PDF firmado y triaje determinista. Arquitectura, decisiones, 545 tests, 76,97 % de cobertura y límites medidos." />
+  <meta name="keywords" content="F1-Steward, caso de estudio, steward F1, RAG FIA, FastF1, LangGraph, HITL, triaje determinista, FastAPI, React, human-in-the-loop, FTS5, open source" />
+  <meta name="author" content="Alejandro Cárdenas Parejo" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#050a18" />
+  <link rel="canonical" href="https://nol3.vercel.app/f1-steward/caso-estudio/" />
+  <link rel="icon" type="image/svg+xml" href="/demos/f1-steward/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="F1-Steward" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Caso de estudio F1-Steward: un steward de F1 explicable y medido" />
+  <meta property="og:description" content="RAG con citas verificadas, FastF1 + LangGraph con HITL, steward forense con PDF firmado y triaje determinista. Decisiones de ingeniería, cifras y límites reales." />
+  <meta property="og:url" content="https://nol3.vercel.app/f1-steward/caso-estudio/" />
+  <meta property="og:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-16" />
+  <meta property="article:modified_time" content="2026-12-17" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caso de estudio F1-Steward" />
+  <meta name="twitter:description" content="Cómo construí un steward de F1 explicable: RAG verificado, FastF1 con HITL, forense con PDF firmado y triaje determinista. Cifras y límites." />
+  <meta name="twitter:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Cómo construí F1-Steward: un steward de F1 explicable, medido y con límites",
+      "description": "Caso de estudio técnico de F1-Steward: arquitectura, decisiones de ingeniería, evaluación real y sintética, y límites medidos.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-17",
+      "inLanguage": "es-ES",
+      "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "publisher": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nol3.vercel.app/f1-steward/caso-estudio/"},
+      "image": "https://nol3.vercel.app/demos/f1-steward/og-image.png",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "F1-Steward",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, Linux, macOS",
+        "url": "https://nol3.vercel.app/f1-steward/",
+        "codeRepository": "https://github.com/Nol3/F1-Steward",
+        "license": "https://opensource.org/licenses/MIT"
+      },
+      "keywords": "F1-Steward, race steward, FIA regulations, RAG, FastF1, LangGraph, HITL, FTS5, triage"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿F1-Steward decide sanciones oficiales?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un steward explicable de investigación: propone PENALTY, NFA o REVIEW con evidencia y la decisión final la firma una persona. No está afiliado a la FIA ni a la Fórmula 1."}},
+        {"@type": "Question", "name": "¿El triaje de telemetría usa un LLM?", "acceptedAnswer": {"@type": "Answer", "text": "No en la ruta por defecto. La cinemática, los predicados con procedencia, las reglas simbólicas, el panel de tres comisarios y las citas FTS5 son deterministas; el LLM queda para el RAG y el agente de carrera, con presupuesto y aprobación humana."}},
+        {"@type": "Question", "name": "¿Qué límites tiene el benchmark de triaje?", "acceptedAnswer": {"@type": "Answer", "text": "El set sintético de regresión es n=8 (8/8 en modo completo, 5/8 solo con telemetría) y el set real de FastF1 es n=4 con etiquetas de categoría FIA: 1/4. No es una muestra representativa de la FIA; el corpus local no incluye el Apéndice L ni las DSG."}},
+        {"@type": "Question", "name": "¿Puedo ejecutarlo en local?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El repositorio es MIT; con uv sync y la demo pública estática se puede ver el workbench sin claves, y el backend FastAPI se arranca en local con el README del proyecto."}}
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://nol3.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "F1-Steward", "item": "https://nol3.vercel.app/f1-steward/"},
+        {"@type": "ListItem", "position": 3, "name": "Caso de estudio", "item": "https://nol3.vercel.app/f1-steward/caso-estudio/"}
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: #050a18;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono, .eyebrow, .chip, code, footer, .crumb, .meta { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: #7dd3fc; text-decoration: none; }
+    a:hover { color: #bae6fd; text-decoration: underline; }
+    :focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 72px; }
+    .crumb { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: #94a3b8; }
+    .crumb .b { color: #60a5fa; }
+    .crumb .c { color: #22d3ee; }
+    .crumb .sep { color: #94a3b8; }
+    .eyebrow { color: #7dd3fc; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; margin: 28px 0 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 12px 0; color: #fff; }
+    h1 .grad { background: linear-gradient(135deg, #60a5fa, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2 { margin-top: 42px; font-size: 1.4rem; line-height: 1.25; color: #fff; }
+    h2::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 12px; border-radius: 2px; background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+    h3 { margin-top: 26px; font-size: 1.05rem; color: #e2e8f0; }
+    p, li { color: #cbd5e1; }
+    p.lead { color: #e2e8f0; font-size: 1.1rem; }
+    .meta { color: #94a3b8; font-size: 12px; margin: 8px 0 0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+    .btn { display: inline-block; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #e2e8f0; font-weight: 500; font-size: 14px; }
+    .btn:hover { border-color: rgba(255,255,255,.3); text-decoration: none; color: #fff; }
+    .btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .btn.primary:hover { background: #2563eb; }
+    .btn.cyan { border-color: rgba(6,182,212,.4); background: rgba(6,182,212,.1); color: #67e8f9; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .chip { font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(59,130,246,.25); background: rgba(59,130,246,.08); color: #93c5fd; }
+    .chip.ok { border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.1); color: #6ee7b7; }
+    .card { border: 1px solid #1e293b; background: #0c1428; border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+    .card h3 { margin-top: 0; }
+    .note { border-left: 3px solid #3b82f6; padding: 12px 14px; background: rgba(59,130,246,.08); color: #e2e8f0; font-size: .95rem; border-radius: 0 10px 10px 0; }
+    .warn { border-left-color: #f59e0b; background: rgba(245,158,11,.08); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; border: 1px solid #1e293b; border-radius: 12px; overflow: hidden; display: block; overflow-x: auto; }
+    th, td { border-bottom: 1px solid #1e293b; border-left: 1px solid #1e293b; padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #0c1428; color: #fff; font-weight: 600; }
+    td:first-child, th:first-child { border-left: 0; }
+    tr:last-child td { border-bottom: 0; }
+    code { background: #0c1428; border: 1px solid #1e293b; border-radius: 5px; padding: 1px 5px; font-size: .86em; color: #93c5fd; word-break: break-word; }
+    pre { background: #0c1428; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.55; }
+    pre code { border: 0; padding: 0; background: transparent; }
+    details { border: 1px solid #1e293b; border-radius: 12px; padding: 13px 16px; margin: 10px 0; background: #0c1428; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+    summary:hover { color: #bae6fd; }
+    footer { margin-top: 46px; color: #94a3b8; font-size: 12px; border-top: 1px solid #1e293b; padding-top: 16px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    @media (max-width: 640px) { .wrap { padding-top: 24px; } h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="crumb" href="https://nol3.vercel.app/">
+      <span class="b">&lt;</span>AC<span class="c">.</span>dev<span class="b"> /&gt;</span>
+      <span class="sep">/</span><span>proyectos</span><span class="sep">/</span><span>f1-steward</span><span class="sep">/</span><span>caso-estudio</span>
+    </a>
+
+    <p class="eyebrow">Caso de estudio · F1-Steward</p>
+    <h1>Cómo construí <span class="grad">F1-Steward</span>: un steward de F1 explicable, medido y con límites</h1>
+    <p class="lead">Un proyecto que responde preguntas sobre reglamentos de la FIA con citas verificadas, usa telemetría FastF1 sin meterla en el contexto de un LLM, convierte un vídeo en un expediente PDF firmado por una persona y triaja incidentes con reglas deterministas. Este es el porqué de cada decisión y lo que los números dicen de verdad.</p>
+    <p class="meta">Alejandro Cárdenas Parejo · Actualizado el 17 de diciembre de 2026 · Lectura ~8 min</p>
+    <div class="cta">
+      <a class="btn primary" href="https://nol3.vercel.app/demos/f1-steward/">Abrir la demo pública ↗</a>
+      <a class="btn cyan" href="https://github.com/Nol3/F1-Steward">Código en GitHub (MIT) ↗</a>
+      <a class="btn" href="https://nol3.vercel.app/f1-steward/">Ficha del proyecto</a>
+    </div>
+    <div class="chips">
+      <span class="chip ok">545 tests · CI verde</span>
+      <span class="chip">76,97 % cobertura en clon limpio</span>
+      <span class="chip">Python · FastAPI · LangGraph · React</span>
+      <span class="chip">MIT · demo sin claves</span>
+    </div>
+
+    <h2>El problema: una respuesta convincente no es una respuesta comprobable</h2>
+    <p>La mayoría de demos de «steward con IA» hacen lo mismo: meten el reglamento en un prompt, piden un veredicto y responden con seguridad. Para un proyecto de portfolio eso impresiona dos minutos; para ingeniería de verdad deja tres agujeros: no puedes comprobar de dónde sale cada cita, el modelo puede inventar un artículo y la decisión final queda en manos de un texto generado.</p>
+    <p>F1-Steward se diseñó al revés. La evidencia va primero y el modelo solo entra donde aporta: entender una pregunta, resumir datos agregados y redactar. Las decisiones que importan tienen tres propiedades: <strong>se pueden reproducir</strong>, <strong>se pueden auditar</strong> y <strong>se pueden firmar</strong>.</p>
+    <div class="note"><strong>No es un oráculo ni una sanción oficial.</strong> Es un steward explicable de investigación, no afiliado a la FIA ni a la Fórmula 1. Propone <code>PENALTY</code>, <code>NFA</code> o <code>REVIEW</code> con evidencia; la decisión final la firma una persona.</div>
+
+    <h2>Arquitectura: cuatro módulos, un solo orquestador</h2>
+    <div class="card">
+      <h3>01 · FIA Virtual Steward — RAG con citas verificadas</h3>
+      <p>Recuperación híbrida (Qdrant + BM25 + RRF + reranking local) sobre reglamentos y decisiones reales de la FIA. Cada respuesta se contrasta con la fuente: si el modelo cita un artículo que no existe en el corpus, la cita se marca como <code>invalid</code>. Si el artículo existe pero no respalda la frase, la interfaz lo dice: existencia no es entailment.</p>
+    </div>
+    <div class="card">
+      <h3>02 · Race Engineer — FastF1 + LangGraph con HITL real</h3>
+      <p>Un router de seis nodos con herramientas de telemetría definidas con Pydantic, memoria SQLite por hilo y un <code>interrupt()</code> real antes de cualquier orden de parada. La telemetría no entra al contexto del LLM: pandas agrega las series y el modelo solo ve el resumen. La aprobación humana se reanuda con <code>Command(resume)</code> y queda en el checkpointer.</p>
+    </div>
+    <div class="card">
+      <h3>03 · Steward forense — de un clip a un expediente que solo vale firmado</h3>
+      <p>El clip se separa en fotogramas; la visión observa por afirmaciones con doble opinión; una taxonomía asigna categoría y precedentes FIA; se genera un expediente MD/JSON/PDF con tira de fotogramas. El expediente firmado y el informe se regeneran con la decisión humana. El caso sintético del repositorio es reproducible sin metraje de televisión.</p>
+    </div>
+    <div class="card">
+      <h3>04 · Triaje determinista — reglas, panel de 3 y FTS5</h3>
+      <p>Sin LLM y sin claves. Cinemática alrededor del contacto, predicados con procedencia, reglas simbólicas con <code>rule_id</code> y referencias legibles, panel de tres comisarios (<code>Strict</code>, <code>LetThemRace</code>, <code>Data</code>) con consenso 2/3, vecinos por coseno 8-d y citas FTS5/BM25. Incluye un <strong>adaptador FastF1 real</strong> que convierte X/Y de decímetros a metros y expone un contrato de unidades explícito; los campos desconocidos son <code>null</code>, nunca <code>false</code>.</p>
+    </div>
+
+    <h2>Tres decisiones que cambiaron el proyecto</h2>
+    <h3>1. La telemetría no entra al LLM</h3>
+    <p>Un LLM mirando 632 muestras × 8 canales inventa patrones. Las herramientas calculan medias, mínimos, frenadas y huecos; el modelo recibe el resumen y decide qué preguntar. En el triaje, la cinemática ni siquiera pasa por un modelo: se calcula con Python y se explica con números.</p>
+    <h3>2. Cita que no existe, cita bloqueada</h3>
+    <p>El verificador comprueba que el artículo citado está en el corpus y que hay texto de apoyo. Un artículo inventado se marca en rojo. Cuando el artículo existe pero el soporte es dudoso, se dice explícitamente; no se convierte una coincidencia léxica en una prueba.</p>
+    <h3>3. Unidad y desconocido forman parte del contrato</h3>
+    <p>El adaptador de FastF1 convierte las coordenadas de decímetros a metros (<code>0.1</code>), pasa el tiempo a segundos relativos al contacto y guarda año, GP, sesión, pilotos y warnings. Si falta un canal o una muestra, el campo queda como <code>null</code> y el veredicto puede ser <code>REVIEW</code>; no se rellena con ceros para que el número quede bonito.</p>
+    <pre><code>uv run python scripts/extraer_pack_fastf1.py --year 2024 --gp Monza --session R \
+  --drivers VER NOR --lap 1 --t-center 10 --half-window 2 --out pack.json</code></pre>
+
+    <h2>Qué cambia frente a un demo típico</h2>
+    <table>
+      <thead><tr><th>Capacidad</th><th>Demo típico</th><th>F1-Steward</th></tr></thead>
+      <tbody>
+        <tr><td>Evidencia de reglamento</td><td>Respuesta del LLM con citas</td><td>Citas verificadas contra las fuentes; artículo inexistente marcado <code>invalid</code>; el texto verificado no se reescribe con otro LLM</td></tr>
+        <tr><td>Vídeo / forense</td><td>Normalmente no hay vídeo</td><td>Vídeo → expediente PDF, tira de fotogramas anotada, firma humana y caso sintético reproducible</td></tr>
+        <tr><td>Triaje de telemetría</td><td>LLM o panel de personas LLM</td><td>Determinista y auditable: cinemática, predicados con procedencia, reglas Apéndice L, panel 3 con consenso 2/3, ablación de título, FTS5 y adaptador FastF1 real</td></tr>
+        <tr><td>Control humano</td><td>Solo UI</td><td><code>interrupt()</code> / <code>Command(resume)</code>, checkpointer SQLite, <code>thread_id</code>, API y PDF firmado</td></tr>
+        <tr><td>Coste y límites</td><td>Sin tope por petición</td><td>Presupuesto USD por petición (HTTP 402), rate limit, timeout y errores sin filtrar excepciones</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Lo que dicen los números (y lo que no)</h2>
+    <p>Las cifras se miden en un clon limpio, sin PDFs de la FIA ni caché FastF1 locales. El repositorio incluye el verificador que compara las cifras de la documentación con la medición; si no coinciden, la CI falla.</p>
+    <table>
+      <thead><tr><th>Métrica</th><th>Valor</th><th>Cómo se mide</th></tr></thead>
+      <tbody>
+        <tr><td>Tests</td><td><strong>545</strong></td><td>Suite completa en verde; smoke de 30 casos como puerta rápida</td></tr>
+        <tr><td>Cobertura</td><td><strong>76,97 %</strong></td><td>5948 sentencias, 1370 sin cubrir; 45 módulos ≥15 sentencias, media 83,9 %</td></tr>
+        <tr><td>CI</td><td>2 jobs: <code>test</code> + <code>frontend</code></td><td>ruff, pytest con cobertura, ramas de <code>graph.py</code>, verificador de números y <code>npm ci && npm run build</code></td></tr>
+        <tr><td>Triaje sintético</td><td>n=8: full 8/8 · rules_only 8/8 · telemetry_only 5/8 · title_prior 6/8</td><td>Set de regresión; <code>title_prior</code> demuestra la fuga de etiqueta que no usamos por defecto</td></tr>
+        <tr><td>Triaje real</td><td><strong>n=4: 1/4</strong></td><td>Casos de la sprint de Singapur 2026 extraídos de FastF1 y etiquetados con mensajes FIA (categoría/disposición, no sanción final)</td></tr>
+        <tr><td>Forense</td><td>n=9: detección 8/9 · contacto afirmado 1/9 · categoría 1/4</td><td>El modelo se abstiene cuando no ve contacto; el control negativo falla y se declara</td></tr>
+        <tr><td>Coste forense</td><td>~$0,0038 por análisis · 113 s en frío · 0,04 s con caché</td><td>Medición local; un número medido tiene fecha de caducidad</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn"><strong>El dato más importante es el 1/4 real.</strong> En los cuatro casos reales de dos coches, el triaje solo acierta uno: la telemetría pública tiene ~11,8 m de resolución, el instante del mensaje FIA no es el del contacto y una etiqueta de categoría no equivale a una sanción final. El set sintético 8/8 no se presenta como precisión real; el set real sirve para enseñar el dominio donde el sistema todavía se queda corto. Hay un roadmap con el siguiente paso: ≥30 casos reales revisados por personas.</div>
+
+    <h2>Límites que están escritos en el propio producto</h2>
+    <ul>
+      <li>No es un oráculo ni una sanción oficial; no hay afiliación con la FIA ni con la Fórmula 1.</li>
+      <li>El corpus local no incluye el Apéndice L ni las DSG; si no hay fuente, no se inventa una cita y se avisa.</li>
+      <li>El set de triaje es pequeño: n=8 sintético y n=4 real; no es una muestra representativa.</li>
+      <li>El panel de comisarios es determinista; un <code>llm_voter</code> opcional que falle degrada a <code>REVIEW</code>; la firma humana es obligatoria.</li>
+      <li>La demo pública es estática con fixtures precargados: no expone claves ni backend. El backend se arranca en local.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿F1-Steward decide sanciones oficiales?</summary>
+      <p>No. Es un steward explicable de investigación: propone <code>PENALTY</code>, <code>NFA</code> o <code>REVIEW</code> con evidencia y la decisión final la firma una persona. No está afiliado a la FIA ni a la Fórmula 1.</p>
+    </details>
+    <details>
+      <summary>¿El triaje de telemetría usa un LLM?</summary>
+      <p>No en la ruta por defecto. La cinemática, los predicados con procedencia, las reglas simbólicas, el panel de tres comisarios y las citas FTS5 son deterministas; el LLM queda para el RAG y el agente de carrera, con presupuesto y aprobación humana.</p>
+    </details>
+    <details>
+      <summary>¿Qué límites tiene el benchmark de triaje?</summary>
+      <p>El set sintético de regresión es n=8 (8/8 en modo completo, 5/8 solo con telemetría) y el set real de FastF1 es n=4 con etiquetas de categoría FIA: 1/4. No es una muestra representativa de la FIA; el corpus local no incluye el Apéndice L ni las DSG.</p>
+    </details>
+    <details>
+      <summary>¿Puedo ejecutarlo en local?</summary>
+      <p>Sí. El repositorio es MIT; con <code>uv sync</code> y la demo pública estática se puede ver el workbench sin claves, y el backend FastAPI se arranca en local con el README del proyecto.</p>
+    </details>
+
+    <h2>Probar y leer el código</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://nol3.vercel.app/demos/f1-steward/">Probar la demo pública ↗</a>
+      <a class="btn cyan" href="https://github.com/Nol3/F1-Steward">Ver repositorio MIT ↗</a>
+      <a class="btn" href="https://github.com/Nol3/F1-Steward/blob/main/docs/triage_eval.md">Evaluación de triaje</a>
+      <a class="btn" href="https://github.com/Nol3/F1-Steward/blob/main/docs/api_triage.md">API de triaje</a>
+    </div>
+    <p>Si quieres ver el siguiente nivel de detalle: el <a href="https://github.com/Nol3/F1-Steward/blob/main/docs/roadmap_f1_steward.md">roadmap de F1-Steward</a> separa lo hecho de lo pendiente, incluyendo el benchmark real con etiquetas humanas y el corpus del Apéndice L.</p>
+
+    <footer>
+      Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://github.com/Nol3/F1-Steward">github.com/Nol3/F1-Steward</a> · Licencia MIT · Sin logos ni metraje de F1.
+    </footer>
+  </main>
+</body>
+</html>
