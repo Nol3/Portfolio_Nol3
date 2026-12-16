@@ -26,3 +26,9 @@ dist-ssr
 
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Playwright / auditorías locales
+reports/
+test-results/
+playwright-report/
+playwright/.cache/

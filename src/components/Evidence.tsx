@@ -51,10 +51,10 @@ const Evidence = () => {
                 className="group card-glow rounded-2xl p-6 flex flex-col h-full"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors duration-300">
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-600/20 transition-colors duration-300">
                     <Icon size={18} className="text-blue-400" />
                   </div>
-                  <span className="text-xs font-mono uppercase tracking-[0.15em] text-slate-500">
+                  <span className="text-xs font-mono uppercase tracking-[0.15em] text-slate-400">
                     {item.label}
                   </span>
                 </div>
@@ -100,7 +100,7 @@ const Evidence = () => {
             </div>
             <button
               onClick={() => scrollTo('contact')}
-              className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-500 hover:bg-blue-400 text-white rounded-xl font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-400/35 flex-shrink-0"
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-600 text-white rounded-xl font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-400/35 flex-shrink-0"
             >
               {ev.ctaButton}
               <span className="group-hover:translate-x-0.5 transition-transform duration-200">→</span>

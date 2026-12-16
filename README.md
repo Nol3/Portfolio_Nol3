@@ -23,4 +23,18 @@ no keys or backend exposed). The landing page lives in `public/f1-steward/index.
 npm install
 npm run dev
 npm run build
+npm run lint
 ```
+
+## Testing and audits
+
+```bash
+npm run test:e2e          # Playwright: home, navegación/idioma, landing, demo + triaje FastF1
+npm run audit:axe         # axe-core (WCAG 2 A/AA + 2.1 A/AA) sobre home, landing y demo
+npm run audit:lighthouse   # Lighthouse (performance, accessibility, best-practices, SEO)
+npm run audit             # todo lo anterior
+```
+
+Los informes locales quedan en `reports/axe/` y `reports/lighthouse/` (ignorados por git). El
+detalle de lo comprobado y lo pendiente está en
+[`docs/roadmap_nol3_portfolio.md`](docs/roadmap_nol3_portfolio.md).

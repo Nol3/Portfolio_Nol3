@@ -669,7 +669,7 @@ export const translations = {
             n: '04',
             name: 'Deterministic Triage',
             tag: 'Rules · 3-voter panel · FTS5',
-            desc: 'Contact kinematics, provenance-tagged predicates, Appendix L symbolic rules, Strict / LetThemRace / Data panel with 2-of-3 consensus and FTS5 citations. No LLM, no keys, same result every time.',
+            desc: 'Contact kinematics, provenance-tagged predicates, Appendix L symbolic rules, Strict / LetThemRace / Data panel with 2-of-3 consensus and FTS5 citations. Includes a real FastF1 adapter (decimetres → metres) and explicit units. No LLM, no keys, same result every time.',
           },
         ],
         decisions: [

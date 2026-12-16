@@ -4,7 +4,7 @@ import { useLang } from '../i18n/LanguageContext';
 const accentMap = {
   blue: {
     bar: 'from-blue-500 to-blue-400',
-    chip: 'bg-blue-500/[0.06] border-blue-500/15 text-blue-300/70 hover:border-blue-400/30 hover:text-blue-200',
+    chip: 'bg-blue-600/[0.06] border-blue-500/15 text-blue-300/70 hover:border-blue-400/30 hover:text-blue-200',
     icon: 'text-blue-400',
     dot: 'bg-blue-400',
   },
@@ -117,7 +117,7 @@ const Skills = () => {
             {t.skills.extra.map((skill) => (
               <span
                 key={skill}
-                className="px-3.5 py-2 bg-white/[0.03] border border-white/8 rounded-full text-sm text-slate-400 hover:border-blue-500/25 hover:text-slate-200 hover:bg-blue-500/[0.04] transition-all duration-200 cursor-default"
+                className="px-3.5 py-2 bg-white/[0.03] border border-white/8 rounded-full text-sm text-slate-400 hover:border-blue-500/25 hover:text-slate-200 hover:bg-blue-600/[0.04] transition-all duration-200 cursor-default"
               >
                 {skill}
               </span>

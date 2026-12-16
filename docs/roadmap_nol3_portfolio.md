@@ -44,9 +44,18 @@ Estado de referencia: `nol3.vercel.app` desplegado por Vercel desde `main`; land
 - [x] Botón de descarga JSON en el panel de triaje y texto de contrato de unidades visible.
 - [x] Verificación en navegador de la demo: 4 pestañas y 4 ejemplos de triaje; título y JSON-LD
       correctos.
-- [ ] **Auditoría Lighthouse/axe automatizada** en CI del portfolio (rendimiento, LCP, contraste y
-      accesibilidad); hoy se revisa a mano.
-- [ ] **Pruebas E2E** de la home y la demo (Playwright) para detectar regresiones de layout/rutas.
+- [x] **Auditoría axe automatizada**: `e2e/accessibility.spec.ts` con `@axe-core/playwright`
+      (WCAG 2 A/AA + 2.1 A/AA) sobre home, landing y demo; 3/3 en verde sin violaciones
+      serias/críticas. Se corrigieron los contrastes de botones/textos y los `aria-label` que no
+      incluían el texto visible; informes en `reports/axe/` (ignorado por git).
+- [x] **Pruebas E2E**: Playwright (`e2e/portfolio.spec.ts`, `e2e/f1-steward.spec.ts`): home con la
+      ficha de F1-Steward (545/76,97/adaptador FastF1), navegación a Proyectos y cambio de idioma,
+      landing con FAQ + JSON-LD y demo con el pack real FastF1 en Triage; 4/4 en verde.
+- [x] **Scripts de auditoría**: `npm run test:e2e`, `npm run audit:axe`, `npm run audit:lighthouse`
+      y `npm run audit`; `reports/`, `test-results/` y `playwright-report/` quedan fuera de git.
+- [~] **Lighthouse automatizado**: `scripts/audit-lighthouse.mjs` ejecuta Lighthouse sobre home,
+      landing y demo, guarda JSON + resumen y aplica umbrales (performance ≥70, accessibility ≥90,
+      best-practices ≥90, SEO ≥90); resultados de la última pasada en `RAG_F1\docs\2026-12-16_q1_q2_q3_cierre.md`.
 - [ ] **Presupuesto de rendimiento**: vigilar tamaño del bundle JS (>430 KB en la demo) y cargar
       vídeos/imágenes con `loading="lazy"` cuando aplique.
 

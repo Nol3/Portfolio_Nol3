@@ -129,7 +129,7 @@ const Featured = () => {
         {/* Header + copy + media */}
         <div className="p-7 md:p-9">
           <div className="flex flex-wrap items-center gap-2 mb-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-[11px] font-mono text-blue-300">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/10 border border-blue-500/25 text-[11px] font-mono text-blue-300">
               <Rocket size={12} />
               {f.badge}
             </span>
@@ -162,7 +162,7 @@ const Featured = () => {
               <ul className="mt-6 space-y-3.5">
                 {f.decisions.map((d, i) => (
                   <li key={d.title} className="flex gap-3">
-                    <span className="mt-0.5 w-5 h-5 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[10px] font-mono flex items-center justify-center flex-shrink-0">
+                    <span className="mt-0.5 w-5 h-5 rounded-md bg-blue-600/10 border border-blue-500/20 text-blue-300 text-[10px] font-mono flex items-center justify-center flex-shrink-0">
                       {i + 1}
                     </span>
                     <p className="text-sm text-slate-400 leading-relaxed">
@@ -196,7 +196,7 @@ const Featured = () => {
                 {f.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-1 bg-blue-500/[0.06] border border-blue-500/15 rounded text-[11px] text-blue-300/70 font-mono"
+                    className="px-2.5 py-1 bg-blue-600/[0.06] border border-blue-500/15 rounded text-[11px] text-blue-300/70 font-mono"
                   >
                     {tech}
                   </span>
@@ -204,7 +204,7 @@ const Featured = () => {
               </div>
 
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
-                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2">
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 mb-2">
                   {f.legendTitle}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
@@ -265,7 +265,7 @@ const Featured = () => {
             href={f.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-600 text-white rounded-lg font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25"
           >
             <ExternalLink size={15} />
             {f.demoLabel}
@@ -289,7 +289,7 @@ const Featured = () => {
             <FileText size={15} />
             {f.caseLabel}
           </a>
-          <p className="lg:ml-auto inline-flex items-start gap-2 text-[11px] font-mono text-slate-500 max-w-xs leading-relaxed">
+          <p className="lg:ml-auto inline-flex items-start gap-2 text-[11px] font-mono text-slate-400 max-w-xs leading-relaxed">
             <Lock size={11} className="mt-0.5 flex-shrink-0" />
             {f.note}
           </p>
@@ -394,7 +394,7 @@ const ProjectCard = ({ project, content, reversed }: { project: (typeof PROJECTS
               <motion.span
                 key={tag}
                 variants={chipIn}
-                className="px-2.5 py-1 bg-blue-500/[0.06] border border-blue-500/12 rounded text-xs text-blue-300/60 font-mono"
+                className="px-2.5 py-1 bg-blue-600/[0.06] border border-blue-500/12 rounded text-xs text-blue-300/60 font-mono"
               >
                 {tag}
               </motion.span>
@@ -502,7 +502,7 @@ const Projects = () => {
             </p>
             <div className="flex-1 h-px bg-gradient-to-r from-white/8 to-transparent" />
           </div>
-          <p className="text-slate-500 text-sm mb-7 max-w-2xl">{t.projects.cursus.note}</p>
+          <p className="text-slate-400 text-sm mb-7 max-w-2xl">{t.projects.cursus.note}</p>
 
           <motion.div
             variants={staggerFast}
@@ -528,7 +528,7 @@ const Projects = () => {
                   </h3>
                   <ArrowUpRight
                     size={13}
-                    className="text-slate-500 group-hover:text-blue-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-200"
+                    className="text-slate-400 group-hover:text-blue-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-200"
                   />
                 </div>
                 <p className="text-slate-400 text-xs leading-relaxed">{item.desc}</p>

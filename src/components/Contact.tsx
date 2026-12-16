@@ -127,7 +127,7 @@ const Contact = () => {
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="group flex items-center gap-4 p-4 card-glow rounded-xl"
                 >
-                  <div className="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center group-hover:bg-blue-500/20 transition-colors duration-200 flex-shrink-0">
+                  <div className="w-10 h-10 bg-blue-600/10 rounded-lg flex items-center justify-center group-hover:bg-blue-600/20 transition-colors duration-200 flex-shrink-0">
                     <Icon size={17} className="text-blue-400" />
                   </div>
                   <div>
@@ -190,7 +190,7 @@ const Contact = () => {
             <div className="card-glow rounded-2xl p-8">
               {mailtoOpened ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center gap-4" role="status" aria-live="polite">
-                  <div className="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center">
+                  <div className="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center">
                     <Mail size={28} className="text-blue-400" />
                   </div>
                   <div>
@@ -289,8 +289,8 @@ const Contact = () => {
                     disabled={submitting}
                     className={`w-full py-3 px-6 rounded-xl text-white text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2 ${
                       submitting
-                        ? 'bg-blue-500/40 cursor-not-allowed'
-                        : 'bg-blue-500 hover:bg-blue-400 shadow-lg shadow-blue-500/20 hover:shadow-blue-400/25'
+                        ? 'bg-blue-600/40 cursor-not-allowed'
+                        : 'bg-blue-600 hover:bg-blue-600 shadow-lg shadow-blue-500/20 hover:shadow-blue-400/25'
                     }`}
                   >
                     {submitting ? (

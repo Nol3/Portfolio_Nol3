@@ -33,7 +33,7 @@ const Experience = () => {
             <div className="flex items-start justify-between gap-4 mb-6 flex-wrap">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center">
                     <Briefcase size={18} className="text-blue-400" />
                   </div>
                   <div>
@@ -48,7 +48,7 @@ const Experience = () => {
                 <p className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400">
                   <Calendar size={12} /> {exp.dates}
                 </p>
-                <p className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500">
+                <p className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400">
                   <MapPin size={12} /> {exp.location}
                 </p>
               </div>

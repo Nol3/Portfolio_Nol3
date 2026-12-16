@@ -80,7 +80,7 @@ const About = () => {
                 {t.about.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 bg-blue-500/[0.06] border border-blue-500/15 rounded-md text-sm text-blue-300/75 font-mono hover:border-blue-400/30 hover:text-blue-200 hover:bg-blue-500/10 transition-all duration-200 cursor-default"
+                    className="px-3 py-1.5 bg-blue-600/[0.06] border border-blue-500/15 rounded-md text-sm text-blue-300/75 font-mono hover:border-blue-400/30 hover:text-blue-200 hover:bg-blue-600/10 transition-all duration-200 cursor-default"
                   >
                     {tech}
                   </span>

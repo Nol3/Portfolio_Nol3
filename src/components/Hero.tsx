@@ -76,7 +76,7 @@ const Hero = () => {
             {/* Typewriter: "Construyo raw sockets en C..." */}
             <motion.div variants={fadeUp} className="h-7 flex items-center">
               <span className="text-lg md:text-xl text-slate-300 font-mono" aria-live="polite">
-                <span className="text-slate-500">{t.hero.rolePrefix} </span>
+                <span className="text-slate-400">{t.hero.rolePrefix} </span>
                 {role}
                 <span className="inline-block w-[2px] h-5 bg-blue-400 ml-0.5 align-middle animate-cursor-blink" aria-hidden="true" />
               </span>
@@ -94,7 +94,7 @@ const Hero = () => {
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
               <MagneticButton
                 onClick={() => scrollTo('projects')}
-                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-400/30"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-600 text-white rounded-lg font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-400/30"
               >
                 {t.hero.viewProjects}
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform duration-200" />
@@ -121,9 +121,9 @@ const Hero = () => {
                 href="/demos/f1-steward/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex w-full max-w-xl items-start gap-3.5 rounded-2xl border border-blue-500/30 bg-blue-500/[0.07] hover:border-blue-400/50 hover:bg-blue-500/[0.11] px-4 py-3.5 transition-all duration-200 shadow-lg shadow-blue-950/20"
+                className="group flex w-full max-w-xl items-start gap-3.5 rounded-2xl border border-blue-500/30 bg-blue-600/[0.07] hover:border-blue-400/50 hover:bg-blue-600/[0.11] px-4 py-3.5 transition-all duration-200 shadow-lg shadow-blue-950/20"
               >
-                <span className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-300 flex-shrink-0">
+                <span className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-300 flex-shrink-0">
                   <Rocket size={17} />
                 </span>
                 <span className="min-w-0">
@@ -222,7 +222,7 @@ const Hero = () => {
               {t.hero.techBadges.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 bg-white/[0.04] border border-white/8 rounded-md text-xs text-slate-400 font-mono hover:border-blue-500/30 hover:text-slate-200 hover:bg-blue-500/5 transition-all duration-200 cursor-default"
+                  className="px-2.5 py-1 bg-white/[0.04] border border-white/8 rounded-md text-xs text-slate-400 font-mono hover:border-blue-500/30 hover:text-slate-200 hover:bg-blue-600/5 transition-all duration-200 cursor-default"
                 >
                   {tech}
                 </span>
@@ -255,7 +255,7 @@ const Hero = () => {
       <div className="relative bg-deep pb-16">
         <div className="container mx-auto px-6 max-w-6xl mb-5">
           <div className="flex items-center gap-4">
-            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-500 whitespace-nowrap">
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400 whitespace-nowrap">
               {t.about.stackLabel}
             </span>
             <div className="flex-1 h-px bg-gradient-to-r from-white/8 to-transparent" />

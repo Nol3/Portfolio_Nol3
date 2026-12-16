@@ -8,7 +8,11 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "npm run build && playwright test e2e/portfolio.spec.ts e2e/f1-steward.spec.ts",
+    "audit:axe": "npm run build && playwright test e2e/accessibility.spec.ts",
+    "audit:lighthouse": "node scripts/audit-lighthouse.mjs",
+    "audit": "npm run test:e2e && npm run audit:axe && npm run audit:lighthouse"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -18,7 +22,10 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.9.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
@@ -27,6 +34,7 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
+    "lighthouse": "^13.8.0",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.5.3",

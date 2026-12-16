@@ -76,7 +76,7 @@ const Footer = () => {
 
         {/* Bottom line */}
         <div className="mt-8 pt-6 border-t border-white/[0.04] text-center">
-          <p className="text-slate-500 text-xs font-mono mb-1.5">
+          <p className="text-slate-400 text-xs font-mono mb-1.5">
             {t.footer.tagline}
           </p>
           <p className="text-slate-400 text-xs font-mono">

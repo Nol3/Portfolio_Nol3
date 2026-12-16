@@ -90,7 +90,7 @@ const Header = () => {
             ))}
             <button
               onClick={() => scrollTo('contact')}
-              className="ml-3 px-4 py-2 text-sm bg-blue-500 hover:bg-blue-400 active:bg-blue-600 text-white rounded-lg font-medium transition-all duration-200 shadow-lg shadow-blue-500/20"
+              className="ml-3 px-4 py-2 text-sm bg-blue-600 hover:bg-blue-600 active:bg-blue-600 text-white rounded-lg font-medium transition-all duration-200 shadow-lg shadow-blue-500/20"
             >
               {t.header.contact}
             </button>
@@ -99,20 +99,20 @@ const Header = () => {
             <div className="ml-2 flex items-center gap-1 p-1 bg-white/[0.04] border border-white/8 rounded-lg">
               <button
                 onClick={() => setLang('es')}
-                aria-label="Cambiar a español"
+                aria-label="ES — Cambiar a español"
                 aria-pressed={lang === 'es'}
                 className={`px-2 py-1 text-xs font-mono rounded-md transition-all duration-200 ${
-                  lang === 'es' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                  lang === 'es' ? 'bg-blue-600/20 text-blue-300' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 ES
               </button>
               <button
                 onClick={() => setLang('en')}
-                aria-label="Switch to English"
+                aria-label="EN — Switch to English"
                 aria-pressed={lang === 'en'}
                 className={`px-2 py-1 text-xs font-mono rounded-md transition-all duration-200 ${
-                  lang === 'en' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                  lang === 'en' ? 'bg-blue-600/20 text-blue-300' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 EN
@@ -141,7 +141,7 @@ const Header = () => {
                 onClick={() => scrollTo(id)}
                 className={`text-left px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
                   id === 'contact'
-                    ? 'text-blue-400 hover:text-blue-300 hover:bg-blue-500/5'
+                    ? 'text-blue-400 hover:text-blue-300 hover:bg-blue-600/5'
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -151,20 +151,20 @@ const Header = () => {
             <div className="flex items-center gap-1 px-4 pt-3">
               <button
                 onClick={() => { setLang('es'); setMobileOpen(false); }}
-                aria-label="Cambiar a español"
+                aria-label="ES — Cambiar a español"
                 aria-pressed={lang === 'es'}
                 className={`px-2.5 py-1.5 text-xs font-mono rounded-md transition-all duration-200 ${
-                  lang === 'es' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                  lang === 'es' ? 'bg-blue-600/20 text-blue-300' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 ES
               </button>
               <button
                 onClick={() => { setLang('en'); setMobileOpen(false); }}
-                aria-label="Switch to English"
+                aria-label="EN — Switch to English"
                 aria-pressed={lang === 'en'}
                 className={`px-2.5 py-1.5 text-xs font-mono rounded-md transition-all duration-200 ${
-                  lang === 'en' ? 'bg-blue-500/20 text-blue-300' : 'text-slate-400 hover:text-white'
+                  lang === 'en' ? 'bg-blue-600/20 text-blue-300' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 EN

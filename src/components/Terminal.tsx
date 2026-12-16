@@ -210,7 +210,7 @@ const Terminal = () => {
                 <span className="w-3 h-3 rounded-full bg-[#febc2e]/80" />
                 <span className="w-3 h-3 rounded-full bg-[#28c840]/80" />
               </div>
-              <p className="text-slate-500 text-xs font-mono">{tc.windowTitle}</p>
+              <p className="text-slate-400 text-xs font-mono">{tc.windowTitle}</p>
               <span className="ml-auto text-[10px] font-mono text-slate-600 hidden sm:block">
                 {tc.hint}
               </span>
@@ -264,7 +264,7 @@ const Terminal = () => {
                     run(cmd);
                     inputRef.current?.focus();
                   }}
-                  className="px-2.5 py-1 rounded-md border border-white/[0.08] bg-white/[0.03] text-[11px] font-mono text-slate-400 hover:text-blue-300 hover:border-blue-500/30 hover:bg-blue-500/[0.06] transition-all duration-200"
+                  className="px-2.5 py-1 rounded-md border border-white/[0.08] bg-white/[0.03] text-[11px] font-mono text-slate-400 hover:text-blue-300 hover:border-blue-500/30 hover:bg-blue-600/[0.06] transition-all duration-200"
                 >
                   {cmd}
                 </button>
