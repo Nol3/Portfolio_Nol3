@@ -208,8 +208,8 @@ export const translations = {
           },
         ],
         bullets: [
-          { value: '541', label: 'tests en verde · smoke suite en ~4 s' },
-          { value: '76.9', label: '% cobertura medida · umbral 70 %' },
+          { value: '545', label: 'tests en verde · smoke suite en ~4 s' },
+          { value: '76.97', label: '% cobertura medida · umbral 70 %' },
           { value: '1581', label: 'chunks FIA indexados con jerarquía' },
           { value: '32', label: 'casos de evaluación: 15 RAG · 9 forenses · 8 triaje' },
         ],
@@ -414,7 +414,7 @@ export const translations = {
         {
           label: 'Proyecto principal',
           title: 'F1 Steward — repo público y demo',
-          desc: 'RAG sobre reglamentos FIA con citas verificables, agente de telemetría LangGraph con HITL, steward forense que firma expedientes y triaje determinista. 541 tests en verde, 76,9 % de cobertura, CI en Actions y licencia MIT.',
+          desc: 'RAG sobre reglamentos FIA con citas verificables, agente de telemetría LangGraph con HITL, steward forense que firma expedientes y triaje determinista. 545 tests en verde, 76,97 % de cobertura, CI en Actions y licencia MIT.',
           link: 'https://github.com/Nol3/F1-Steward',
           linkLabel: 'Abrir repositorio',
         },
@@ -687,8 +687,8 @@ export const translations = {
           },
         ],
         bullets: [
-          { value: '541', label: 'tests green · smoke suite in ~4 s' },
-          { value: '76.9', label: '% measured coverage · 70 % threshold' },
+          { value: '545', label: 'tests green · smoke suite in ~4 s' },
+          { value: '76.97', label: '% measured coverage · 70 % threshold' },
           { value: '1581', label: 'FIA chunks indexed with hierarchy' },
           { value: '32', label: 'eval cases: 15 RAG · 9 forensic · 8 triage' },
         ],
@@ -893,7 +893,7 @@ export const translations = {
         {
           label: 'Flagship project',
           title: 'F1 Steward — public repo and demo',
-          desc: 'RAG over FIA regulations with verified citations, a LangGraph telemetry agent with HITL, a forensic steward that signs dossiers and deterministic triage. 541 tests green, 76.9 % coverage, GitHub Actions CI and MIT license.',
+          desc: 'RAG over FIA regulations with verified citations, a LangGraph telemetry agent with HITL, a forensic steward that signs dossiers and deterministic triage. 545 tests green, 76.97 % coverage, GitHub Actions CI and MIT license.',
           link: 'https://github.com/Nol3/F1-Steward',
           linkLabel: 'Open repository',
         },
