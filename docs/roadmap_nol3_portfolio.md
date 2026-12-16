@@ -54,7 +54,8 @@ Estado de referencia: `nol3.vercel.app` desplegado por Vercel desde `main`; land
       incluían el texto visible; informes en `reports/axe/` (ignorado por git).
 - [x] **Pruebas E2E**: Playwright (`e2e/portfolio.spec.ts`, `e2e/f1-steward.spec.ts`): home con la
       ficha de F1-Steward (545/76,97/adaptador FastF1), navegación a Proyectos y cambio de idioma,
-      landing con FAQ + JSON-LD y demo con el pack real FastF1 en Triage; 4/4 en verde.
+      landing con FAQ + JSON-LD, demo con el pack real FastF1 en Triage y bloque destacado de
+      TransPoker sin rastro de las tarjetas retiradas; 5/5 en verde.
 - [x] **Scripts de auditoría**: `npm run test:e2e`, `npm run audit:axe`, `npm run audit:lighthouse`
       y `npm run audit`; `reports/`, `test-results/` y `playwright-report/` quedan fuera de git.
 - [x] **Lighthouse automatizado**: `scripts/audit-lighthouse.mjs` ejecuta Lighthouse sobre home,
