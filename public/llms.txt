@@ -1,0 +1,11 @@
+# F1-Steward — Explainable F1 Race Steward
+
+> Open-source F1 race steward: FIA regulations RAG with verified citations, FastF1 telemetry
+> agent (LangGraph + HITL), video forensic steward with signed PDF, and deterministic incident
+> triage (kinematics, symbolic rules, 3-voter panel, FTS5/BM25).
+
+- Demo: https://nol3.vercel.app/demos/f1-steward/
+- Landing: https://nol3.vercel.app/f1-steward/
+- Source (MIT): https://github.com/Nol3/F1-Steward
+- Papers/evals: https://github.com/Nol3/F1-Steward/blob/main/docs/triage_eval.md
+- Release: https://github.com/Nol3/F1-Steward/releases/tag/v1.1.0
