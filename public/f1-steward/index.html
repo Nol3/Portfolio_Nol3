@@ -43,44 +43,75 @@
       "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"}
     }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #050a18; color: #e2e8f0; line-height: 1.6; }
-    a { color: #38bdf8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 72px; }
-    .eyebrow { color: #38bdf8; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
-    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: 12px 0; color: #fff; }
-    h2 { margin-top: 36px; font-size: 1.35rem; color: #fff; }
-    p.lead { color: #cbd5e1; font-size: 1.1rem; }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
-    .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #1e4b6e; background: #0f2238; font-weight: 600; }
-    .btn.primary { background: #38bdf8; color: #04101f; border-color: #38bdf8; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: #050a18;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono, .eyebrow, .chip, code, footer, .crumb { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { color: #93c5fd; text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 72px; }
+    .crumb { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: #94a3b8; }
+    .crumb .b { color: #60a5fa; }
+    .crumb .c { color: #22d3ee; }
+    .crumb .sep { color: #475569; }
+    .eyebrow { color: #60a5fa; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; margin: 28px 0 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; margin: 12px 0; color: #fff; }
+    h1 .grad { background: linear-gradient(135deg, #60a5fa, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2 { margin-top: 40px; font-size: 1.35rem; color: #fff; }
+    h2::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 12px; border-radius: 2px; background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+    p.lead { color: #cbd5e1; font-size: 1.08rem; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #e2e8f0; font-weight: 500; font-size: 14px; }
+    .btn:hover { border-color: rgba(255,255,255,.2); text-decoration: none; color: #fff; }
+    .btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; box-shadow: 0 10px 24px rgba(59,130,246,.25); }
+    .btn.primary:hover { background: #60a5fa; }
+    .btn.cyan { border-color: rgba(6,182,212,.3); background: rgba(6,182,212,.1); color: #67e8f9; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
-    .chip { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid #1e3a5f; background: #081528; color: #cbd5e1; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; }
-    th, td { border: 1px solid #1e293b; padding: 8px 10px; text-align: left; vertical-align: top; }
-    th { background: #0b1830; color: #fff; }
-    code { background: #0b1830; border: 1px solid #1e293b; border-radius: 5px; padding: 1px 5px; font-size: .88em; }
-    .note { border-left: 3px solid #38bdf8; padding: 10px 14px; background: #081528; color: #cbd5e1; font-size: .92rem; }
-    footer { margin-top: 44px; color: #64748b; font-size: 12px; border-top: 1px solid #1e293b; padding-top: 16px; }
+    .chip { font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(59,130,246,.18); background: rgba(59,130,246,.06); color: #93c5fd; }
+    .chip.ok { border-color: rgba(16,185,129,.28); background: rgba(16,185,129,.08); color: #6ee7b7; }
+    .card { border: 1px solid #162033; background: #0c1428; border-radius: 16px; padding: 18px 20px; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; border: 1px solid #162033; border-radius: 12px; overflow: hidden; }
+    th, td { border-bottom: 1px solid #162033; border-left: 1px solid #162033; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #0c1428; color: #fff; font-weight: 600; }
+    td:first-child, th:first-child { border-left: 0; }
+    tr:last-child td { border-bottom: 0; }
+    code { background: #0c1428; border: 1px solid #162033; border-radius: 5px; padding: 1px 5px; font-size: .86em; color: #93c5fd; }
+    .note { border-left: 3px solid #3b82f6; padding: 12px 14px; background: rgba(59,130,246,.06); color: #cbd5e1; font-size: .92rem; border-radius: 0 10px 10px 0; }
+    footer { margin-top: 44px; color: #64748b; font-size: 12px; border-top: 1px solid #162033; padding-top: 16px; }
     ul { padding-left: 20px; }
+    li { margin: 6px 0; }
   </style>
 </head>
 <body>
   <main class="wrap">
+    <a class="crumb" href="https://nol3.vercel.app/" aria-label="Volver al portfolio de Alejandro Cárdenas">
+      <span class="b">&lt;</span>AC<span class="c">.</span>dev<span class="b"> /&gt;</span>
+      <span class="sep">/</span><span>proyectos</span><span class="sep">/</span><span>f1-steward</span>
+    </a>
     <p class="eyebrow">F1-Steward · Explainable F1 Race Steward</p>
-    <h1>F1-Steward: un steward de F1 explicable y open source</h1>
+    <h1>F1-Steward: un <span class="grad">steward de F1</span> explicable y open source</h1>
     <p class="lead"><strong>F1-Steward</strong> (también escrito <strong>F1 Steward</strong>) reúne RAG sobre reglamentos de la FIA con citas verificadas, un agente de telemetría FastF1 con LangGraph y aprobación humana, un steward forense de vídeo que firma expedientes PDF y un triaje determinista con reglas simbólicas, panel de tres comisarios y FTS5/BM25.</p>
     <div class="cta">
-      <a class="btn primary" href="https://nol3.vercel.app/demos/f1-steward/">Abrir la demo pública</a>
-      <a class="btn" href="https://github.com/Nol3/F1-Steward">Código en GitHub (MIT)</a>
-      <a class="btn" href="https://nol3.vercel.app/">Portfolio</a>
+      <a class="btn primary" href="https://nol3.vercel.app/demos/f1-steward/">Abrir la demo pública ↗</a>
+      <a class="btn cyan" href="https://github.com/Nol3/F1-Steward">Código en GitHub (MIT) ↗</a>
+      <a class="btn" href="https://nol3.vercel.app/#projects">Portfolio</a>
     </div>
     <div class="chips">
-      <span class="chip">541 tests · CI verde</span>
-      <span class="chip">76.90 % cobertura en clon limpio</span>
+      <span class="chip ok">541 tests · CI verde</span>
+      <span class="chip">76,9 % cobertura en clon limpio</span>
       <span class="chip">Python · FastAPI · LangGraph · React</span>
       <span class="chip">MIT · sin claves en la demo</span>
     </div>

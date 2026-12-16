@@ -97,9 +97,7 @@ const PROJECTS: Omit<Project, 'title' | 'description' | 'tags'>[] = [
   },
 ];
 
-const F1_REPO = 'https://github.com/Nol3/F1-Steward';
-const F1_DEMO = '/demos/f1-steward/';
-const F1_CASE = 'https://github.com/Nol3/F1-Steward/blob/main/docs/roadmap_portfolio.md';
+const F1_CASE = '/f1-steward/';
 
 const LEGEND_DOT: Record<string, string> = {
   blue: 'bg-blue-400',
@@ -230,9 +228,9 @@ const Featured = () => {
           ))}
         </div>
 
-        {/* Three modules */}
+        {/* Modules */}
         <div className="p-7 md:p-9 pb-0">
-          <div className="grid md:grid-cols-3 gap-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {f.pillars.map((p) => (
               <div key={p.n} className="relative rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
                 <div className="flex items-center gap-2 mb-1.5">
@@ -260,7 +258,7 @@ const Featured = () => {
         {/* CTAs */}
         <div className="p-7 md:p-9 pt-0 flex flex-wrap items-center gap-3">
           <a
-            href={F1_DEMO}
+            href={f.demo}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg font-medium text-sm transition-all duration-200 shadow-lg shadow-blue-500/25"
@@ -270,7 +268,7 @@ const Featured = () => {
             <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </a>
           <a
-            href={F1_REPO}
+            href={f.repo}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 text-slate-200 hover:text-white rounded-lg font-medium text-sm transition-all duration-200"

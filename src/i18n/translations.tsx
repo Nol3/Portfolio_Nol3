@@ -211,7 +211,7 @@ export const translations = {
           { value: '541', label: 'tests en verde · smoke suite en ~4 s' },
           { value: '76.9', label: '% cobertura medida · umbral 70 %' },
           { value: '1581', label: 'chunks FIA indexados con jerarquía' },
-          { value: '24', label: 'casos con ground truth (15 RAG + 9 forenses)' },
+          { value: '32', label: 'casos de evaluación: 15 RAG · 9 forenses · 8 triaje' },
         ],
         legendTitle: 'Código de color del workbench',
         legend: [
@@ -222,7 +222,7 @@ export const translations = {
         ],
         limitsTitle: 'Límites medidos, en la misma tarjeta',
         limits:
-          'Evaluación forense con n=9: detección 8/9, contacto afirmado 1/9, categoría 1/4, coches 10 %; el clip de control negativo falla. Coste $0,0038 por análisis; 113 s de media en frío y 0,04 s con caché. Es un triaje que se abstiene, no un oráculo.',
+          'Evaluación forense con n=9: detección 8/9, contacto afirmado 1/9, categoría 1/4, coches 10 %; el clip de control negativo falla. El set de triaje es sintético (n=8): 8/8 en modo completo, 5/8 solo con telemetría. Coste $0,0038 por análisis; 113 s de media en frío y 0,04 s con caché. Es un triaje que se abstiene, no un oráculo.',
         stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'Ragas', 'LangSmith', 'Langfuse', 'FastAPI', 'React', 'pytest'],
         mediaLabel: 'Salida del agente: comparativa de telemetría VER vs NOR — Monza 2024',
         demoLabel: 'Abrir workbench',
@@ -230,7 +230,7 @@ export const translations = {
         demo: 'https://nol3.vercel.app/demos/f1-steward/',
         repo: 'https://github.com/Nol3/F1-Steward',
         repoLabel: 'Código en GitHub',
-        caseLabel: 'Caso de estudio',
+        caseLabel: 'Ficha del proyecto',
         note: 'Demo pública estática; el orquestador completo se ejecuta en local con uv sync.',
       },
       cursus: {
@@ -365,7 +365,7 @@ export const translations = {
       openDemo: [
         'Abriendo el workbench de F1 Steward ....... [OK]',
         '  https://nol3.vercel.app/demos/f1-steward/',
-        'Reglamento · Race Engineer · Steward forense — datos precargados, sin claves.',
+        'Reglamento · Race Engineer · Steward forense · Triage — datos precargados, sin claves.',
       ],
       skills: [
         'lenguajes    C · C++ · Python · TypeScript · JavaScript · SQL · Bash',
@@ -414,7 +414,7 @@ export const translations = {
         {
           label: 'Proyecto principal',
           title: 'F1 Steward — repo público y demo',
-          desc: 'RAG sobre reglamentos FIA con citas verificables, agente de telemetría LangGraph con HITL y steward forense que firma expedientes. 541 tests en verde, 74,3 % de cobertura, CI en Actions y licencia MIT.',
+          desc: 'RAG sobre reglamentos FIA con citas verificables, agente de telemetría LangGraph con HITL, steward forense que firma expedientes y triaje determinista. 541 tests en verde, 76,9 % de cobertura, CI en Actions y licencia MIT.',
           link: 'https://github.com/Nol3/F1-Steward',
           linkLabel: 'Abrir repositorio',
         },
@@ -690,7 +690,7 @@ export const translations = {
           { value: '541', label: 'tests green · smoke suite in ~4 s' },
           { value: '76.9', label: '% measured coverage · 70 % threshold' },
           { value: '1581', label: 'FIA chunks indexed with hierarchy' },
-          { value: '24', label: 'ground-truth cases (15 RAG + 9 forensic)' },
+          { value: '32', label: 'eval cases: 15 RAG · 9 forensic · 8 triage' },
         ],
         legendTitle: 'Workbench colour code',
         legend: [
@@ -701,7 +701,7 @@ export const translations = {
         ],
         limitsTitle: 'Measured limits, on the same card',
         limits:
-          'Forensic evaluation with n=9: detection 8/9, asserted contact 1/9, category 1/4, cars 10 %; the negative control clip fails. Cost $0.0038 per analysis; 113 s average cold, 0.04 s cached. It is triage that abstains, not an oracle.',
+          'Forensic evaluation with n=9: detection 8/9, asserted contact 1/9, category 1/4, cars 10 %; the negative control clip fails. The triage set is synthetic (n=8): 8/8 in full mode, 5/8 with telemetry only. Cost $0.0038 per analysis; 113 s average cold, 0.04 s cached. It is triage that abstains, not an oracle.',
         stack: ['Python', 'LangChain', 'LangGraph', 'Qdrant', 'BM25 + RRF', 'FastF1', 'Ragas', 'LangSmith', 'Langfuse', 'FastAPI', 'React', 'pytest'],
         mediaLabel: 'Agent output: VER vs NOR telemetry comparison — Monza 2024',
         demoLabel: 'Open workbench',
@@ -709,7 +709,7 @@ export const translations = {
         demo: 'https://nol3.vercel.app/demos/f1-steward/',
         repo: 'https://github.com/Nol3/F1-Steward',
         repoLabel: 'Code on GitHub',
-        caseLabel: 'Case study',
+        caseLabel: 'Project page',
         note: 'Static public demo; the full orchestrator runs locally with uv sync.',
       },
       cursus: {
@@ -844,7 +844,7 @@ export const translations = {
       openDemo: [
         'Opening the F1 Steward workbench ....... [OK]',
         '  https://nol3.vercel.app/demos/f1-steward/',
-        'Regulations · Race Engineer · Forensic Steward — preloaded data, no keys.',
+        'Regulations · Race Engineer · Forensic Steward · Triage — preloaded data, no keys.',
       ],
       skills: [
         'languages    C · C++ · Python · TypeScript · JavaScript · SQL · Bash',
@@ -893,7 +893,7 @@ export const translations = {
         {
           label: 'Flagship project',
           title: 'F1 Steward — public repo and demo',
-          desc: 'RAG over FIA regulations with verified citations, a LangGraph telemetry agent with HITL and a forensic steward that signs dossiers. 541 tests green, 76.9 % coverage, GitHub Actions CI and MIT license.',
+          desc: 'RAG over FIA regulations with verified citations, a LangGraph telemetry agent with HITL, a forensic steward that signs dossiers and deterministic triage. 541 tests green, 76.9 % coverage, GitHub Actions CI and MIT license.',
           link: 'https://github.com/Nol3/F1-Steward',
           linkLabel: 'Open repository',
         },
