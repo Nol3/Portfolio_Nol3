@@ -1,3 +1,5 @@
+> **Actualización (17-dic-2026, tarde):** el sitemap pasó de 5 a **7 URLs** con la Piscina de Ciberseguridad 42 (`/piscina-ciberseguridad-42/` y `/piscina-ciberseguridad-42/caso-estudio/`). Estado nuevo: `docs/roadmap_nol3_portfolio.md` §10 y `RAG_F1/docs/2026-12-17_indexacion_piscina_42.md`.
+
 # Informe de indexación y Core Web Vitals — 2026-12-17
 
 Alcance: **https://nol3.vercel.app/** (portfolio, F1-Steward y TransPoker) y la demo estática de

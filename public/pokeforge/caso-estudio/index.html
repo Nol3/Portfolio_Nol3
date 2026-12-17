@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Caso de estudio PokéForge AI: de PokeAPI a un estudio de criaturas con IA y cartas TCG</title>
-  <meta name="description" content="Caso de estudio de PokéForge AI: adaptador de IA en servidor con FLUX.2 y Nano Banana, carta TCG interactiva con container queries, export PNG 1575×2200 en canvas, GitHub OAuth, PostgreSQL, 37 tests unitarios y límites medidos." />
+  <meta name="description" content="Caso de estudio de PokéForge AI: adaptador de IA en servidor con FLUX.2 y Nano Banana, carta TCG interactiva con container queries, export PNG 1575×2200 en canvas, GitHub OAuth, PostgreSQL, 73 tests unitarios, foto de referencia, sets de 4 e impresión 300 DPI, y límites medidos." />
   <meta name="keywords" content="PokéForge AI, caso de estudio, Next.js 16, React 19, FLUX.2, Nano Banana, Gemini, tarjetas TCG, IA generativa, canvas, GitHub OAuth, PostgreSQL, Vercel" />
   <meta name="author" content="Alejandro Cárdenas Parejo" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -24,7 +24,7 @@
   <meta property="article:modified_time" content="2026-12-17" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Caso de estudio PokéForge AI" />
-  <meta name="twitter:description" content="De consultar la Pokédex a forjar criaturas con IA y cartas TCG coleccionables: arquitectura, 37 tests y límites reales." />
+  <meta name="twitter:description" content="De consultar la Pokédex a forjar criaturas con IA y cartas TCG coleccionables: arquitectura, 73 tests, sets e impresión, y límites reales." />
   <meta name="twitter:image" content="https://nol3.vercel.app/projects/pokeforge-card.png" />
   <script type="application/ld+json">
     {
@@ -162,7 +162,7 @@
       <a class="btn amber" href="https://github.com/Nol3/PokeApi_Globant/blob/main/docs/GUIA-DESPLIEGUE-VERCEL.md" target="_blank" rel="noopener noreferrer">Guía de despliegue</a>
     </div>
     <div class="chips">
-      <span class="chip ok">37 tests unitarios en verde</span>
+      <span class="chip ok">73 tests unitarios en verde</span>
       <span class="chip">PNG 1575 × 2200 sin marca de agua</span>
       <span class="chip">18 tipos · 4 acabados TCG</span>
       <span class="chip">FLUX.2 · Nano Banana · demo</span>
@@ -216,16 +216,18 @@
     <table>
       <thead><tr><th scope="col">Métrica</th><th scope="col">Valor</th><th scope="col">Cómo se mide</th></tr></thead>
       <tbody>
-        <tr><td>Tests unitarios</td><td><strong>37 / 37</strong> en 6 archivos</td><td>Vitest 5: prompt, criatura, validación, almacén de ficheros, proveedores (incluye FLUX.2 con <code>fetch</code> simulado) y rate limit</td></tr>
+        <tr><td>Tests unitarios</td><td><strong>73 / 73</strong> en 12 archivos</td><td>Vitest 5: prompt, criatura (con sal de variación), validación (foto, edición, sets), almacén, proveedores (FLUX.2 y Nano Banana con foto simulados), rate limit, ZIP, PNG 300 DPI, PDF de impresión, sets, extracción de paleta y tokens de edición</td></tr>
         <tr><td>Calidad estática</td><td>TypeScript 0 errores · ESLint 0 avisos</td><td><code>tsc --noEmit</code> y <code>eslint .</code> con configuración plana de Next 16</td></tr>
-        <tr><td>Build de producción</td><td>Next.js 16.5.3 (Turbopack) · 11 rutas</td><td><code>npm run build</code>: portada estática, APIs y <code>/c/[id]</code> dinámicas</td></tr>
+        <tr><td>Build de producción</td><td>Next.js 16.5.3 (Turbopack) · 19 rutas</td><td><code>npm run build</code>: portada estática, APIs y <code>/c/[id]</code> dinámicas</td></tr>
         <tr><td>E2E en navegador real</td><td>Flujo completo, 0 errores de consola</td><td>Edge headless con Playwright: generar, toast de invitado, login local, like, colección, modal, descarga PNG y SVG, compartir, explorar y móvil 390 px sin overflow</td></tr>
         <tr><td>Export de carta</td><td><strong>1575 × 2200 px</strong> PNG (3,1 MB)</td><td>Lienzo lógico 630×880 × 2,5; descarga real interceptada con el evento <code>download</code></td></tr>
         <tr><td>Portfolio</td><td>Suite e2e + axe en verde</td><td>Playwright con canal Edge: contenido, posición, enlaces, imágenes y auditoría axe sin violaciones graves</td></tr>
         <tr><td>Producción</td><td><code>/api/health</code> honesto</td><td><code>{"demoMode": true, "persistence": "file", "persistenceDurable": false}</code> mientras no se añadan claves y base de datos</td></tr>
       </tbody>
     </table>
-    <div class="note warn"><strong>Las ilustraciones de ejemplo son arte de muestra estático.</strong> Las cuatro cartas de la portada (Pyrofel, Truenox, Verdrak y Aurelyn) usan imágenes estáticas servidas desde <code>/showcase</code>; las criaturas que se generan en producción pasan por el proveedor activo, que hoy es el SVG procedural <code>demo</code>. No son una promesa de la calidad de FLUX.2 o Nano Banana hasta que se configure una API key.</div>
+    <div class="note"><strong>Actualización tras la auditoría competitiva (mismo 17 de diciembre).</strong> La app suma cuatro funciones P0/P1 verificadas en navegador real: <strong>foto de referencia</strong> (se reduce en el navegador, sugiere tipo y paleta; Nano Banana la recibe como imagen y FLUX.2/demo usan la paleta; la foto no se guarda), <strong>editor de carta y variaciones</strong> (nombre, PS, habilidad, ataques y flavor con token de invitado; «otra ilustración» y «otra tirada»), <strong>sets de 4 cartas</strong> con página pública y ZIP (1260×1760 + ilustraciones + <code>set.json</code>) y <strong>paquete de impresión</strong> (PNG 300 DPI con sangrado 825×1125, recorte 750×1050, hoja A4 con marcas de corte, dorso y guía). El <em>E2E</em> cubre el flujo completo y el rechazo 403 sin token.</div>
+
+<div class="note warn"><strong>Las ilustraciones de ejemplo son arte de muestra estático.</strong> Las cuatro cartas de la portada (Pyrofel, Truenox, Verdrak y Aurelyn) usan imágenes estáticas servidas desde <code>/showcase</code>; las criaturas que se generan en producción pasan por el proveedor activo, que hoy es el SVG procedural <code>demo</code>. No son una promesa de la calidad de FLUX.2 o Nano Banana hasta que se configure una API key.</div>
 
     <figure>
       <img src="/pokeforge/caso-estudio/explore.jpg" alt="Galería Explorar de PokéForge AI con cuatro cartas de ejemplo: Holo Clásica, Ilustración Rara, Arte Especial y Secreta Dorada" width="1200" height="760" loading="lazy" decoding="async" />
