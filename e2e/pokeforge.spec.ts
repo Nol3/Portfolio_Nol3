@@ -16,7 +16,7 @@ test.describe('PokéForge — caso de estudio', () => {
     const article = blocks.map((block) => JSON.parse(block)).find((item) => item['@type'] === 'Article');
     expect(article.headline).toMatch(/PokéForge/);
 
-    await expect(page.locator('body')).toContainText(/89 \/ 89/);
+    await expect(page.locator('body')).toContainText(/95 \/ 95/);
     await expect(page.locator('body')).toContainText(/1575 × 2200/);
     await expect(page.locator('a[href="https://poke-api-9egb.vercel.app/"]').first()).toBeVisible();
     await expect(page.locator('a[href="https://github.com/Nol3/PokeApi_Globant"]').first()).toBeVisible();
