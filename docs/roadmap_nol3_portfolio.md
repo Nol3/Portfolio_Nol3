@@ -325,4 +325,13 @@ Runbook (cuando pase la cuota de 24 h):
     reenvío del sitemap en BWT queda pendiente para cuando haya sesión; IndexNow ya notificó a Bing.
 - **Difusión**: borradores (sin publicar) en `Desktop\Linkedin_MOMENTO\piscina-ciberseguridad-42\`
   (`post-principal.txt`, `primer-comentario.txt`, `post-linkedin.md`, `2026-12-17_post_devto.md`).
+- **Sincronización del portal**: `python3 scripts/sync_portal.py` en `piscina-ciberseguridad-42`
+  copia `docs/{index.html,caso-estudio/,assets/}` → `Portfolio_Nol3/public/piscina-ciberseguridad-42/`
+  (espejo exacto; `--check` verifica SHA-256 y sale con 1 si difiere). El destino por defecto es
+  este repo; `--target RUTA` permite otro. Probado: copia 8 ficheros, detecta cambios/sobrantes y los
+  corrige; `--check` contra el portfolio actual → OK (8 ficheros idénticos, `projects.js` sha256
+  `7dac09d2…`).
+- **Tarjeta 1:1 para LinkedIn**: `Desktop\Linkedin_MOMENTO\piscina-ciberseguridad-42\01-piscina-42-card.jpg`
+  (1200×1200, 203 KB), generada por `make_card.py` desde `source_portal_cards.png` (captura real del
+  catálogo a 2x); `post-linkedin.md` y `README.md` del paquete actualizados.
 
