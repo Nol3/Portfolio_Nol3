@@ -32,6 +32,7 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 | Lighthouse (en vivo) | home **93 / 100 / 100 / 100** · landing **99 / 100 / 100 / 100** · caso de estudio **98 / 100 / 100 / 100** · demo **85 / 100 / 100 / 100** (perf / a11y / best-practices / SEO) |
 | Sitemap | **4 URLs**: `/`, `/f1-steward/`, `/f1-steward/caso-estudio/`, `/demos/f1-steward/` |
 | Search Console | Propiedad verificada con archivo; sitemap enviado; `/` **indexada**; landing, demo y caso de estudio pendientes; cupo diario agotado al pedir indexación el 17-dic |
+| Bing Webmaster Tools | Alta por importación de Search Console; sitemap **Success** (4 URLs); 3 URLs enviadas por URL Submission (17-dic) |
 | Demo | 4 pestañas; 4 ejemplos de triaje (3 sintéticos + 1 FastF1 real Monza 2024 VER/NOR); descarga JSON; sin claves ni backend |
 | Fuente de métricas F1 | `src/i18n/translations.tsx` (ES/EN) + `public/f1-steward/index.html` + home `index.html` + caso de estudio: **545 tests / 76,97 %**; 32 casos de evaluación + set real n=4 |
 
@@ -143,10 +144,18 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
     3. `https://nol3.vercel.app/f1-steward/caso-estudio/`
   - Si vuelve la cuota, esperar otro día. No reenviar el sitemap repetidamente; si se quiere
     refrescar la 4.ª URL, hacerlo una vez en Sitemaps → `sitemap.xml` → Enviar.
-- [~] **P0-08 Backlink externo**: material preparado en `Linkedin_MOMENTO/` (post principal 2686
-  caracteres, primer comentario con enlaces, tarjeta 1:1, versión corta, English version, borrador
-  dev.to con canonical al caso de estudio). **No publicado**. Siguiente: publicar en LinkedIn
-  (sin enlaces en el cuerpo, comentario fijado) y dev.to; anotar URLs en este roadmap.
+- [x] **P0-08 Backlink externo publicado (2026-12-17)**:
+  - **LinkedIn**: https://www.linkedin.com/feed/update/urn:li:activity:7539121116389367808/ — post con la
+    tarjeta 1:1 (`01-f1-steward-card.jpg`), sin enlaces en el cuerpo; primer comentario con caso de
+    estudio, landing, demo, repo y evaluación **publicado y fijado**.
+  - **dev.to**: https://dev.to/nol3/como-construi-f1-steward-un-steward-de-f1-explicable-y-por-que-el-benchmark-real-da-14-5835
+    — perfil `dev.to/nol3` (cuenta creada con Google), canonical
+    `https://nol3.vercel.app/f1-steward/caso-estudio/` respetado por dev.to («Originally published at
+    nol3.vercel.app»), tags `llm`, `python`, `ai`, `rag`, portada OG de la demo.
+- [x] **P0-09 Bing Webmaster Tools (2026-12-17)**: propiedad `https://nol3.vercel.app/` importada
+  desde Google Search Console (cuenta propietaria de GSC, sin verificación adicional);
+  `sitemap.xml` importado (estado **Success**, 4 URLs descubiertas); **URL Submission: 3 URLs
+  enviadas** (`/`, `/f1-steward/`, `/demos/f1-steward/`), cuota 97/100 restante.
 
 ### P1 — rendimiento, accesibilidad y calidad
 
@@ -177,9 +186,10 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
   E2E y axe; Lighthouse 98/100/100/100.
 - [x] **P2-02 Enlazar F1-Steward desde el README del perfil `github.com/Nol3`** (hecho en la
   campaña anterior; mantener actualizado si cambian URLs).
-- [~] **P2-03 Post técnico**: borrador dev.to en `Linkedin_MOMENTO/2026-12-17_post_devto.md` con
-  `canonical_url` al caso de estudio; pendiente de publicar. Tras publicar, añadir el enlace en
-  este roadmap y, si procede, en `llms.txt`/README.
+- [x] **P2-03 Post técnico**: publicado en dev.to el 2026-12-17
+  (https://dev.to/nol3/como-construi-f1-steward-un-steward-de-f1-explicable-y-por-que-el-benchmark-real-da-14-5835)
+  con `canonical_url` al caso de estudio, portada OG y tags `llm`, `python`, `ai`, `rag`. Borrador
+  fuente en `Linkedin_MOMENTO/2026-12-17_post_devto.md`.
 - [ ] **P2-04 Revisar Search Console** periódicamente: Páginas indexadas, consultas de marca,
   enlaces externos; no prometer #1; documentar fecha y resultados.
 - [ ] **P2-05 Añadir más casos de estudio/proyectos** con el mismo patrón: página estática +
@@ -216,6 +226,15 @@ Runbook (cuando pase la cuota de 24 h):
 5. A los 3–7 días: revisar Páginas (indexadas / rastreada no indexada), Core Web Vitals y consultas
    de marca (`F1-Steward`, `F1 Steward`, `site:nol3.vercel.app f1-steward`).
 
+### Bing Webmaster Tools (hecho el 2026-12-17)
+
+- Propiedad `https://nol3.vercel.app/` dada de alta **importando desde Google Search Console**
+  (con la cuenta propietaria de GSC; la otra cuenta no tiene la propiedad). No requiere archivo de
+  verificación adicional.
+- `Sitemaps`: `https://nol3.vercel.app/sitemap.xml` — estado **Success**, 4 URLs descubiertas.
+- `URL Submission`: enviadas `/`, `/f1-steward/` y `/demos/f1-steward/` (17-dic, 3 URLs, cuota 97/100).
+- Pendiente: inspeccionar dentro de unos días si Bing ha rastreado landing, demo y caso de estudio.
+
 ## 7 · Evidencias de auditoría (última pasada)
 
 - **E2E** (`npm run test:e2e`): 6/6 — home + ficha F1-Steward (545/76,97/adaptador FastF1),
@@ -232,8 +251,10 @@ Runbook (cuando pase la cuota de 24 h):
 
 ## 8 · Dependencias externas, riesgos y decisiones abiertas
 
-- **Humano**: solicitar indexación (cuota 24 h); publicar LinkedIn/dev.to; decidir si se añade más
-  contenido (TransPoker como caso de estudio) y si se abre propiedad en Bing Webmaster Tools.
+- **Humano**: solicitar indexación en Search Console cuando pase la cuota de 24 h (las 3 URLs
+  pendientes); decidir si se añade más contenido (TransPoker como caso de estudio). Hecho el
+  2026-12-17: LinkedIn + dev.to publicados, propiedad de Bing Webmaster Tools dada de alta con
+  sitemap importado y 3 URLs enviadas.
 - **No tocar** sin decisión: archivo `googlec341ecc98db2c4a8.html`, `public/demos/f1-steward/`
   generado (reconstruir, no editar), tarjetas/proyectos retirados, métricas sin cambiar antes F1.
 - **Riesgo de cifras**: si se añade un test en F1, actualizar este repo (ES/EN, landing, caso de
@@ -248,8 +269,9 @@ Runbook (cuando pase la cuota de 24 h):
 ## 9 · Próxima sesión: orden sugerido
 
 1. Revisar `git status`, CI y este roadmap; comprobar que las 4 URLs siguen 200.
-2. (Humano) solicitar indexación de las 3 URLs pendientes si ya pasaron 24 h; si se publicó el post,
-   anotar URLs y enlazarlo desde aquí/README.
+2. (Humano) solicitar indexación de las 3 URLs pendientes si ya pasaron 24 h; el post de LinkedIn y
+   el artículo de dev.to ya están publicados (URLs en P0-08 y P2-03); comprobar en Bing WMT si las
+   URL enviadas aparecen rastreadas.
 3. (Opcional) añadir workflow de CI para lint/build/E2E/axe y presupuesto de rendimiento.
 4. (Opcional) revisar Core Web Vitals con datos reales y añadir caso de estudio de TransPoker.
 5. Mantener sincronía con `F1_steward/docs/roadmap_f1_steward.md`.
