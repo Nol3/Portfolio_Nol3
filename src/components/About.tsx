@@ -235,19 +235,19 @@ const About = () => {
 
         {/* Certifications — plegadas para no alargar el muro de texto */}
         <details className="group mt-14">
-          <summary className="flex cursor-pointer list-none items-center gap-4 rounded-xl border border-white/[0.06] bg-white/[0.015] px-5 py-4 transition-colors hover:border-white/12 hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center gap-3 sm:gap-4 rounded-xl border border-white/[0.06] bg-white/[0.015] px-4 sm:px-5 py-4 transition-colors hover:border-white/12 hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden">
             <span className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center flex-shrink-0">
               <BadgeCheck size={16} className="text-cyan-300" aria-hidden="true" />
             </span>
-            <span className="text-slate-300 text-xs font-mono uppercase tracking-[0.2em] whitespace-nowrap">
+            <span className="min-w-0 text-slate-300 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] leading-snug">
               {t.about.certificationsTitle} ({t.about.certifications.length})
             </span>
             <span
-              className="flex-1 h-px bg-gradient-to-r from-white/8 to-transparent"
+              className="hidden sm:block flex-1 h-px bg-gradient-to-r from-white/8 to-transparent"
               aria-hidden="true"
             />
             <span
-              className="text-slate-400 text-xs font-mono transition-transform group-open:rotate-180"
+              className="ml-auto sm:ml-0 text-slate-400 text-xs font-mono transition-transform group-open:rotate-180"
               aria-hidden="true"
             >
               ▾

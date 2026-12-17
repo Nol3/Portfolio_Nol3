@@ -10,7 +10,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-deep border-t border-white/[0.05] py-10">
+    <footer className="bg-deep border-t border-white/[0.05] pt-10 pb-24 md:pb-10">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
@@ -26,7 +26,7 @@ const Footer = () => {
           </button>
 
           {/* Nav links */}
-          <div className="flex items-center gap-5 text-sm text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-slate-400">
             {[
               { id: 'about', label: t.header.about },
               { id: 'experience', label: t.header.experience },

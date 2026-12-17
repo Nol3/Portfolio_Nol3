@@ -124,6 +124,15 @@
     .warn { border-left-color: #f59e0b; background: rgba(245,158,11,.08); }
     table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; border: 1px solid #1e293b; border-radius: 12px; overflow: hidden; display: block; overflow-x: auto; }
     th, td { border-bottom: 1px solid #1e293b; border-left: 1px solid #1e293b; padding: 9px 11px; text-align: left; vertical-align: top; }
+    @media (min-width: 760px) {
+      table.api-table { display: table; table-layout: fixed; }
+      table.api-table th:nth-child(1), table.api-table td:nth-child(1) { width: 23%; }
+      table.api-table th:nth-child(2) { width: 18%; }
+      table.api-table th:nth-child(3) { width: 23%; }
+      table.api-table th:nth-child(4) { width: 36%; }
+      table.api-table td:nth-child(1) { white-space: nowrap; padding-left: 9px; padding-right: 6px; }
+      table.api-table td:nth-child(1) code { white-space: nowrap; word-break: normal; }
+    }
     th { background: #0c1428; color: #fff; font-weight: 600; }
     td:first-child, th:first-child { border-left: 0; }
     tr:last-child td { border-bottom: 0; }
@@ -220,6 +229,46 @@
     <p>Las señales de guía local (<code>localSignals</code>) son citas breves extraídas de los listados de <strong>Wikivoyage en español</strong>, con enlace y fecha, enlazadas por Wikidata o por nombre exacto. Cubren <strong>62 de las 102 joyas locales</strong> y 123 fichas en total. Las citas se normalizan (nombre + fragmento) y se descartan los fragmentos sin sujeto: si no hay listado, no hay señal.</p>
     <h3>4. El plan explica cada decisión</h3>
     <p>En el plan de día cada parada trae hora de llegada y salida, minutos de visita, tramo desde la parada anterior y razones visibles («encaja en la franja de mañana», «joya local: fuera del circuito masivo»). Con sesión iniciada, <code>visitedIds</code> (hasta 100 ids del catálogo) excluye los lugares que ya marcaste como visitados. El estado del plan vive en la URL y se restaura al compartir.</p>
+
+    <h2 id="api">La API en tres llamadas</h2>
+    <p>La interfaz no tiene datos cableados: todo sale de tres endpoints JSON de Express (las rutas viven en <code>ex00/routes/</code>). Así responden hoy contra la demo de Vercel, consultada el 17 de diciembre de 2026.</p>
+    <table class="api-table">
+      <thead><tr><th>Endpoint</th><th>Para qué</th><th>Entrada</th><th>Respuesta y errores</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>POST /api/search</code></td>
+          <td>Busca lugares verificados por ciudad y categoría.</td>
+          <td><code>{ "query": "madrid", "category": "historia" }</code></td>
+          <td><code>200</code> con <code>{ data, meta }</code>: cada lugar trae <code>id</code>, <code>name</code>, <code>tier</code>, <code>whyVisit</code>, <code>story</code>, <code>lat/lng</code>, <code>visitMinutes</code>, <code>effort</code>, <code>stepFree</code> (<code>null</code> = sin verificar), <code>verified</code> y <code>image</code>; <code>meta</code> añade <code>cityId</code>, <code>catalogVersion</code> y <code>count</code>. Errores: <code>400</code>, <code>422</code>, <code>429</code> y <code>504</code>.</td>
+        </tr>
+        <tr>
+          <td><code>POST /api/plan</code></td>
+          <td>Calcula el plan de día y el porqué de cada parada.</td>
+          <td><code>{ city, minutes, start, energy, rhythm, mode, maxLegMinutes, stepFree, interests, visitedIds }</code></td>
+          <td><code>200</code> con <code>stops[]</code> (<code>place</code>, <code>arriveAt</code>, <code>leaveAt</code>, <code>travelMinutes</code>, <code>visitMinutes</code>, <code>reasons</code>), <code>totalMinutes</code>, <code>energyLeft</code> y <code>warnings</code>. <code>visitedIds</code> admite hasta 100 ids del catálogo. Límite: 30 peticiones/min por IP; en <code>mode: "walk"</code> usa la matriz <code>walkTimes</code> (calles OSM) o cae a la estimación por distancia.</td>
+        </tr>
+        <tr>
+          <td><code>GET /api/cities</code></td>
+          <td>Autocompletado y accesos rápidos de ciudad.</td>
+          <td>—</td>
+          <td><code>{ data: [{ cityId, name, places }], meta: { version, count } }</code> — 51 ciudades. La portada muestra 12 accesos y un <code>&lt;datalist&gt;</code> con las 51.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Respuesta real de <code>POST /api/plan</code> para Madrid con <code>{ "city": "madrid", "minutes": 240, "start": "10:00", "energy": "media", "mode": "walk" }</code>:</p>
+    <pre><code>3 paradas · 230 min en total · energía restante 2.6
+10:21–10:54  Plaza Mayor      · 33 min de visita · esfuerzo 1/5 · «A 21 min andando desde tu punto de partida»
+10:59–11:32  Puerta del Sol   · 33 min de visita · esfuerzo 1/5 · «A 5 min andando de tu parada anterior»
+11:50–13:50  Museo del Prado  · 120 min de visita · esfuerzo 2/5 · «A 18 min andando de tu parada anterior»</code></pre>
+    <p>El login con GitHub (<code>ex00/routes/auth.js</code>) es opcional y sirve para marcar lugares visitados (<code>visitedIds</code>); los tres endpoints anteriores responden igual sin sesión. <code>POST /api/search</code> con una ciudad fuera del catálogo y sin resultados en OpenStreetMap devuelve <code>422</code>.</p>
+
+    <h2 id="ruta-mapa">Ruta en el mapa: polilínea y marcadores numerados</h2>
+    <p><strong>Ver ruta en mapa</strong> abre un modal Leaflet (sin backend) que dibuja una polilínea discontinua y marcadores numerados 1…n en el orden de las paradas del plan. En Madrid con <em>Medio día</em>: Plaza Mayor → Puerta del Sol → Museo del Prado. Los tramos son líneas rectas entre paradas —no un routing calle a calle—; los tiempos a pie, en cambio, sí salen de la matriz Valhalla/OSM.</p>
+    <figure>
+      <img src="/projects/trip_recommendator_map.webp" alt="Modal «Ruta del plan · Madrid» de TripRecommendator: mapa Leaflet con teselas de OpenStreetMap, polilínea discontinua y tres marcadores numerados para Plaza Mayor, Puerta del Sol y Museo del Prado" width="1440" height="1032" loading="lazy" decoding="async" />
+      <figcaption>Modal «Ruta del plan · Madrid» (captura 2×): polilínea discontinua y marcadores numerados sobre teselas de OpenStreetMap; Leaflet en el navegador, sin servicio de routing propio.</figcaption>
+    </figure>
+    <p>El estado que alimenta la ruta —ciudad, tiempo, energía, movilidad, ritmo, hora y categoría— vive en la URL y se restaura al compartir; <em>Copiar enlace</em> genera un plano reproducible que abre la misma ruta.</p>
 
     <h2>Lo que dicen los números (y lo que no)</h2>
     <p>Las cifras de catálogo salen de los datos y del README del repositorio; las de tests son de la ejecución del 17 de diciembre de 2026 en local (Vitest) y del último run de CI en <code>main</code> (<code>972d9f2</code>), con conclusión <code>success</code>.</p>

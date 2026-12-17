@@ -25,12 +25,12 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 
 | Elemento | Valor |
 |---|---|
-| Commits recientes | `47486be` caso de estudio TransPoker + benchmark F1 n=5 · `0deb239` demo lazy · `168880b` CI del portfolio · `401756e` estado SEO |
+| Commits recientes | `e993665` fuera tarjetas antiguas + spotlight TripRecommendator · `a135d84` Proyectos primero, copy compacto, rail Piscina 42 y caso Trip · `7a6f043` gap uniforme entre proyectos, 02–05 más visuales y fuera el Terminal · tanda actual: overflow móvil 0 px + API y ruta en mapa en el caso Trip |
 | Build / lint | `npm run build` OK · `npm run lint` «No issues found» |
-| E2E (Playwright) | **8/8 en verde** en local; 2/2 del caso TransPoker en vivo · CI verde |
-| axe-core | **5/5 páginas** sin violaciones serias/críticas (home, landing, caso F1, caso TransPoker, demo) |
+| E2E (Playwright) | **19/19 en verde** en local en 6 specs (`portfolio`, `f1-steward`, `transpoker`, `pokeforge`, `piscina`, `trip-recommendator`) · CI verde |
+| axe-core | **9/9 páginas** sin violaciones serias/críticas (home, landings/casos F1, TransPoker, PokéForge, Escáner y TripRecommendator, portal Piscina y su caso) |
 | Lighthouse (en vivo, 17-dic) | home **94 / 100 / 100 / 100** · landing **98 / 100 / 100 / 100** · caso F1 **99 / 100 / 100 / 100** · caso TransPoker **99 / 100 / 100 / 100** · demo **98 / 100 / 100 / 100** (perf / a11y / best-practices / SEO) |
-| Sitemap | **5 URLs**: `/`, `/f1-steward/`, `/f1-steward/caso-estudio/`, `/demos/f1-steward/`, `/transpoker/caso-estudio/` |
+| Sitemap | **10 URLs**: `/`, `/f1-steward/`, `/f1-steward/caso-estudio/`, `/demos/f1-steward/`, `/transpoker/caso-estudio/`, `/pokeforge/caso-estudio/`, `/escaner-de-vulnerabilidades/caso-estudio/`, `/trip-recommendator/caso-estudio/`, `/piscina-ciberseguridad-42/`, `/piscina-ciberseguridad-42/caso-estudio/` |
 | Search Console | Propiedad verificada con archivo; sitemap enviado (5 URLs tras añadir TransPoker); `/` **indexada**; landing, demo, caso F1 y caso TransPoker pendientes; cupo diario agotado el 17-dic; informe en `docs/informe_indexacion_cwv.md` |
 | Bing Webmaster Tools | Alta por importación de Search Console; sitemap **Success** (4 URLs al importar; ahora 5); 3 URLs enviadas por URL Submission (17-dic); pendiente enviar el caso TransPoker |
 | Demo | 4 pestañas; 4 ejemplos de triaje (3 sintéticos + 1 FastF1 real Monza 2024 VER/NOR); descarga JSON; sin claves ni backend |
@@ -40,14 +40,14 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 
 | Área | Ficheros |
 |---|---|
-| App y secciones | `src/App.tsx` · `src/components/{Header,Hero,About,Experience,Projects,Skills,Terminal,Evidence,Contact,Footer,CountUp}.tsx` |
-| Textos ES/EN | `src/i18n/translations.tsx` (ficha F1-Steward, TransPoker, límites, bullets 545/76,97) |
+| App y secciones | `src/App.tsx` (Hero → 01 Proyectos → 02 Sobre mí → 03 Cómo trabajo → 04 Experiencia → 05 Habilidades → 06 Evidencia → 07 Contacto; sin Terminal desde `7a6f043`) · `src/components/{Header,Hero,About,Approach,Experience,Projects,Skills,Evidence,Contact,Footer,CountUp,CyberRail}.tsx` · `src/config/links.ts` · `src/hooks/useScrollReveal.ts` |
+| Textos ES/EN | `src/i18n/translations.tsx` (hero, secciones 02–05, spotlights F1/TransPoker/Escáner/Trip/PokéForge/Piscina, rail, Evidencia; claves `terminal` eliminadas) |
 | Landing F1-Steward | `public/f1-steward/index.html` (H1, tabla comparativa, FAQ visible, JSON-LD `SoftwareApplication` + `FAQPage`, CTA al caso de estudio) |
 | Caso de estudio | `public/f1-steward/caso-estudio/index.html` (contenido largo, `Article` + `FAQPage` + `BreadcrumbList`, tabla de cifras, límites, 2/5 real, FAQ y enlaces) |
 | Demo estática | `public/demos/f1-steward/` (build de `F1_steward/frontend` con `VITE_DEMO_MODE=1`; no editar a mano: reconstruir y copiar) |
 | SEO / archivos raíz | `index.html`, `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt`, `public/site.webmanifest`, `public/og-image.png`, `public/CV_Alejandro_Cardenas_{ES,EN}.pdf` |
 | Verificación Google | `public/googlec341ecc98db2c4a8.html` (contenido: `google-site-verification: googlec341ecc98db2c4a8.html`) — **no borrar** |
-| E2E | `playwright.config.ts`, `e2e/portfolio.spec.ts`, `e2e/f1-steward.spec.ts` |
+| E2E | `playwright.config.ts`, `e2e/{portfolio,f1-steward,transpoker,pokeforge,piscina,trip-recommendator,accessibility}.spec.ts` |
 | Accesibilidad | `e2e/accessibility.spec.ts` (`@axe-core/playwright`, WCAG 2 A/AA + 2.1 A/AA) |
 | Lighthouse | `scripts/audit-lighthouse.mjs` (`AUDIT_BASE_URL` o URLs por argumento; umbrales perf ≥70, resto ≥90) |
 | Config | `package.json` scripts `dev/build/typecheck/lint/preview/test:e2e/audit:axe/audit:lighthouse/audit`; `vite.config.ts`; `.gitignore` ignora `reports/`, `test-results/`, `playwright-report/`, `*.tsbuildinfo` |
@@ -65,7 +65,8 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
   afiliación FIA/F1; no garantizar #1 en Google; no inventar ratings ni premios.
 - **Accesibilidad**: mantener contrastes (`bg-blue-600`, `bg-sky-700`, `text-slate-400` aprox.),
   botones/idioma con `aria-label` que **incluya** el texto visible, breadcrumbs sin `aria-label`
-  que oculte el texto, `:focus-visible` visible. Axe debe seguir 4/4.
+  que oculte el texto, `:focus-visible` visible. Axe debe seguir 9/9; cualquier texto visible dentro de
+  un enlace/botón debe estar en su `aria-label` (ya pasó con el rail: `label-content-name-mismatch`).
 - **SEO**: cada página nueva estática necesita `<title>`, `meta description`, canonical propio,
   OG/Twitter, H1, contenido visible, JSON-LD válido; añadirla a `sitemap.xml` y a
   `e2e/accessibility.spec.ts` + `scripts/audit-lighthouse.mjs` + un test E2E.
@@ -345,3 +346,42 @@ Runbook (cuando pase la cuota de 24 h):
   `projects.js`, `og.png`, captura del portal, imagen de la tarjeta del portfolio y las tarjetas 1:1 ES/EN;
   copy ES/EN del spotlight, Evidencia y `llms.txt` sin el anexo; E2E actualizado a 8 tarjetas.
 
+## 11 · Añadido 2026-12-17 (noche) — Home reordenada, TripRecommendator al día y overflow móvil a 0
+
+- **Orden y copy (commit `a135d84`)**: recorrido Hero → **01 Proyectos** → 02 Sobre mí → 03 Cómo trabajo →
+  04 Experiencia → 05 Habilidades → 06 Evidencia verificable → 07 Contacto; menú y `aria-current` al día.
+  Copy ES/EN compactado ~28 % (hero 79→66, about 113→85, approach 117→83, experience 109→66 palabras).
+  Hero con 3 CTAs (Ver proyectos · Piscina 42 · CV) y tipo sin pill; Sobre mí sin `p3` y timeline con iconos.
+- **Rail de la Piscina 42 (`CyberRail.tsx`)**: pestaña lateral fija con estética CLI en escritorio y píldora
+  `./piscina_42` en móvil; hover/teclado/Escape, `aria-expanded`/`aria-controls`, enlace a
+  `/piscina-ciberseguridad-42/`. La Piscina sigue siendo **subsitio del dominio** (no hay subdominio DNS).
+- **Proyectos**: fuera `interface Project`, `PROJECTS` y las 4 mini-tarjetas antiguas; 6 spotlights
+  (F1 Steward → TransPoker → Escáner de Vulnerabilidades → TripRecommendator → PokéForge → Piscina 42).
+  Trip con 2 capturas webp (`trip_recommendator.webp`, `trip_recommendator_plan.webp`) y pestañas.
+  Caso de estudio en `/trip-recommendator/caso-estudio/` (Article + FAQPage + BreadcrumbList), en
+  `sitemap.xml` (10 URLs) y `llms.txt`.
+- **Gap y visuales (commit `7a6f043`)**: las 6 tarjetas dentro de un único `div.space-y-12` → 48 px
+  uniformes (antes Escáner→Trip era 0 px por `mb-12`/`mt-12` mezclados). 02–05 rediseñadas: iconos
+  Lucide, contadores, stats 2×2 en la columna izquierda de Sobre mí, timeline con icono por hito,
+  certificaciones plegadas con cabecera tipo botón, Approach con línea de proceso y cita en tarjeta,
+  Experiencia con borde degradado y métricas 2×2, Habilidades con contador y chips de más contraste.
+  **Terminal eliminado** (componente de 320 líneas, claves ES/EN, CSS, refs en App/Header y tests);
+  bundle home JS 133,3 → **129,2 KiB gzip** (CSS 10,3 KiB).
+- **Overflow horizontal móvil (esta tanda)**: a 390 px había 12 px de más. Causas: fila de enlaces del
+  footer `nowrap` (410 px), `summary` de certificaciones con etiqueta `nowrap` (409 px) y el
+  `translateX(28px)` inicial de los `reveal-right` sin recortar (borde derecho 394 px). Fixes: `flex-wrap`
+  + centrado en el footer, etiqueta de `summary` con `min-w-0` y sin `nowrap` (separador oculto en
+  móvil), `overflow-x-clip` en el wrapper de `App.tsx` (no crea contenedor de scroll y no afecta a los
+  `fixed`) y `pb-24 md:pb-10` en el footer para que la píldora móvil no tape la última línea.
+  Medido: `scrollWidth - clientWidth` = **0** en 390 / 375 / 360 / 320 px.
+- **Caso Trip ampliado**: nuevas secciones `#api` (POST /api/search, POST /api/plan, GET /api/cities,
+  límite 30 req/min, `visitedIds` hasta 100, 422 de ciudad fuera del catálogo; ejemplo real de Madrid:
+  3 paradas · 230 min · energía 2.6) y `#ruta-mapa` con captura 2× del modal Leaflet
+  (`public/projects/trip_recommendator_map.webp`, 1440×1032, 206 KB): polilínea discontinua +
+  marcadores 1–3; tramos rectos entre paradas (no routing calle a calle). `e2e/trip-recommendator.spec.ts`
+  ampliado con esas secciones. La API se verificó en vivo contra
+  `https://trip-recommendator-two.vercel.app` el 17-dic-2026 (ojo: `trip-recommender-two` es el proyecto
+  antiguo AddAStop; la demo válida es `trip-recommendat**o**r`).
+- **Verificación**: `npm run typecheck` OK · `npm run lint` sin avisos · `npm run build` OK ·
+  `npm run check:bundle` OK (JS 129,2 KiB < 140) · `npm run test:e2e` **19/19** · `npm run audit:axe`
+  **9/9** · en vivo tras push: overflow 0 px y numeración 01–07 sin `#terminal`.

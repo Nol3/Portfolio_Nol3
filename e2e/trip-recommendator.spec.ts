@@ -25,6 +25,11 @@ test.describe('TripRecommendator — caso de estudio', () => {
     await expect(page.locator('body')).toContainText(/0 infracciones/);
     await expect(page.locator('details')).toHaveCount(5);
     await expect(page.locator('img[src="/projects/trip_recommendator.webp"]')).toBeVisible();
+    await expect(page.locator('#api')).toContainText('La API en tres llamadas');
+    await expect(page.locator('body')).toContainText('POST /api/plan');
+    await expect(page.locator('body')).toContainText('GET /api/cities');
+    await expect(page.locator('#ruta-mapa')).toContainText('Ruta en el mapa');
+    await expect(page.locator('img[src="/projects/trip_recommendator_map.webp"]')).toBeVisible();
     await expect(page.locator('a[href="https://trip-recommendator-two.vercel.app/"]').first()).toBeVisible();
     await expect(page.locator('a[href="https://nol3.vercel.app/#trip-recommendator"]').first()).toBeVisible();
     const overflowX = await page.evaluate(

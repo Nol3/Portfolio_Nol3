@@ -26,7 +26,7 @@ function App() {
   }, []);
 
   return (
-    <div className="bg-deep min-h-screen">
+    <div className="bg-deep min-h-screen overflow-x-clip">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[110] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-sm focus:font-medium"
