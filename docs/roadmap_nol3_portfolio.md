@@ -202,7 +202,7 @@ Sitemap `https://nol3.vercel.app/sitemap.xml` — 4 URLs:
 3. `https://nol3.vercel.app/f1-steward/caso-estudio/` — nueva, sin rastrear
 4. `https://nol3.vercel.app/demos/f1-steward/` — no indexada aún
 
-Cuentas: `alejandrocp95btl@gmail.com` es la segunda cuenta; la propiedad puede estar bajo la cuenta
+Cuentas: la cuenta propietaria y una segunda cuenta de Gmail; la propiedad puede estar bajo la cuenta
 principal. Si hace falta, en Search Console → Configuración → Usuarios y permisos añadir la otra
 cuenta como Propietario. La verificación admite etiqueta HTML o archivo; ahora está hecho por
 archivo.
