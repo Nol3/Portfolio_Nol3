@@ -1,109 +1,255 @@
-# Roadmap Portfolio_Nol3
+# Roadmap Portfolio_Nol3 — plan activo y handoff para siguientes sesiones
 
-Fecha de corte: **2026-12-17**. Fuentes: revisión de `Portfolio_Nol3`, landing y caso de estudio de
-F1-Steward, `docs/roadmap_f1_steward.md`, hallazgos de la auditoría competitiva y estado real de
-SEO/indexación.
+Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendiente del portfolio
+(React + TypeScript + Vite + Tailwind + Framer Motion; despliegue automático en Vercel desde `main`).
 
-Estado de referencia: `nol3.vercel.app` desplegado por Vercel desde `main`; home, landing
-`/f1-steward/`, caso de estudio `/f1-steward/caso-estudio/` y demo `/demos/f1-steward/` responden
-200; repo `Nol3/Portfolio_Nol3`; sitemap con **4 URLs**.
+- Repo: **https://github.com/Nol3/Portfolio_Nol3**
+- Web: **https://nol3.vercel.app/**
+- Ficha F1-Steward: **https://nol3.vercel.app/f1-steward/**
+- Caso de estudio: **https://nol3.vercel.app/f1-steward/caso-estudio/**
+- Demo F1-Steward: **https://nol3.vercel.app/demos/f1-steward/**
+- Roadmap hermano de producto/SEO/calidad de F1: `F1_steward/docs/roadmap_f1_steward.md`
 
-## P0 — contenido y coherencia con F1-Steward
+## 0 · Retomar en 60 segundos
 
-- [x] Ficha destacada de F1-Steward con 4 pilares: Reglamento, Race Engineer, Steward forense y
-      Triaje determinista. **TransPoker** añadido como segundo proyecto destacado; retiradas las
-      tarjetas antiguas (Inception, ft_irc, Transcendence) y sus capturas.
-- [x] Métricas sincronizadas con la última medición limpia: **545 tests**, **76,97 %** cobertura,
-      32 casos de evaluación (15 RAG · 9 forenses · 8 triaje) + set real n=4.
-- [x] Límites medidos en la misma ficha (n=9 forense, n=8 sintético de triaje, n=4 real 1/4, coste
-      y latencia).
-- [x] Pilar 04 actualizado (ES y EN) con el **adaptador FastF1 real** (decímetros → metros) y
-      contrato de unidades; demo con 3 packs sintéticos + 1 ejemplo real de Monza 2024 (VER/NOR).
-- [x] Enlaces visibles a demo, GitHub, ficha del proyecto, caso de estudio y documentación del repo.
-- [x] README del portfolio con el proyecto, demo, landing y caso de estudio.
-- [x] CV ES/EN actualizados con F1-Steward y TransPoker.
+1. Lee **1 (Estado verificado)** y **5 (Backlog)**.
+2. `git status --short && git log --oneline -5`; `npm install` solo si cambió `package.json`.
+3. Verifica: `npm run lint && npm run build && npm run test:e2e && npm run audit:axe`.
+4. Si tocas contenido de F1-Steward, mantén las cifras sincronizadas con
+   `F1_steward/docs/roadmap_f1_steward.md` y `docs/qa/numeros.json` (hoy **545 tests / 76,97 %**).
+5. Push a `main` ⇒ Vercel despliega automáticamente; comprueba las URLs en vivo y, si cambia el
+   sitemap, añade/actualiza `<loc>` en `public/sitemap.xml` y refresca `llms.txt`.
+6. Artefactos e informes: `RAG_F1` (fuera del repo). Material LinkedIn/dev.to: `Linkedin_MOMENTO/`.
 
-## P0 — SEO y metadatos
+## 1 · Estado verificado (2026-12-17)
 
-- [x] Home con `<title>`, description, keywords, canonical, OG/Twitter, `og-image.png` 1200×630,
-      JSON-LD `Person` + `ItemList` con `SoftwareApplication` de F1-Steward y TransPoker, `sameAs`
-      y `codeRepository`.
-- [x] Landing estática `/f1-steward/` con H1, canonical propio, OG/Twitter, `SoftwareApplication`
-      con `featureList`, `FAQPage` y preguntas frecuentes visibles; CTA y footer al caso de estudio.
-- [x] **Caso de estudio** `/f1-steward/caso-estudio/` con `Article` + `FAQPage` +
-      `BreadcrumbList`, canonical, OG/Twitter, arquitectura, decisiones, cifras (545/76,97 %, n=4
-      real 1/4), límites y enlaces a demo/repo/docs. Lighthouse **98/100/100/100**.
-- [x] Sitemap con **4 URLs** (`/`, `/f1-steward/`, `/f1-steward/caso-estudio/`,
-      `/demos/f1-steward/`); `robots.txt`, `llms.txt`, `site.webmanifest` y `favicon.svg` de la demo.
-- [x] Imagen OG de la demo 1200×630 y título canónico `F1-Steward — Explainable F1 Race Steward`.
-- [x] Backlinks propios: README del perfil `github.com/Nol3`, README del repo de F1-Steward y
-      descripción/topics del repo; enlaces internos landing ↔ caso de estudio ↔ demo.
-- [x] **Google Search Console — configuración**: propiedad `https://nol3.vercel.app/` verificada
-      con `public/googlec341ecc98db2c4a8.html` (HTTP 200 en producción). `sitemap.xml` enviado el
-      2026-12-17 (3 URLs descubiertas; después añadido el caso de estudio → 4 URLs en el sitemap).
-      Inspección de URLs: home `/` **indexada**; `/f1-steward/` y `/demos/f1-steward/` aún no
-      («Google no reconoce esta URL»); caso de estudio nuevo, pendiente de rastreo.
-- [~] **Solicitar indexación**: cupo diario agotado el 2026-12-17 para `/f1-steward/` y
-      `/demos/f1-steward/` («Cuota superada»). Reintentar en 24 h para esas dos y para
-      `/f1-steward/caso-estudio/`; el sitemap ya las anuncia.
-- [~] **Backlink externo**: material de LinkedIn y dev.to preparado en
-      `Desktop\Linkedin_MOMENTO` (post principal, primer comentario, tarjeta 1:1, versión corta,
-      English version y borrador dev.to con canonical); **pendiente publicar** desde las cuentas
-      del propietario. El perfil de GitHub ya enlaza.
-- [ ] **Monitorizar queries de marca** (`F1-Steward`, `F1 Steward`, `site:nol3.vercel.app f1-steward`)
-      y revisar Search Console a los 3–7 días.
+| Elemento | Valor |
+|---|---|
+| Commits recientes antes de este doc | `ce8424e` docs roadmap · `d528ff6` TransPoker regression test · `ade434d` Search Console state · `2b149c1` CV ES/EN · `bb9cdc5` caso de estudio |
+| Build / lint | `npm run build` OK · `npm run lint` «No issues found» |
+| E2E (Playwright) | **6/6 en verde** en local y contra https://nol3.vercel.app |
+| axe-core | **4/4 páginas** sin violaciones serias/críticas (home, landing, caso de estudio, demo) |
+| Lighthouse (en vivo) | home **93 / 100 / 100 / 100** · landing **99 / 100 / 100 / 100** · caso de estudio **98 / 100 / 100 / 100** · demo **85 / 100 / 100 / 100** (perf / a11y / best-practices / SEO) |
+| Sitemap | **4 URLs**: `/`, `/f1-steward/`, `/f1-steward/caso-estudio/`, `/demos/f1-steward/` |
+| Search Console | Propiedad verificada con archivo; sitemap enviado; `/` **indexada**; landing, demo y caso de estudio pendientes; cupo diario agotado al pedir indexación el 17-dic |
+| Demo | 4 pestañas; 4 ejemplos de triaje (3 sintéticos + 1 FastF1 real Monza 2024 VER/NOR); descarga JSON; sin claves ni backend |
+| Fuente de métricas F1 | `src/i18n/translations.tsx` (ES/EN) + `public/f1-steward/index.html` + home `index.html` + caso de estudio: **545 tests / 76,97 %**; 32 casos de evaluación + set real n=4 |
 
-## P1 — rendimiento, accesibilidad y calidad web
+## 2 · Mapa del repo: dónde tocar cada cosa
 
-- [x] Build de producción con Vite (`npm run build`) y `npm run lint` sin errores antes de cada push.
-- [x] Demo estática sin claves ni backend; fuentes con `preconnect` y `display=swap`; imágenes con
-      `alt`; navegación con breadcrumb al portfolio.
-- [x] Botón de descarga JSON en el panel de triaje y texto de contrato de unidades visible.
-- [x] **Auditoría axe automatizada**: `e2e/accessibility.spec.ts` con `@axe-core/playwright`
-      (WCAG 2 A/AA + 2.1 A/AA) sobre home, landing, caso de estudio y demo; **4/4 en verde** sin
-      violaciones serias/críticas. Se corrigieron contrastes de botones/textos y `aria-label` que
-      no incluían el texto visible; informes en `reports/axe/` (ignorado por git).
-- [x] **Pruebas E2E**: Playwright **6/6 en verde** (`e2e/portfolio.spec.ts`,
-      `e2e/f1-steward.spec.ts`): home + ficha F1-Steward, TransPoker y retirada de tarjetas
-      antiguas, navegación a Proyectos y cambio de idioma, landing con FAQ/JSON-LD, demo con el
-      pack real FastF1 en Triage y caso de estudio con Article/FAQ/Breadcrumb y enlaces.
-- [x] **Scripts de auditoría**: `npm run test:e2e`, `npm run audit:axe`, `npm run audit:lighthouse`
-      y `npm run audit`; `reports/`, `test-results/` y `playwright-report/` quedan fuera de git.
-- [x] **Lighthouse automatizado**: `scripts/audit-lighthouse.mjs` audita home, landing, caso de
-      estudio y demo, guarda JSON + resumen y aplica umbrales (performance ≥70, accessibility ≥90,
-      best-practices ≥90, SEO ≥90). Última pasada en vivo:
-      - home: **93 / 100 / 100 / 100**
-      - landing: **99 / 100 / 100 / 100**
-      - caso de estudio: **98 / 100 / 100 / 100**
-      - demo: **85 / 100 / 100 / 100**
-      (performance / accessibility / best-practices / SEO); 4/4 dentro de umbral.
-      Resumen en `RAG_F1\docs\auditoria_2026-12-16\lighthouse_summary.json`.
-- [ ] **Presupuesto de rendimiento**: vigilar tamaño del bundle JS (>430 KB en la demo) y cargar
-      vídeos/imágenes con `loading="lazy"` cuando aplique.
+| Área | Ficheros |
+|---|---|
+| App y secciones | `src/App.tsx` · `src/components/{Header,Hero,About,Experience,Projects,Skills,Terminal,Evidence,Contact,Footer,CountUp}.tsx` |
+| Textos ES/EN | `src/i18n/translations.tsx` (ficha F1-Steward, TransPoker, límites, bullets 545/76,97) |
+| Landing F1-Steward | `public/f1-steward/index.html` (H1, tabla comparativa, FAQ visible, JSON-LD `SoftwareApplication` + `FAQPage`, CTA al caso de estudio) |
+| Caso de estudio | `public/f1-steward/caso-estudio/index.html` (contenido largo, `Article` + `FAQPage` + `BreadcrumbList`, tabla de cifras, límites, 1/4 real, FAQ y enlaces) |
+| Demo estática | `public/demos/f1-steward/` (build de `F1_steward/frontend` con `VITE_DEMO_MODE=1`; no editar a mano: reconstruir y copiar) |
+| SEO / archivos raíz | `index.html`, `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt`, `public/site.webmanifest`, `public/og-image.png`, `public/CV_Alejandro_Cardenas_{ES,EN}.pdf` |
+| Verificación Google | `public/googlec341ecc98db2c4a8.html` (contenido: `google-site-verification: googlec341ecc98db2c4a8.html`) — **no borrar** |
+| E2E | `playwright.config.ts`, `e2e/portfolio.spec.ts`, `e2e/f1-steward.spec.ts` |
+| Accesibilidad | `e2e/accessibility.spec.ts` (`@axe-core/playwright`, WCAG 2 A/AA + 2.1 A/AA) |
+| Lighthouse | `scripts/audit-lighthouse.mjs` (`AUDIT_BASE_URL` o URLs por argumento; umbrales perf ≥70, resto ≥90) |
+| Config | `package.json` scripts `dev/build/typecheck/lint/preview/test:e2e/audit:axe/audit:lighthouse/audit`; `vite.config.ts`; `.gitignore` ignora `reports/`, `test-results/`, `playwright-report/`, `*.tsbuildinfo` |
+| Docs | `README.md`, `docs/roadmap_nol3_portfolio.md` (este) |
 
-## P2 — evolución
+## 3 · Restricciones de diseño y contenido (no romper)
 
-- [x] Caso de estudio publicado y enlazado desde landing, sitemap y `llms.txt`; cubierto por E2E y axe.
-- [x] Ficha de F1-Steward enlazada desde el README del perfil `github.com/Nol3`.
-- [~] Post técnico que enlace la ficha y la landing: borrador listo en `Desktop\Linkedin_MOMENTO`;
-      pendiente de publicar.
-- [x] Copy ES/EN revisado cuando cambiaron métricas/adaptador (hoy `translations.tsx` es la fuente
-      de la ficha y `545 / 76,97 %` está sincronizado).
-- [ ] Revisar Core Web Vitals y páginas indexadas en Search Console cuando empiece a haber datos.
+- **Sin claves ni backend en la demo pública**: fixtures precargados; la demo estática no llama a
+  APIs reales; los enlaces a GitHub/landing sí.
+- **Cifras sincronizadas**: 545 tests · 76,97 % cobertura · 45 módulos/media 83,9 % · 5948
+  sentencias/1370 sin cubrir · bench sintético n=8 (8/8, 5/8, 6/8) y real n=4 (1/4) · forense n=9
+  (8/9, 1/9, 1/4). Si cambia F1, actualizar `translations.tsx` (ES y EN), landing, caso de estudio,
+  home y `llms.txt` si aplica.
+- **Honestidad**: n=4 real = **1/4** y límites visibles; no llamar oráculo ni sanción oficial; no
+  afiliación FIA/F1; no garantizar #1 en Google; no inventar ratings ni premios.
+- **Accesibilidad**: mantener contrastes (`bg-blue-600`, `bg-sky-700`, `text-slate-400` aprox.),
+  botones/idioma con `aria-label` que **incluya** el texto visible, breadcrumbs sin `aria-label`
+  que oculte el texto, `:focus-visible` visible. Axe debe seguir 4/4.
+- **SEO**: cada página nueva estática necesita `<title>`, `meta description`, canonical propio,
+  OG/Twitter, H1, contenido visible, JSON-LD válido; añadirla a `sitemap.xml` y a
+  `e2e/accessibility.spec.ts` + `scripts/audit-lighthouse.mjs` + un test E2E.
+- **Sin rutas locales de usuario** en HTML, JSON-LD, docs o artifacts publicados.
+- **No dejar múltiples países/idiomas inconsistentes**: `translations.tsx` tiene ES y EN; los
+  cambios de copy deben ir en ambos (p. ej. adaptador FastF1 se añadió a los dos).
+- **TransPoker** es el segundo proyecto destacado; las tarjetas antiguas (Inception, ft_irc,
+  Transcendence) se retiraron con sus capturas; no reintroducirlas sin decisión del usuario.
 
-## Verificación de esta iteración
+## 4 · Runbook: desarrollo, auditorías y despliegue
 
 ```bash
+# desarrollo / calidad
+npm install
+npm run dev
 npm run lint
-npm run build
+npm run build                # tsc -b && vite build
+
+# pruebas funcionales (local en 127.0.0.1:4173 con preview; en Windows usa Edge por defecto)
 npm run test:e2e
+E2E_BASE_URL=https://nol3.vercel.app npx playwright test e2e/portfolio.spec.ts e2e/f1-steward.spec.ts
+
+# accesibilidad
 npm run audit:axe
+E2E_BASE_URL=https://nol3.vercel.app npx playwright test e2e/accessibility.spec.ts
+
+# Lighthouse (por defecto home, landing, caso de estudio y demo en https://nol3.vercel.app)
 npm run audit:lighthouse
-curl -sI https://nol3.vercel.app/f1-steward/
-curl -sI https://nol3.vercel.app/f1-steward/caso-estudio/
-curl -sI https://nol3.vercel.app/demos/f1-steward/
+node scripts/audit-lighthouse.mjs https://nol3.vercel.app/f1-steward/caso-estudio/
+
+# publicar
+git status --short && git add <archivos> && git commit -m "..." && git push origin main
+# Vercel despliega main; comprobar con curl -sI https://nol3.vercel.app/<ruta>
 ```
 
-Comprobado: home, landing, caso de estudio y demo responden 200; sitemap con 4 URLs; landing con
-545 tests / 76,97 %, 4 ejemplos de triaje y descarga JSON; caso de estudio con JSON-LD válido;
-E2E 6/6, axe 4/4 y Lighthouse 4/4 dentro de umbral.
+- Playwright usa `channel: msedge` en Windows y `preview` en :4173; si el puerto está ocupado,
+  `reuseExistingServer` reutiliza la instancia. Los informes van a `reports/` (ignorado).
+- Para actualizar la demo: en `F1_steward/frontend`:
+  `VITE_DEMO_MODE=1 VITE_API_DOCS=https://github.com/Nol3/F1-Steward npm run build`, borrar
+  `Portfolio_Nol3/public/demos/f1-steward/*`, copiar `dist/*`, `npm run build` y push.
+- Copias de informes en `RAG_F1/docs/auditoria_2026-12-16/`:
+  `lighthouse_summary.json`, `home.json`, `landing.json`, `case-study.json`/`demo.json` de axe
+  (actualizar si se re-ejecuta).
+- Capturas recientes en `RAG_F1/docs/screenshots/`: demo triage, portfolio F1, landing FAQ y
+  `2026-12-17_f1_caso_estudio.png`.
+
+## 5 · Backlog priorizado (con criterios de aceptación)
+
+Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano/externo.
+
+### P0 — contenido, SEO y verificación (hecho)
+
+- [x] **P0-01 Ficha F1-Steward**: 4 pilares, métricas 545/76,97, límites, enlaces a demo/repo/ficha/
+  documentación; TransPoker como segundo destacado; README del portfolio actualizado; CV ES/EN
+  actualizados.
+- [x] **P0-02 Landing `/f1-steward/`**: H1, canonical, OG/Twitter, `SoftwareApplication` con
+  `featureList`, `FAQPage` + FAQ visible, CTA al caso de estudio y `demo`.
+- [x] **P0-03 Caso de estudio `/f1-steward/caso-estudio/`**: `Article` + `FAQPage` +
+  `BreadcrumbList`, canonical, OG/Twitter, arquitectura, decisiones, tabla de cifras, 1/4 real,
+  límites, FAQ y enlaces; enlazado desde landing, sitemap, `llms.txt`; cubierto por E2E, axe y
+  Lighthouse.
+- [x] **P0-04 SEO técnico**: sitemap con **4 URLs**, `robots.txt`, `llms.txt`, `site.webmanifest`,
+  `favicon.svg`, OG 1200×630; home con `Person` + `ItemList` (F1-Steward y TransPoker), `sameAs`,
+  `codeRepository`.
+- [x] **P0-05 Backlinks propios**: README del perfil `github.com/Nol3`, README de F1-Steward,
+  README de Portfolio, enlaces internos landing ↔ caso de estudio ↔ demo ↔ home.
+- [x] **P0-06 Google Search Console — configuración**: propiedad
+  `https://nol3.vercel.app/` verificada con `public/googlec341ecc98db2c4a8.html` (HTTP 200);
+  sitemap enviado el 2026-12-17 (3 URLs leídas; después añadida la 4.ª, caso de estudio).
+- [~] **P0-07 Solicitar indexación (humano, cuota)**: el 17-dic el cupo diario se agotó al intentar
+  `/f1-steward/` y `/demos/f1-steward/` («Cuota superada»). Inspección: `/` ya **indexada**;
+  landing y demo aún no; caso de estudio pendiente de rastreo.
+  - **Siguiente**: pasadas 24 h, inspeccionar y pulsar «Solicitar indexación» en este orden:
+    1. `https://nol3.vercel.app/f1-steward/`
+    2. `https://nol3.vercel.app/demos/f1-steward/`
+    3. `https://nol3.vercel.app/f1-steward/caso-estudio/`
+  - Si vuelve la cuota, esperar otro día. No reenviar el sitemap repetidamente; si se quiere
+    refrescar la 4.ª URL, hacerlo una vez en Sitemaps → `sitemap.xml` → Enviar.
+- [~] **P0-08 Backlink externo**: material preparado en `Linkedin_MOMENTO/` (post principal 2686
+  caracteres, primer comentario con enlaces, tarjeta 1:1, versión corta, English version, borrador
+  dev.to con canonical al caso de estudio). **No publicado**. Siguiente: publicar en LinkedIn
+  (sin enlaces en el cuerpo, comentario fijado) y dev.to; anotar URLs en este roadmap.
+
+### P1 — rendimiento, accesibilidad y calidad
+
+- [x] **P1-01 E2E Playwright**: `e2e/portfolio.spec.ts` (home + ficha F1, TransPoker y retirada de
+  tarjetas, navegación/idioma) y `e2e/f1-steward.spec.ts` (landing + FAQ/JSON-LD, demo + Triage
+  FastF1 real, caso de estudio + JSON-LD/enlaces); 6/6 en verde local y en vivo.
+- [x] **P1-02 axe-core**: `e2e/accessibility.spec.ts`; 4/4 páginas sin violaciones serias/críticas;
+  corregidos contrastes y `aria-label` en pasadas anteriores.
+- [x] **P1-03 Lighthouse**: `scripts/audit-lighthouse.mjs` sobre 4 páginas; cumple umbrales
+  (perf ≥70, resto ≥90) con 93/99/98/85 en performance y 100 en el resto.
+- [x] **P1-04 Scripts npm** de test/auditoría y `.gitignore` para `reports/`, `test-results/`,
+  `playwright-report/`.
+- [~] **P1-05 Presupuesto de rendimiento**: demo con bundle JS ~442 KB (gzip ~109 KB) y home ~407 KB
+  (gzip 125 KB); vigilar al añadir features (code splitting de paneles, lazy de imágenes/vídeos).
+  Aceptación: no superar claramente los actuales sin justificar; revisar `dist/assets/*.js`.
+- [ ] **P1-06 Core Web Vitals**: cuando Search Console tenga datos (3–7 días), revisar
+  Experiencia/Core Web Vitals y corregir LCP/CLS/INP si aparecen URLs «necesita mejora».
+- [ ] **P1-07 E2E/auditorías en CI del portfolio**: hoy se ejecutan en local; no hay workflow en
+  `.github/workflows/` para `npm run lint && npm run build && npm run test:e2e && npm run audit:axe`.
+  Aceptación: workflow en PR/push a `main` en verde (instalar dependencias y navegador/msedge;
+  `audit:lighthouse` puede quedar fuera de CI por red/Vercel).
+- [ ] **P1-08 Imágenes/vídeos**: `loading="lazy"` donde aplique, posters optimizados y sin
+  recursos pesados en la home; comprobar con Lighthouse si la home baja de 90.
+
+### P2 — evolución y monitorización
+
+- [x] **P2-01 Caso de estudio publicado** y enlazado en landing, sitemap, `llms.txt`; cubierto por
+  E2E y axe; Lighthouse 98/100/100/100.
+- [x] **P2-02 Enlazar F1-Steward desde el README del perfil `github.com/Nol3`** (hecho en la
+  campaña anterior; mantener actualizado si cambian URLs).
+- [~] **P2-03 Post técnico**: borrador dev.to en `Linkedin_MOMENTO/2026-12-17_post_devto.md` con
+  `canonical_url` al caso de estudio; pendiente de publicar. Tras publicar, añadir el enlace en
+  este roadmap y, si procede, en `llms.txt`/README.
+- [ ] **P2-04 Revisar Search Console** periódicamente: Páginas indexadas, consultas de marca,
+  enlaces externos; no prometer #1; documentar fecha y resultados.
+- [ ] **P2-05 Añadir más casos de estudio/proyectos** con el mismo patrón: página estática +
+  JSON-LD + sitemap + E2E + axe + Lighthouse + enlaces internos. Prioridad: TransPoker si el
+  usuario quiere una ficha propia.
+- [ ] **P2-06 Mantener sincronía con F1**: cuando F1 cambie tests/cobertura/benchmarks, ejecutar
+  `grep -rn "545\|76,97\|76.97"` en Portfolio y actualizar todos los sitios; el verificador de
+  números de F1 no revisa el Portfolio, así que es responsabilidad manual.
+
+## 6 · Search Console y SEO: estado exacto y runbook
+
+Propiedad: `https://nol3.vercel.app/` (URL prefix). Archivo de verificación:
+`public/googlec341ecc98db2c4a8.html` → `https://nol3.vercel.app/googlec341ecc98db2c4a8.html`
+(HTTP 200, contenido exacto). **No borrarlo**: perderías la verificación.
+
+Sitemap `https://nol3.vercel.app/sitemap.xml` — 4 URLs:
+
+1. `https://nol3.vercel.app/` — indexada
+2. `https://nol3.vercel.app/f1-steward/` — no indexada aún
+3. `https://nol3.vercel.app/f1-steward/caso-estudio/` — nueva, sin rastrear
+4. `https://nol3.vercel.app/demos/f1-steward/` — no indexada aún
+
+Cuentas: `alejandrocp95btl@gmail.com` es la segunda cuenta; la propiedad puede estar bajo la cuenta
+principal. Si hace falta, en Search Console → Configuración → Usuarios y permisos añadir la otra
+cuenta como Propietario. La verificación admite etiqueta HTML o archivo; ahora está hecho por
+archivo.
+
+Runbook (cuando pase la cuota de 24 h):
+
+1. Search Console → Inspección de URLs → pegar URL → Enter.
+2. Si «La URL no está en Google» → **Solicitar indexación** → esperar confirmación.
+3. Repetir con las 3 pendientes. Si «Cuota superada», parar y reintentar al día siguiente.
+4. No enviar el sitemap repetidamente ni quitar el archivo de verificación.
+5. A los 3–7 días: revisar Páginas (indexadas / rastreada no indexada), Core Web Vitals y consultas
+   de marca (`F1-Steward`, `F1 Steward`, `site:nol3.vercel.app f1-steward`).
+
+## 7 · Evidencias de auditoría (última pasada)
+
+- **E2E** (`npm run test:e2e`): 6/6 — home + ficha F1-Steward (545/76,97/adaptador FastF1),
+  TransPoker + retirada de tarjetas antiguas, navegación Proyectos + cambio idioma, landing
+  H1/FAQ/JSON-LD, demo Triage FastF1 real (NFA, 40,66 m, Descargar JSON, contrato unidades), caso
+  de estudio Article/FAQ/Breadcrumb + enlaces.
+- **axe** (`npm run audit:axe`): 4/4 — home, landing, caso de estudio, demo; 0 violaciones
+  serias/críticas. Informes `reports/axe/*.json` (local) y copia en
+  `RAG_F1/docs/auditoria_2026-12-16/`.
+- **Lighthouse**: home 93/100/100/100, landing 99/100/100/100, caso de estudio 98/100/100/100,
+  demo 85/100/100/100; JSON + resumen en `reports/lighthouse/` y copia en
+  `RAG_F1/docs/auditoria_2026-12-16/lighthouse_summary.json`.
+- **Build**: OK; **lint**: sin issues.
+
+## 8 · Dependencias externas, riesgos y decisiones abiertas
+
+- **Humano**: solicitar indexación (cuota 24 h); publicar LinkedIn/dev.to; decidir si se añade más
+  contenido (TransPoker como caso de estudio) y si se abre propiedad en Bing Webmaster Tools.
+- **No tocar** sin decisión: archivo `googlec341ecc98db2c4a8.html`, `public/demos/f1-steward/`
+  generado (reconstruir, no editar), tarjetas/proyectos retirados, métricas sin cambiar antes F1.
+- **Riesgo de cifras**: si se añade un test en F1, actualizar este repo (ES/EN, landing, caso de
+  estudio, home). Buscar `545` y `76,97` en el repo antes de cerrar.
+- **Riesgo visual**: cambios de clases Tailwind pueden romper contraste/axe; ejecutar `audit:axe`
+  y revisar captura; no usar `text-slate-500` sobre fondo oscuro ni `bg-blue-500` con blanco.
+- **Riesgo SEO**: no duplicar canonical, no publicar páginas sin sitemap, no crear contenido
+  prometiendo resultados no medidos; no prometer #1.
+- **Vercel**: el push a `main` despliega; esperar 30–60 s y comprobar HTTP 200 y contenido antes de
+  dar por cerrado.
+
+## 9 · Próxima sesión: orden sugerido
+
+1. Revisar `git status`, CI y este roadmap; comprobar que las 4 URLs siguen 200.
+2. (Humano) solicitar indexación de las 3 URLs pendientes si ya pasaron 24 h; si se publicó el post,
+   anotar URLs y enlazarlo desde aquí/README.
+3. (Opcional) añadir workflow de CI para lint/build/E2E/axe y presupuesto de rendimiento.
+4. (Opcional) revisar Core Web Vitals con datos reales y añadir caso de estudio de TransPoker.
+5. Mantener sincronía con `F1_steward/docs/roadmap_f1_steward.md`.
