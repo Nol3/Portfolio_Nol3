@@ -169,9 +169,11 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
 - [x] **P1-04 Scripts npm** de test/auditoría y `.gitignore` para `reports/`, `test-results/`,
   `playwright-report/`.
 - [x] **P1-05 Presupuesto de rendimiento**: `scripts/check-bundle-size.mjs` mide gzip real y aplica
-  presupuestos: home JS ≤ 140 KiB / CSS ≤ 12 KiB (medido 123,4 / 8,2 KiB); demo JS ≤ 120 KiB /
-  CSS ≤ 10 KiB (medido 106,7 / 6,5 KiB). Scripts `npm run check:bundle` y `npm run audit:bundle`;
-  integrado en CI. Si se supera, falla con el bundle y la cifra.
+  presupuestos: home JS ≤ 140 KiB / CSS ≤ 12 KiB (medido 123,4 / 8,2 KiB); demo total JS+CSS ≤ 120 KiB
+  (medido 117,7 KiB). Scripts `npm run check:bundle` y `npm run audit:bundle`; integrado en CI.
+  Además la demo de F1-Steward divide los paneles con `React.lazy` y carga el fixture de triaje
+  (25,1 KiB gzip) solo al abrir la pestaña: carga inicial de la demo ~83,5 KiB gzip
+  (`index` 70,7 + `api` 4,3 + `RegulationsPanel` 2,0 + CSS 6,5) frente a ~113 KiB antes.
 - [ ] **P1-06 Core Web Vitals**: cuando Search Console tenga datos (3–7 días), revisar
   Experiencia/Core Web Vitals y corregir LCP/CLS/INP si aparecen URLs «necesita mejora».
 - [x] **P1-07 E2E/auditorías en CI del portfolio**: workflow `.github/workflows/ci.yml` en cada
