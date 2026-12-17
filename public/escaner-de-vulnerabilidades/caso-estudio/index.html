@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caso de estudio · Escáner de Vulnerabilidades — CPE-first, prioridad explicable y alcance autorizado</title>
+  <meta name="description" content="Cómo convertí un prototipo en un workbench de evaluación autorizada: motor C con sockets crudos, enriquecimiento CPE-first contra NVD, prioridad explicable (CVSS, EPSS, KEV y confianza), seguridad de sesiones y un PDF con resumen ejecutivo y alcance.">
+  <meta name="author" content="Alejandro Cárdenas Parejo">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050914">
+  <link rel="canonical" href="https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050914'/%3E%3Cpath d='M32 10 50 17v14c0 11-7.5 18-18 23-10.5-5-18-12-18-23V17z' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3Cpath d='m23 32 6 6 12-13' fill='none' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alejandro Cárdenas Parejo">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Caso de estudio · Escáner de Vulnerabilidades">
+  <meta property="og:description" content="Motor C con sockets crudos, CPE-first contra NVD, prioridad explicable con EPSS y CISA KEV, alcance autorizado y PDF con resumen ejecutivo.">
+  <meta property="og:url" content="https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/">
+  <meta property="og:image" content="https://nol3.vercel.app/projects/vuln_scanner.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Dashboard de VulnScanner con métricas de postura de seguridad y distribución por severidad">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Caso de estudio · Escáner de Vulnerabilidades">
+  <meta name="twitter:description" content="De puertos abiertos a CVEs priorizados con una razón visible: CPE-first, EPSS, KEV y confianza del match.">
+  <meta name="twitter:image" content="https://nol3.vercel.app/projects/vuln_scanner.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Escáner de Vulnerabilidades: CPE-first, prioridad explicable y alcance autorizado",
+    "description": "Caso de estudio técnico: motor TCP SYN en C, backend FastAPI/Celery, enriquecimiento CPE-first contra NVD con fallback a palabra clave, prioridad 0-100 (CVSS, EPSS, CISA KEV y confianza), seguridad de sesiones, política de objetivos y PDF con resumen ejecutivo y alcance.",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "inLanguage": "es-ES",
+    "author": { "@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/" },
+    "publisher": { "@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/" },
+    "image": "https://nol3.vercel.app/projects/vuln_scanner.png",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "Escáner de Vulnerabilidades",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Linux, macOS, Windows (Docker)",
+      "url": "https://github.com/Nol3/Escaner-de-vulnerabilidades",
+      "sameAs": ["https://github.com/Nol3/Escaner-de-vulnerabilidades"],
+      "programmingLanguage": ["C", "Python", "TypeScript"],
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "description": "Workbench de evaluación de red autorizada: TCP SYN con sockets crudos, CPE-first contra NVD, prioridad explicable con EPSS y CISA KEV, RBAC/TOTP y PDF con resumen ejecutivo y alcance."
+    },
+    "keywords": "escáner de vulnerabilidades, CPE, NVD, EPSS, CISA KEV, raw sockets, FastAPI, Celery, Next.js, GPL-3.0"
+  }
+  </script>
+  <style>
+    :root { --bg:#050914; --panel:rgba(255,255,255,.025); --line:rgba(255,255,255,.08); --muted:#94a3b8; --text:#e2e8f0; --cyan:#22d3ee; --blue:#3b82f6; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:radial-gradient(900px 480px at 10% -10%, rgba(37,99,235,.2), transparent 60%), radial-gradient(800px 420px at 95% 0%, rgba(34,211,238,.12), transparent 55%), var(--bg); color:var(--text); font:16px/1.7 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color:#7dd3fc; text-decoration:none; }
+    a:hover { color:#bae6fd; text-decoration:underline; }
+    a:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px; }
+    .wrap { max-width:920px; margin:0 auto; padding:0 22px; }
+    header.top { border-bottom:1px solid var(--line); background:rgba(5,9,20,.8); backdrop-filter:blur(12px); position:sticky; top:0; z-index:10; }
+    header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-top:14px; padding-bottom:14px; }
+    .brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; letter-spacing:-.01em; }
+    .brand span.dot { width:10px; height:10px; border-radius:3px; background:linear-gradient(135deg,var(--blue),var(--cyan)); display:inline-block; }
+    .back { font-size:13px; color:#cbd5e1; }
+    .hero { padding:64px 0 36px; }
+    .eyebrow { font:600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.22em; text-transform:uppercase; color:#67e8f9; margin:0 0 14px; }
+    h1 { font-size:clamp(32px,6vw,52px); line-height:1.08; letter-spacing:-.03em; margin:0 0 18px; color:#fff; }
+    .lede { font-size:clamp(17px,2.4vw,21px); color:#cbd5e1; max-width:760px; margin:0 0 26px; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; padding:0; list-style:none; }
+    .meta li { font:600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; border:1px solid rgba(255,255,255,.1); border-radius:999px; padding:5px 10px; color:#cbd5e1; background:rgba(255,255,255,.03); }
+    .meta li.ok { border-color:rgba(52,211,153,.3); background:rgba(52,211,153,.08); color:#6ee7b7; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; border-radius:10px; padding:10px 16px; font-weight:600; font-size:14px; border:1px solid var(--line); color:#e2e8f0; background:rgba(255,255,255,.04); transition:.15s ease; }
+    .btn:hover { text-decoration:none; border-color:rgba(34,211,238,.4); background:rgba(255,255,255,.07); color:#fff; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#0891b2); border-color:transparent; color:#fff; }
+    figure { margin:34px 0; }
+    figure img { width:100%; height:auto; display:block; border-radius:16px; border:1px solid var(--line); box-shadow:0 30px 70px -30px rgba(0,0,0,.9); }
+    figcaption { font:500 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--muted); margin-top:10px; text-align:center; }
+    main { padding-bottom:64px; }
+    section { margin:44px 0; }
+    h2 { font-size:25px; line-height:1.25; letter-spacing:-.02em; color:#fff; margin:0 0 14px; }
+    h3 { font-size:17px; color:#f1f5f9; margin:24px 0 8px; }
+    p { margin:0 0 14px; color:#cbd5e1; }
+    ul, ol { margin:0 0 16px; padding-left:22px; color:#cbd5e1; }
+    li { margin:6px 0; }
+    strong { color:#f8fafc; }
+    code { font:600 .88em ui-monospace, SFMono-Regular, Menlo, monospace; background:rgba(148,163,184,.12); border:1px solid rgba(148,163,184,.18); border-radius:5px; padding:1px 5px; color:#e0f2fe; }
+    pre { background:#040814; border:1px solid var(--line); border-radius:12px; padding:16px; overflow:auto; font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color:#dbeafe; }
+    pre code { background:none; border:0; padding:0; }
+    .grid { display:grid; gap:14px; }
+    @media (min-width:720px) { .grid.two { grid-template-columns:1fr 1fr; } .grid.three { grid-template-columns:repeat(3,1fr); } }
+    .card { border:1px solid var(--line); border-radius:14px; padding:18px; background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); }
+    .card h3 { margin-top:0; }
+    .card p:last-child { margin-bottom:0; }
+    .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:22px 0; }
+    @media (min-width:720px) { .kpis { grid-template-columns:repeat(4,1fr); } }
+    .kpi { border:1px solid var(--line); border-radius:14px; padding:16px; background:rgba(255,255,255,.025); }
+    .kpi b { display:block; font:800 26px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; background:linear-gradient(90deg,#60a5fa,#22d3ee); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .kpi span { display:block; font-size:11px; line-height:1.45; color:var(--muted); margin-top:6px; }
+    table { width:100%; border-collapse:collapse; margin:16px 0 22px; font-size:14px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font:600 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform:uppercase; letter-spacing:.12em; color:#94a3b8; background:rgba(255,255,255,.025); }
+    .callout { border:1px solid rgba(251,191,36,.28); background:rgba(251,191,36,.06); border-radius:14px; padding:16px 18px; margin:20px 0; }
+    .callout strong { color:#fde68a; }
+    .callout p:last-child { margin-bottom:0; }
+    .arch { display:grid; gap:10px; margin:18px 0 22px; }
+    .arch .row { display:grid; gap:10px; }
+    @media (min-width:720px) { .arch .row.c3 { grid-template-columns:repeat(3,1fr); } .arch .row.c2 { grid-template-columns:1fr 1fr; } }
+    .node { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:rgba(255,255,255,.025); }
+    .node b { display:block; color:#fff; font-size:13px; }
+    .node span { font:500 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color:#93c5fd; }
+    .arrow { text-align:center; color:#38bdf8; font:600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    footer { border-top:1px solid var(--line); padding:26px 0 40px; color:#64748b; font-size:12px; }
+    footer a { color:#94a3b8; }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="dot" aria-hidden="true"></span> Alejandro Cárdenas</a>
+      <a class="back" href="/#escaner-de-vulnerabilidades">← Volver al portfolio</a>
+    </div>
+  </header>
+
+  <div class="wrap hero">
+    <p class="eyebrow">Caso de estudio · Seguridad aplicada</p>
+    <h1>Escáner de Vulnerabilidades</h1>
+    <p class="lede">De puertos abiertos a CVEs priorizados con una razón visible: matching <strong>CPE-first</strong>, prioridad explicable con <strong>EPSS</strong> y <strong>CISA KEV</strong>, alcance autorizado y un PDF que un humano puede defender.</p>
+    <ul class="meta">
+      <li class="ok">Open source · GPL-3.0</li>
+      <li class="ok">CI en verde · 3 workflows</li>
+      <li>C11 · Raw sockets</li>
+      <li>FastAPI · Celery · PostgreSQL · Redis</li>
+      <li>Next.js 15 · TypeScript · Tailwind</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/Nol3/Escaner-de-vulnerabilidades" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
+      <a class="btn" href="https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Política de seguridad</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <figure>
+      <img src="/projects/vuln_scanner.png" alt="Dashboard de VulnScanner: postura de seguridad, activos, escaneos, puertos abiertos, críticos y gráfico de vulnerabilidades por severidad" width="1440" height="900">
+      <figcaption>Dashboard rediseñado con la identidad visual del portfolio: métricas, severidad y accesos a activos/escaneos.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="/projects/vuln_scanner_scan.png" alt="Detalle de un escaneo real: nginx 1.24.0 detectado, 10 CVEs priorizados con CVSS, EPSS, CISA KEV y confianza del match, y desglose del score" width="1440" height="1100" loading="lazy">
+      <figcaption>Escaneo real en Docker (nginx 1.24.0 en el laboratorio): matching CPE exacto, diez CVEs priorizados y el desglose numérico de cada score.</figcaption>
+    </figure>
+
+    <section>
+      <h2>El problema</h2>
+      <p>Un listado de puertos abiertos no es un informe. Y una lista de CVEs ordenada solo por CVSS tampoco: ignora si la vulnerabilidad se está explotando de verdad, la probabilidad de explotación y —sobre todo— si el producto y la versión del banner coinciden con el CVE que se está aplicando. En un prototipo académico eso se tolera; en una herramienta que alguien va a usar para decidir qué parchear primero, no.</p>
+      <p>El objetivo fue convertir el prototipo en un <strong>workbench de evaluación autorizada</strong>: alcance explícito, evidencia trazable y una prioridad que se pueda explicar línea por línea.</p>
+    </section>
+
+    <section>
+      <h2>Qué hace hoy</h2>
+      <div class="kpis">
+        <div class="kpi"><b>170</b><span>tests backend en verde · 92,05 % de cobertura local</span></div>
+        <div class="kpi"><b>6</b><span>tests de contrato del motor C (rangos, 65535, sin CAP_NET_RAW, UDP)</span></div>
+        <div class="kpi"><b>9 + 3</b><span>flujos Playwright + especificaciones axe WCAG 2.1 A/AA</span></div>
+        <div class="kpi"><b>3</b><span>workflows de CI: backend, frontend y motor C</span></div>
+      </div>
+      <ul>
+        <li><strong>Motor C:</strong> TCP SYN con sockets crudos (<code>CAP_NET_RAW</code>) y concurrencia acotada, banner grabbing y DNS inverso. Sin la capability devuelve <code>error_code</code> explícito en vez de marcar todos los puertos como filtrados.</li>
+        <li><strong>Backend FastAPI:</strong> RBAC admin/operator/viewer, cookies httpOnly con revocación por <code>token_version</code>, API keys, TOTP con QR local y códigos de respaldo hasheados y de un solo uso.</li>
+        <li><strong>Alcance:</strong> el objetivo debe pertenecer al CIDR del activo y respetar allowlist; loopback, link-local y reservados quedan bloqueados; UDP se rechaza de forma explícita.</li>
+        <li><strong>Enriquecimiento:</strong> NVD CPE-first con fallback a palabra clave, EPSS y CISA KEV; cada fila guarda <code>matched_by</code>, <code>confidence</code> y <code>priority</code>.</li>
+        <li><strong>Informes:</strong> PDF autocontenido con resumen ejecutivo, alcance, top 5 por prioridad y nota de autorización; CSV con neutralización de fórmulas.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Arquitectura</h2>
+      <div class="arch">
+        <div class="node"><b>Navegador</b><span>Next.js 15 · UI oscura · cookies httpOnly · mismo origen /api</span></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="row c2">
+          <div class="node"><b>FastAPI</b><span>RBAC · scope policy · Alembic · métricas Prometheus</span></div>
+          <div class="node"><b>PostgreSQL + Redis</b><span>activos, escaneos, CVEs, auditoría · broker/caché</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="row c3">
+          <div class="node"><b>Celery worker</b><span>loop asyncio persistente por proceso · reintentos</span></div>
+          <div class="node"><b>Motor C</b><span>SYN raw · banner · DNS inverso · errores JSON</span></div>
+          <div class="node"><b>Enriquecimiento</b><span>NVD CPE-first → keyword · EPSS · KEV</span></div>
+        </div>
+      </div>
+      <p>El motor va embebido en la imagen del worker y recibe <code>cap_net_raw+ep</code>; no hay un servicio <code>engine</code> suelto. El worker mantiene un bucle de eventos por proceso para evitar el fallo de <code>asyncpg</code> al reutilizar conexiones entre tareas Celery.</p>
+    </section>
+
+    <section>
+      <h2>CPE-first: cómo decide qué CVE aplicar</h2>
+      <p>Antes se consultaba NVD con una búsqueda por palabras clave y se aceptaba lo que devolviera. Ahora hay un mapa curado y determinista de servicio a producto CPE (<code>apache → apache_http_server</code>, <code>nginx → nginx</code>, <code>redis → redis</code>…). Si el escaneo extrajo una versión, se consulta <code>virtualMatchString=cpe:2.3:a:*:&lt;producto&gt;:&lt;versión&gt;</code>. Solo si esa consulta no devuelve resultados se cae a <code>keywordSearch</code>.</p>
+      <table>
+        <thead><tr><th>Evidencia</th><th>matched_by</th><th>Confianza</th><th>Por qué importa</th></tr></thead>
+        <tbody>
+          <tr><td>Producto CPE + versión exacta</td><td><code>cpe</code></td><td>0.95</td><td>El CVE corresponde al producto/versión observados, no a una mención en texto.</td></tr>
+          <tr><td>Búsqueda por palabra clave</td><td><code>keyword</code></td><td>0.55</td><td>Respaldo útil, pero más propenso a falsos positivos; se baja la prioridad.</td></tr>
+        </tbody>
+      </table>
+      <p>La caché de Redis usa prefijo <code>nvd:v2:</code> para no reutilizar entradas antiguas sin estos campos. <code>matched_by</code> y <code>confidence</code> se persisten en la tabla de vulnerabilidades y viajan hasta la respuesta de la API.</p>
+    </section>
+
+    <section>
+      <h2>Prioridad explicable (0–100)</h2>
+      <table>
+        <thead><tr><th>Factor</th><th>Peso</th><th>Origen</th></tr></thead>
+        <tbody>
+          <tr><td>CVSS base</td><td>50 % (<code>cvss × 5</code>)</td><td>Métricas NVD v3.1 → v3.0 → v2</td></tr>
+          <tr><td>EPSS</td><td>20 % (<code>epss × 20</code>)</td><td>API de FIRST</td></tr>
+          <tr><td>CISA KEV</td><td>25 %</td><td>Catálogo de explotación conocida</td></tr>
+          <tr><td>Confianza del match</td><td>5 % (<code>confidence × 5</code>)</td><td>CPE 0.95 · keyword 0.55</td></tr>
+        </tbody>
+      </table>
+      <p>La puntuación se redondea y se limita a 0–100. En la ficha de cada CVE la UI muestra la puntuación, los cuatro factores en chips y una frase generada por el backend (<code>priority_reason</code>) que explica el orden. El PDF añade una tabla “Top findings by priority” con la misma razón. La prioridad es una guía de triage, no una prueba de explotabilidad, y así se escribe en el informe.</p>
+    </section>
+
+    <section>
+      <h2>Seguridad, alcance y sesiones</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Alcance antes de escanear</h3>
+          <p>La política de objetivos comprueba que la IP esté dentro del CIDR del activo. <code>ALLOW_PRIVATE_TARGETS</code>, <code>ALLOW_SPECIAL_TARGETS</code> y <code>SCAN_ALLOWED_CIDRS</code> permiten endurecer el despliegue. Los rangos especiales se rechazan por defecto.</p>
+        </div>
+        <div class="card">
+          <h3>Sesiones que se pueden revocar</h3>
+          <p>Cookies httpOnly + SameSite, <code>token_version</code> incrementado al hacer logout o cambiar rol/estado, y refresh que valida el usuario activo en base de datos. bcrypt directo con truncado explícito a 72 bytes en lugar de passlib.</p>
+        </div>
+        <div class="card">
+          <h3>Informes sin SSRF ni XSS</h3>
+          <p>Todo campo dinámico del HTML se escapa; WeasyPrint usa un <code>url_fetcher</code> que solo admite <code>data:</code>; el CSV neutraliza fórmulas (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>).</p>
+        </div>
+        <div class="card">
+          <h3>Contenedor sin root</h3>
+          <p>El worker corre como <code>appuser</code>; el binario lleva <code>cap_net_raw+ep</code>. Si el runtime elimina la capability, el motor informa del error en el JSON en vez de devolver resultados falsos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Dos bugs que solo aparecen cuando lo ejecutas de verdad</h2>
+      <h3>Paquetes ajenos en el socket crudo</h3>
+      <p>En pruebas concurrentes, un escaneo devolvía 0 puertos abiertos aunque Redis estuviera escuchando. El socket crudo recibe tráfico de todos los escaneos en vuelo; el motor aceptaba el primer SYN-ACK/RST que llegaba. La corrección fue esperar hasta el deadline comprobando protocolo, IP origen/destino y puertos antes de aceptar el paquete. Verificado con dos escaneos secuenciales y cuatro concurrentes detectando <code>6379 open</code>.</p>
+      <h3>asyncpg entre tareas Celery</h3>
+      <p>Reutilizar conexiones creadas en un bucle de eventos anterior fallaba con <code>another operation is in progress</code>. El worker ahora mantiene un bucle asyncio persistente por proceso (<code>workers/runtime.py</code>) y los tests de integración cubren el ciclo completo con PostgreSQL real.</p>
+    </section>
+
+    <section>
+      <h2>Verificación (ejecutada, no estimada)</h2>
+      <ul>
+        <li><strong>Backend:</strong> <code>pytest tests/ -q --cov=app --cov-fail-under=80</code> → 170 passed, cobertura 92,05 %; ruff y mypy estrictos sin errores.</li>
+        <li><strong>Motor C:</strong> <code>make</code> + <code>make test</code> + <code>python3 tests/test_engine.py</code> → parser de banners (nginx/Apache/IIS/SSH) OK + 6 tests de contrato OK (incluye rango inválido, borde 65535, error sin CAP_NET_RAW y rechazo de UDP).</li>
+        <li><strong>Frontend:</strong> <code>npx tsc --noEmit</code>, <code>npm test</code> (vitest) y <code>npm run build</code> OK; Playwright 9 flujos funcionales + 3 especificaciones axe WCAG 2.1 A/AA sin violaciones.</li>
+        <li><strong>Stack Docker:</strong> <code>run.sh</code> levanta postgres, redis, backend, worker, beat y frontend; migraciones hasta 0014 aplicadas; escaneo real contra un <code>nginx:1.24.0</code> del laboratorio → banner parseado, match CPE exacto (<code>nginx/1.24.0</code>, confianza 0.95) y 10 CVEs con EPSS y prioridad calculada.</li>
+        <li><strong>CI remoto:</strong> workflows Backend, Frontend y C Engine en verde tras el push final.</li>
+      </ul>
+      <div class="callout">
+        <p><strong>Honestidad sobre cifras:</strong> los números son de la ejecución local sobre clon limpio con Docker; el README enlaza los badges de CI para que cualquiera compruebe el estado remoto.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Límites que están escritos</h2>
+      <ul>
+        <li><strong>Solo TCP.</strong> UDP no está implementado y se rechaza en API, esquema y motor; no se anuncia como funcionalidad.</li>
+        <li><strong>Mapa CPE curado y pequeño.</strong> Servicios fuera del mapa caen a keyword o no se enriquecen; la confianza baja lo refleja.</li>
+        <li><strong>Sin explotación ni checks autenticados.</strong> Un informe limpio no demuestra ausencia de vulnerabilidades.</li>
+        <li><strong>Sin demo pública.</strong> Es un escáner de red: la demo es local con Docker y el uso está restringido a sistemas propios o con autorización escrita.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ejecutarlo en local</h2>
+      <pre><code>git clone https://github.com/Nol3/Escaner-de-vulnerabilidades
+cd Escaner-de-vulnerabilidades
+./run.sh          # o .\run.bat en Windows</code></pre>
+      <p>El lanzador genera <code>SECRET_KEY</code>, crea la contraseña inicial de admin y guarda solo su hash bcrypt en <code>backend/.env</code>; la contraseña se imprime una vez. Después: <code>http://localhost:3000</code>, API en <code>http://localhost:8000</code> y Swagger en <code>/docs</code>. Antes de exponerlo fuera de tu máquina, sigue la checklist de <a href="https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.</p>
+    </section>
+
+    <section>
+      <h2>Enlaces</h2>
+      <ul>
+        <li><a href="https://github.com/Nol3/Escaner-de-vulnerabilidades" target="_blank" rel="noopener noreferrer">Repositorio público (GPL-3.0)</a></li>
+        <li><a href="https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/README.md" target="_blank" rel="noopener noreferrer">README con quick start, modelo de prioridad y limitaciones</a></li>
+        <li><a href="https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md: divulgación, controles y checklist de despliegue</a></li>
+        <li><a href="/#escaner-de-vulnerabilidades">Ficha en el portfolio</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Alejandro Cárdenas Parejo · <a href="/">Volver al portfolio</a> · Caso de estudio del proyecto Escáner de Vulnerabilidades.</p>
+    </div>
+  </footer>
+</body>
+</html>

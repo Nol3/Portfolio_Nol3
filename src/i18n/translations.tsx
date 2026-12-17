@@ -309,6 +309,41 @@ export const translations = {
         caseLabel: 'Caso de estudio',
         note: 'En Vercel sin API key arranca en modo demo (SVG procedural); con BFL_API_KEY o GEMINI_API_KEY ilustra con IA real.',
       },
+      scanner: {
+        badge: 'Proyecto · Escáner de Vulnerabilidades',
+        status: ['Open source · GPL-3.0', 'TCP SYN + CPE-first', 'CI en verde'],
+        title: 'Escáner de Vulnerabilidades',
+        subtitle: 'De puertos abiertos a CVEs priorizados con una razón visible: CPE-first, EPSS, KEV y confianza del match',
+        description:
+          'Workbench de evaluación autorizada en tres capas: motor en C con sockets crudos, backend FastAPI + Celery y dashboard Next.js. El escaneo TCP SYN y el banner grabbing alimentan un enriquecimiento CPE-first contra NVD con fallback a palabra clave; cada hallazgo explica su prioridad 0–100 (CVSS · EPSS · CISA KEV · confianza) en la UI y en el PDF, junto al alcance y el resumen ejecutivo. Incluye RBAC, TOTP, cookies httpOnly, política de objetivos por CIDR, informes PDF/CSV y auditoría.',
+        points: [
+          {
+            title: 'CPE primero, palabra clave como respaldo',
+            desc: 'Mapa determinista servicio→producto CPE: si hay versión se consulta virtualMatchString en NVD (confianza 0.95); solo si no hay resultados se cae a keywordSearch (0.55). matched_by y confidence viajan hasta la API y la UI.'
+          },
+          {
+            title: 'Prioridad explicable, no una caja negra',
+            desc: 'Puntuación 0–100 = CVSS×5 + EPSS×20 + KEV×25 + confianza×5. La ficha de cada CVE muestra los cuatro factores y el desglose textual; el PDF añade resumen ejecutivo, alcance y top 5 por prioridad.'
+          },
+          {
+            title: 'Límites de autorización y de motor',
+            desc: 'El objetivo debe caer dentro del CIDR del activo y de la allowlist; loopback/link-local/reservados quedan bloqueados. UDP se rechaza de forma explícita en API, esquema y motor; sin CAP_NET_RAW el motor devuelve un error visible en vez de marcar todo filtrado.'
+          },
+        ],
+        mediaLabel: 'Dashboard: postura de seguridad con métricas y distribución por severidad',
+        mediaAlt: 'Dashboard oscuro de VulnScanner con tarjetas de activos, escaneos, puertos abiertos y críticos, y gráfico de vulnerabilidades por severidad',
+        highlights: ['170 tests backend', '92% cobertura', 'CPE-first + EPSS/KEV', 'axe WCAG AA'],
+        bullets: [
+          { value: '170', label: 'tests backend en verde · 92% de cobertura local' },
+          { value: '0–100', label: 'prioridad explicable por CVE en UI y PDF' },
+          { value: '3', label: 'workflows CI en verde (backend, frontend, motor C)' },
+          { value: 'GPL-3.0', label: 'código público · uso autorizado documentado' },
+        ],
+        stack: ['C11', 'Raw Sockets', 'FastAPI', 'SQLAlchemy', 'Celery', 'PostgreSQL', 'Redis', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Playwright', 'axe', 'Docker'],
+        repoLabel: 'Ver código en GitHub',
+        caseLabel: 'Caso de estudio',
+        note: 'Demo local con Docker (run.sh): no hay instancia pública para no exponer un escáner de red. Uso autorizado únicamente.',
+      },
       piscina: {
         badge: 'Proyecto · Piscina de Ciberseguridad 42',
         status: ['En vivo', 'Open source · MIT', '8 proyectos'],
@@ -364,8 +399,8 @@ export const translations = {
       items: [
         {
           title: 'Escáner de Vulnerabilidades',
-          description: 'Plataforma enterprise de seguridad en 3 capas (C → Python → React). Motor de escaneo en C con raw sockets: TCP SYN stealth scan, UDP, banner grabbing y DNS enumeration inversa. Backend FastAPI con mapeo automático de CVEs contra NVD/Vulners, colas con Celery + Redis y JWT. Dashboard de riesgo por severidad CVSS con reportes PDF y alertas webhook. Cobertura de tests >80% y conformidad OWASP Top 10.',
-          tags: ['C', 'Raw Sockets', 'FastAPI', 'Redis / Celery', 'CVE / NVD', 'React', 'OWASP'],
+          description: 'Workbench de evaluación de red autorizada en 3 capas (C → FastAPI → Next.js). Motor TCP SYN con sockets crudos y CAP_NET_RAW, banner grabbing, enriquecimiento CPE-first contra NVD con fallback a palabra clave y prioridad explicable por CVE (CVSS · EPSS · CISA KEV · confianza del match). Backend con RBAC, TOTP, cookies httpOnly, política de alcance por CIDR, Celery + Redis, auditoría y métricas; informes PDF con resumen ejecutivo/alcance y CSV. CI en verde: 170 tests backend (92%), Playwright + axe; UDP no soportado y rechazado explícitamente.',
+          tags: ['C', 'Raw Sockets', 'FastAPI', 'Celery / Redis', 'CPE / NVD', 'EPSS / KEV', 'Next.js', 'Playwright'],
         },
         {
           title: 'Limitador de Ancho de Banda',
@@ -890,6 +925,41 @@ export const translations = {
         caseLabel: 'Case study',
         note: 'On Vercel without an API key it boots in demo mode (procedural SVG); with BFL_API_KEY or GEMINI_API_KEY it illustrates with real AI.',
       },
+      scanner: {
+        badge: 'Project · Vulnerability Scanner',
+        status: ['Open source · GPL-3.0', 'TCP SYN + CPE-first', 'CI green'],
+        title: 'Vulnerability Scanner',
+        subtitle: 'From open ports to prioritized CVEs with a visible reason: CPE-first, EPSS, KEV and match confidence',
+        description:
+          'Authorized-assessment workbench in three layers: a raw-socket C engine, a FastAPI + Celery backend and a Next.js dashboard. TCP SYN discovery and banner grabbing feed CPE-first NVD enrichment with keyword fallback; every finding explains its 0–100 priority (CVSS · EPSS · CISA KEV · confidence) in the UI and in the PDF, alongside scope and executive summary. Includes RBAC, TOTP, httpOnly cookies, CIDR target policy, PDF/CSV reports and audit logging.',
+        points: [
+          {
+            title: 'CPE first, keyword as fallback',
+            desc: 'Deterministic service→CPE product map: when a version is available it queries NVD virtualMatchString (0.95 confidence); only if that returns nothing does it fall back to keywordSearch (0.55). matched_by and confidence travel through the API to the UI.'
+          },
+          {
+            title: 'Explainable priority, not a black box',
+            desc: '0–100 score = CVSS×5 + EPSS×20 + KEV×25 + confidence×5. Each CVE card shows all four factors and a textual breakdown; the PDF adds executive summary, scope and a top-5-by-priority table.'
+          },
+          {
+            title: 'Authorization and engine limits',
+            desc: 'The target must sit inside the asset CIDR and the allowlist; loopback/link-local/reserved ranges are blocked. UDP is explicitly rejected in the API, schema and engine; without CAP_NET_RAW the engine returns a visible error instead of marking every port filtered.'
+          },
+        ],
+        mediaLabel: 'Dashboard: security posture metrics and severity distribution',
+        mediaAlt: 'Dark VulnScanner dashboard with assets, scans, open ports and critical cards, plus a vulnerabilities-by-severity chart',
+        highlights: ['170 backend tests', '92% coverage', 'CPE-first + EPSS/KEV', 'axe WCAG AA'],
+        bullets: [
+          { value: '170', label: 'backend tests green · 92% local coverage' },
+          { value: '0–100', label: 'explainable per-CVE priority in UI and PDF' },
+          { value: '3', label: 'CI workflows green (backend, frontend, C engine)' },
+          { value: 'GPL-3.0', label: 'public source · authorized-use policy documented' },
+        ],
+        stack: ['C11', 'Raw Sockets', 'FastAPI', 'SQLAlchemy', 'Celery', 'PostgreSQL', 'Redis', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Playwright', 'axe', 'Docker'],
+        repoLabel: 'View code on GitHub',
+        caseLabel: 'Case study',
+        note: 'Local Docker demo (run.sh): no public instance, to avoid exposing a network scanner. Authorized use only.',
+      },
       piscina: {
         badge: 'Project · 42 Cybersecurity Piscine',
         status: ['Live', 'Open source · MIT', '8 projects'],
@@ -945,8 +1015,8 @@ export const translations = {
       items: [
         {
           title: 'Vulnerability Scanner',
-          description: 'Enterprise security platform in 3 layers (C → Python → React). C scanning engine with raw sockets: TCP SYN stealth scan, UDP, banner grabbing and reverse DNS enumeration. FastAPI backend with automatic CVE mapping against NVD/Vulners, Celery + Redis queues and JWT auth. CVSS risk dashboard with PDF reports and webhook alerts. >80% test coverage and OWASP Top 10 compliance.',
-          tags: ['C', 'Raw Sockets', 'FastAPI', 'Redis / Celery', 'CVE / NVD', 'React', 'OWASP'],
+          description: 'Authorized network assessment workbench in 3 layers (C → FastAPI → Next.js). TCP SYN engine with raw sockets and CAP_NET_RAW, banner grabbing, CPE-first NVD enrichment with keyword fallback and explainable per-CVE priority (CVSS · EPSS · CISA KEV · match confidence). Backend with RBAC, TOTP, httpOnly cookies, CIDR scope policy, Celery + Redis, audit logging and metrics; PDF reports with executive summary/scope and CSV. CI green: 170 backend tests (92%), Playwright + axe; UDP unsupported and explicitly rejected.',
+          tags: ['C', 'Raw Sockets', 'FastAPI', 'Celery / Redis', 'CPE / NVD', 'EPSS / KEV', 'Next.js', 'Playwright'],
         },
         {
           title: 'Bandwidth Limiter',

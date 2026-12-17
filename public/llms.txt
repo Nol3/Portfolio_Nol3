@@ -40,3 +40,14 @@
 - Ficha: https://nol3.vercel.app/#piscina-ciberseguridad-42
 - Código (MIT): https://github.com/Nol3/piscina-ciberseguridad-42
 - Releases por módulo: https://github.com/Nol3/piscina-ciberseguridad-42/releases
+
+
+# Escáner de Vulnerabilidades — TCP SYN, CPE-first y prioridad explicable
+
+> Workbench de evaluación autorizada: motor C con sockets crudos, backend FastAPI/Celery y dashboard Next.js. Matching CPE-first contra NVD con fallback a palabra clave, prioridad 0–100 (CVSS, EPSS, CISA KEV y confianza del match), RBAC/TOTP, alcance por CIDR, informes PDF con resumen ejecutivo/alcance y CSV. Solo uso autorizado; UDP no soportado.
+
+- Caso de estudio: https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/
+- Ficha: https://nol3.vercel.app/#escaner-de-vulnerabilidades
+- Código (GPL-3.0): https://github.com/Nol3/Escaner-de-vulnerabilidades
+- Seguridad y checklist: https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/SECURITY.md
+- Demo local: ./run.sh (no hay instancia pública)
