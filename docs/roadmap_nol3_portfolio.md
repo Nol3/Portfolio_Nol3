@@ -334,4 +334,9 @@ Runbook (cuando pase la cuota de 24 h):
 - **Tarjeta 1:1 para LinkedIn**: `Desktop\Linkedin_MOMENTO\piscina-ciberseguridad-42\01-piscina-42-card.jpg`
   (1200×1200, 203 KB), generada por `make_card.py` desde `source_portal_cards.png` (captura real del
   catálogo a 2x); `post-linkedin.md` y `README.md` del paquete actualizados.
-
+- **Seguimiento (17-dic, 17:07 CET)**: recordatorio cron one-shot `69005143a02c` para el 2026-12-18 a las
+  10:00 Europe/Madrid (entrega en Inbox) que abrirá GSC e intentará «Solicitar indexación» de
+  `/piscina-ciberseguridad-42/` y `/piscina-ciberseguridad-42/caso-estudio/`; si sigue la cuota superada
+  o falta sesión, dejará el aviso. El test `scripts/test_sync_portal.py` (4 tests) ya corre en el job QA
+  del monorepo (commit `545a388`, run `50096185926` en verde). Versión EN del post de LinkedIn:
+  `post-principal-en.txt` (2167 car.) + `post-linkedin-en.md`.
