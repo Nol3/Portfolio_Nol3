@@ -273,6 +273,41 @@ export const translations = {
         caseLabel: 'Caso de estudio',
         note: 'Código privado · demo pública en Fly.io (la máquina puede tardar unos segundos en despertar).',
       },
+      pokeforge: {
+        badge: 'Proyecto destacado · Creación de criaturas con IA',
+        status: ['En vivo', 'Open source', 'Modo demo incluido'],
+        title: 'PokéForge AI',
+        subtitle: 'Describe una criatura imposible y llévate su carta TCG coleccionable con holo interactivo',
+        description:
+          'Evolución de mi PokeAPI de Globant: de consultar la Pokédex a crear criaturas originales. Una descripción libre + tipo, estilo y acabado alimentan un generador con FLUX.2 o Nano Banana, que devuelve la ilustración junto a PS, habilidad, ataques y rareza calculados de forma determinista. La carta se dibuja en React con container queries, tilt 3D y lámina holográfica, se exporta a PNG de 1575×2200 px desde <canvas> y se guarda en tu colección con GitHub OAuth y PostgreSQL.',
+        decisions: [
+          {
+            title: 'Adaptador de IA desacoplado en servidor',
+            desc: 'Interfaz ImageProvider intercambiable: FLUX.2 (BFL) → Nano Banana (Gemini) → demo SVG procedural. Las API keys nunca salen del servidor y el prompt enriquecido se muestra para auditar qué recibió el modelo.',
+          },
+          {
+            title: 'Carta TCG real, no una captura',
+            desc: 'Un solo componente con container queries escala de miniatura a 420 px; el export PNG se compone en canvas con la misma jerarquía visual, sin html2canvas ni marcas de agua.',
+          },
+          {
+            title: 'Cuenta, colección y descarga fiable',
+            desc: 'Me gusta persistentes por usuario, galería propia y página pública /c/[id] con Open Graph. La descarga va por una ruta del mismo origen (sin CORS del proveedor) y la imagen se sirve desde el propio almacén.',
+          },
+        ],
+        mediaLabel: 'Carta de ejemplo generada por la app: Pyrofel, Ilustración Rara',
+        mediaAlt: 'Carta TCG de ejemplo de PokéForge: criatura de fuego llamada Pyrofel con marco de Ilustración Rara',
+        highlights: ['Holo 3D', 'Export PNG', 'Open Graph', 'Modo demo'],
+        bullets: [
+          { value: '2', label: 'motores de imagen frontera: FLUX.2 y Nano Banana' },
+          { value: '4', label: 'acabados TCG con holo, tilt y rareza' },
+          { value: '1575×2200', label: 'px del PNG exportado sin marca de agua' },
+          { value: '37', label: 'tests unitarios · lint y build verificados' },
+        ],
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'FLUX.2', 'Nano Banana', 'NextAuth', 'PostgreSQL', 'Canvas 2D', 'Vercel'],
+        demoLabel: 'Probar la app',
+        repoLabel: 'Ver código en GitHub',
+        note: 'En Vercel sin API key arranca en modo demo (SVG procedural); con BFL_API_KEY o GEMINI_API_KEY ilustra con IA real.',
+      },
       cursus: {
         title: 'Bajo el capó — 42 Cursus',
         note: 'Sistemas, redes y algoritmia sin librerías que hagan el trabajo por mí. Todos con código público.',
@@ -774,6 +809,41 @@ export const translations = {
         demoLabel: 'Open the app',
         caseLabel: 'Case study',
         note: 'Private source · public demo on Fly.io (the machine may take a few seconds to wake up).',
+      },
+      pokeforge: {
+        badge: 'Featured project · AI creature creation',
+        status: ['Live', 'Open source', 'Demo mode included'],
+        title: 'PokéForge AI',
+        subtitle: 'Describe an impossible creature and take home its collectible TCG card with interactive holo',
+        description:
+          'An evolution of my Globant PokeAPI: from browsing the Pokédex to creating original creatures. A free-form description plus type, style and finish feed a FLUX.2 or Nano Banana generator that returns the illustration together with HP, ability, attacks and rarity computed deterministically. The card is drawn in React with container queries, 3D tilt and a holographic foil layer, exported to a 1575×2200 px PNG from <canvas> and saved to your collection with GitHub OAuth and PostgreSQL.',
+        decisions: [
+          {
+            title: 'Decoupled AI adapter on the server',
+            desc: 'Swappable ImageProvider interface: FLUX.2 (BFL) → Nano Banana (Gemini) → procedural SVG demo. API keys never leave the server and the enriched prompt is shown so you can audit what the model received.',
+          },
+          {
+            title: 'A real TCG card, not a screenshot',
+            desc: 'A single component with container queries scales from thumbnail to 420 px; the PNG export is composed on canvas with the same visual hierarchy, no html2canvas and no watermarks.',
+          },
+          {
+            title: 'Account, collection and reliable downloads',
+            desc: 'Per-user persistent likes, a personal gallery and a public /c/[id] page with Open Graph. Downloads go through a same-origin route (no provider CORS) and the image is served from our own storage.',
+          },
+        ],
+        mediaLabel: 'Sample card rendered by the app: Pyrofel, Illustration Rare',
+        mediaAlt: 'PokéForge sample TCG card: a fire creature named Pyrofel in an Illustration Rare frame',
+        highlights: ['3D holo', 'PNG export', 'Open Graph', 'Demo mode'],
+        bullets: [
+          { value: '2', label: 'frontier image engines: FLUX.2 and Nano Banana' },
+          { value: '4', label: 'TCG finishes with holo, tilt and rarity' },
+          { value: '1575×2200', label: 'px PNG export without watermarks' },
+          { value: '37', label: 'unit tests · lint and build verified' },
+        ],
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'FLUX.2', 'Nano Banana', 'NextAuth', 'PostgreSQL', 'Canvas 2D', 'Vercel'],
+        demoLabel: 'Try the app',
+        repoLabel: 'View code on GitHub',
+        note: 'On Vercel without an API key it boots in demo mode (procedural SVG); with BFL_API_KEY or GEMINI_API_KEY it illustrates with real AI.',
       },
       cursus: {
         title: 'Under the hood — 42 Cursus',

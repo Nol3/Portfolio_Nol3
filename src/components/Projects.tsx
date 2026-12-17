@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ExternalLink,
@@ -9,6 +9,8 @@ import {
   AlertTriangle,
   FileText,
   Smartphone,
+  Sparkles,
+  Layers,
 } from 'lucide-react';
 import TiltCard from './TiltCard';
 import CountUp from './CountUp';
@@ -76,6 +78,8 @@ const PROJECTS: Omit<Project, 'title' | 'description' | 'tags'>[] = [
 const F1_CASE = '/f1-steward/';
 const TP_DEMO = 'https://transpoker-nol3.fly.dev';
 const TP_CASE = '/transpoker/caso-estudio/';
+const POKEFORGE_DEMO = 'https://poke-api-9egb.vercel.app/';
+const POKEFORGE_REPO = 'https://github.com/Nol3/PokeApi_Globant';
 
 const LEGEND_DOT: Record<string, string> = {
   blue: 'bg-blue-400',
@@ -431,6 +435,219 @@ const TransPokerFeatured = () => {
   );
 };
 
+/** Carta TCG interactiva (tilt 3D + holo) para el spotlight de PokéForge. */
+const CardShowcase = ({
+  card,
+  back,
+  label,
+  alt,
+}: {
+  card: string;
+  back: string;
+  label: string;
+  alt: string;
+}) => {
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const el = tiltRef.current;
+    const stage = stageRef.current;
+    if (!el || !stage) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = stage.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    el.dataset.tilting = 'true';
+    el.style.setProperty('--px', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--py', `${(py * 100).toFixed(1)}%`);
+    el.style.setProperty('--rx', `${((px - 0.5) * 16).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${((0.5 - py) * 14).toFixed(2)}deg`);
+  };
+
+  const reset = () => {
+    const el = tiltRef.current;
+    if (!el) return;
+    delete el.dataset.tilting;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+    el.style.setProperty('--px', '50%');
+    el.style.setProperty('--py', '50%');
+  };
+
+  return (
+    <div
+      ref={stageRef}
+      className="pf-card-stage relative mx-auto w-full max-w-[430px]"
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
+    >
+      <div className="pf-stage-glow pointer-events-none absolute -inset-12 rounded-full blur-2xl" aria-hidden />
+      <img
+        src={back}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        decoding="async"
+        width={805}
+        height={1128}
+        className="pf-card-back absolute right-[-3%] top-[5%] hidden w-[62%] sm:block"
+      />
+      <div ref={tiltRef} className="pf-card-tilt relative mx-auto w-[88%] sm:w-[72%]">
+        <div className="pf-card-float relative">
+          <img
+            src={card}
+            alt={alt}
+            width={1050}
+            height={1470}
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-[5%] shadow-[0_34px_70px_-22px_rgba(0,0,0,0.9)]"
+          />
+          <div className="pf-card-holo" aria-hidden />
+        </div>
+      </div>
+      <p className="mt-6 text-center text-[11px] font-mono text-slate-400">↳ {label}</p>
+    </div>
+  );
+};
+
+/** Spotlight de PokéForge: debajo de los proyectos ya publicados, sin alterarlos. */
+const PokeforgeSpotlight = () => {
+  const { t } = useLang();
+  const p = t.projects.pokeforge;
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={inView}
+      className="mt-12"
+      id="pokeforge"
+    >
+      <TiltCard
+        intensity={1.1}
+        className="spotlight relative rounded-3xl overflow-hidden border border-amber-400/25 bg-gradient-to-br from-amber-400/[0.07] via-fuchsia-500/[0.05] to-card"
+      >
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-300 via-rose-400 to-violet-500" />
+
+        <div className="p-7 md:p-9">
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-[11px] font-mono text-amber-200">
+              <Sparkles size={12} />
+              {p.badge}
+            </span>
+            {p.status.map((s, i) => (
+              <span
+                key={s}
+                className={`px-2.5 py-1 rounded-full border text-[11px] font-mono ${
+                  i === p.status.length - 1
+                    ? 'border-white/10 bg-white/[0.03] text-slate-300'
+                    : 'border-emerald-500/25 bg-emerald-500/[0.07] text-emerald-300'
+                }`}
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 items-center">
+            <div>
+              <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight">{p.title}</h3>
+              <p className="mt-2 text-amber-200/90 text-base md:text-lg font-medium leading-snug">{p.subtitle}</p>
+              <p className="mt-4 text-slate-400 text-sm leading-relaxed">{p.description}</p>
+
+              <ul className="mt-6 space-y-3.5">
+                {p.decisions.map((d, i) => (
+                  <li key={d.title} className="flex gap-3">
+                    <span className="mt-0.5 w-5 h-5 rounded-md bg-amber-400/10 border border-amber-400/25 text-amber-200 text-[10px] font-mono flex items-center justify-center flex-shrink-0">
+                      {i + 1}
+                    </span>
+                    <p className="text-sm text-slate-400 leading-relaxed">
+                      <span className="text-white font-medium">{d.title}.</span> {d.desc}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {p.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 bg-amber-400/[0.06] border border-amber-400/15 rounded text-[11px] text-amber-100/70 font-mono"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <CardShowcase
+                card="/projects/pokeforge-card.png"
+                back="/projects/pokeforge-card-2.png"
+                label={p.mediaLabel}
+                alt={p.mediaAlt}
+              />
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {p.highlights.map((h) => (
+                  <span
+                    key={h}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 text-[11px] font-mono text-slate-300"
+                  >
+                    <Layers size={11} className="text-amber-300" />
+                    {h}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/[0.06] border-y border-white/[0.06] bg-white/[0.015]">
+          {p.bullets.map((b) => (
+            <div key={b.label} className="px-5 md:px-6 py-5">
+              <div className="text-2xl md:text-3xl font-bold text-gradient font-mono">
+                <CountUp value={b.value} />
+              </div>
+              <div className="text-[11px] text-slate-400 leading-snug mt-1">{b.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="p-7 md:p-9 flex flex-wrap items-center gap-3">
+          <a
+            href={POKEFORGE_DEMO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg font-semibold text-sm transition-all duration-200 shadow-lg shadow-amber-500/25"
+          >
+            <ExternalLink size={15} />
+            {p.demoLabel}
+            <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+          </a>
+          <a
+            href={POKEFORGE_REPO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 text-slate-200 hover:text-white rounded-lg font-medium text-sm transition-all duration-200"
+          >
+            <Github size={15} />
+            {p.repoLabel}
+          </a>
+          <p className="lg:ml-auto inline-flex items-start gap-2 text-[11px] font-mono text-slate-400 max-w-xs leading-relaxed">
+            <Lock size={11} className="mt-0.5 flex-shrink-0" />
+            {p.note}
+          </p>
+        </div>
+      </TiltCard>
+    </motion.div>
+  );
+};
+
 const ProjectCard = ({ project, content, reversed }: { project: (typeof PROJECTS)[number]; content: { title: string; description: string; tags: string[] }; reversed: boolean }) => {
   const { ref, visible } = useScrollReveal(0.08);
   const { t } = useLang();
@@ -613,6 +830,9 @@ const Projects = () => {
             />
           ))}
         </div>
+
+        {/* PokéForge — spotlight debajo de los proyectos ya publicados */}
+        <PokeforgeSpotlight />
 
         {/* GitHub CTA */}
         <div className="mt-12 text-center">

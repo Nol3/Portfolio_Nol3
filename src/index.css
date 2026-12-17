@@ -144,6 +144,60 @@
   }
 }
 
+
+  /* PokéForge spotlight: carta con tilt 3D y brillo holo */
+  .pf-card-stage {
+    perspective: 1200px;
+  }
+
+  .pf-stage-glow {
+    background:
+      radial-gradient(55% 50% at 62% 42%, rgba(251, 191, 36, 0.24), transparent 70%),
+      radial-gradient(46% 46% at 30% 72%, rgba(192, 132, 252, 0.22), transparent 72%);
+  }
+
+  .pf-card-back {
+    opacity: 0.8;
+    transform: rotate(7deg);
+    filter: saturate(0.95);
+    border-radius: 5%;
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+  }
+
+  .pf-card-float {
+    animation: pf-card-float 7s ease-in-out infinite;
+  }
+
+  .pf-card-tilt {
+    transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+
+  .pf-card-tilt[data-tilting='true'] {
+    transition: transform 0.08s linear;
+  }
+
+  .pf-card-holo {
+    position: absolute;
+    inset: 0;
+    border-radius: 5%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    mix-blend-mode: color-dodge;
+    background:
+      radial-gradient(52% 40% at var(--px, 50%) var(--py, 50%), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08) 45%, transparent 70%),
+      repeating-linear-gradient(112deg, rgba(255, 0, 128, 0.18) 0 2.5%, rgba(255, 221, 0, 0.14) 2.5% 5%, rgba(0, 255, 255, 0.18) 5% 7.5%, transparent 7.5% 12%);
+  }
+
+  .pf-card-tilt:hover .pf-card-holo,
+  .pf-card-tilt[data-tilting='true'] .pf-card-holo {
+    opacity: 0.8;
+  }
+
 @layer utilities {
   .text-gradient {
     background: linear-gradient(135deg, #60a5fa, #22d3ee);
@@ -223,5 +277,15 @@
       transparent
     );
     pointer-events: none;
+  }
+}
+
+@keyframes pf-card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
   }
 }

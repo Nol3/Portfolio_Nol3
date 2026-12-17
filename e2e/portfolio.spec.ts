@@ -39,4 +39,23 @@ test.describe('Portfolio Nol3 — home', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('h1')).toContainText(/Alejandro\s*Cárdenas/i);
   });
+
+  test('PokéForge aparece como spotlight debajo de los proyectos ya publicados', async ({ page }) => {
+    await page.goto('/');
+    const pf = page.locator('#pokeforge');
+    await pf.scrollIntoViewIfNeeded();
+    await expect(pf).toBeVisible();
+    await expect(pf).toContainText('PokéForge AI');
+    await expect(pf.locator('a[href="https://poke-api-9egb.vercel.app/"]').first()).toBeVisible();
+    await expect(pf.locator('a[href="https://github.com/Nol3/PokeApi_Globant"]').first()).toBeVisible();
+    await expect(pf.locator('img[src="/projects/pokeforge-card.png"]')).toBeVisible();
+
+    const afterExisting = await page.locator('#projects').evaluate((section) => {
+      const cards = section.querySelector('.space-y-8');
+      const spotlight = section.querySelector('#pokeforge');
+      if (!cards || !spotlight) return false;
+      return Boolean(cards.compareDocumentPosition(spotlight) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    expect(afterExisting).toBe(true);
+  });
 });
