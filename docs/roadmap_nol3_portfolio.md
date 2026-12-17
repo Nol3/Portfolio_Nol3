@@ -25,16 +25,16 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 
 | Elemento | Valor |
 |---|---|
-| Commits recientes antes de este doc | `ce8424e` docs roadmap · `d528ff6` TransPoker regression test · `ade434d` Search Console state · `2b149c1` CV ES/EN · `bb9cdc5` caso de estudio |
+| Commits recientes | `47486be` caso de estudio TransPoker + benchmark F1 n=5 · `0deb239` demo lazy · `168880b` CI del portfolio · `401756e` estado SEO |
 | Build / lint | `npm run build` OK · `npm run lint` «No issues found» |
-| E2E (Playwright) | **6/6 en verde** en local y contra https://nol3.vercel.app |
-| axe-core | **4/4 páginas** sin violaciones serias/críticas (home, landing, caso de estudio, demo) |
-| Lighthouse (en vivo) | home **93 / 100 / 100 / 100** · landing **99 / 100 / 100 / 100** · caso de estudio **98 / 100 / 100 / 100** · demo **85 / 100 / 100 / 100** (perf / a11y / best-practices / SEO) |
-| Sitemap | **4 URLs**: `/`, `/f1-steward/`, `/f1-steward/caso-estudio/`, `/demos/f1-steward/` |
-| Search Console | Propiedad verificada con archivo; sitemap enviado; `/` **indexada**; landing, demo y caso de estudio pendientes; cupo diario agotado al pedir indexación el 17-dic |
-| Bing Webmaster Tools | Alta por importación de Search Console; sitemap **Success** (4 URLs); 3 URLs enviadas por URL Submission (17-dic) |
+| E2E (Playwright) | **8/8 en verde** en local; 2/2 del caso TransPoker en vivo · CI verde |
+| axe-core | **5/5 páginas** sin violaciones serias/críticas (home, landing, caso F1, caso TransPoker, demo) |
+| Lighthouse (en vivo, 17-dic) | home **94 / 100 / 100 / 100** · landing **98 / 100 / 100 / 100** · caso F1 **99 / 100 / 100 / 100** · caso TransPoker **99 / 100 / 100 / 100** · demo **98 / 100 / 100 / 100** (perf / a11y / best-practices / SEO) |
+| Sitemap | **5 URLs**: `/`, `/f1-steward/`, `/f1-steward/caso-estudio/`, `/demos/f1-steward/`, `/transpoker/caso-estudio/` |
+| Search Console | Propiedad verificada con archivo; sitemap enviado (5 URLs tras añadir TransPoker); `/` **indexada**; landing, demo, caso F1 y caso TransPoker pendientes; cupo diario agotado el 17-dic; informe en `docs/informe_indexacion_cwv.md` |
+| Bing Webmaster Tools | Alta por importación de Search Console; sitemap **Success** (4 URLs al importar; ahora 5); 3 URLs enviadas por URL Submission (17-dic); pendiente enviar el caso TransPoker |
 | Demo | 4 pestañas; 4 ejemplos de triaje (3 sintéticos + 1 FastF1 real Monza 2024 VER/NOR); descarga JSON; sin claves ni backend |
-| Fuente de métricas F1 | `src/i18n/translations.tsx` (ES/EN) + `public/f1-steward/index.html` + home `index.html` + caso de estudio: **545 tests / 76,97 %**; 32 casos de evaluación + set real n=5 |
+| Fuente de métricas F1 | `src/i18n/translations.tsx` (ES/EN) + `public/f1-steward/index.html` + home `index.html` + caso de estudio: **545 tests / 76,97 %**; 32 casos de evaluación + benchmark real n=5 (2/5: Singapur y Azerbaiyán); caso F1 actualizado a 2/5 |
 
 ## 2 · Mapa del repo: dónde tocar cada cosa
 
@@ -127,23 +127,24 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
   `BreadcrumbList`, canonical, OG/Twitter, arquitectura, decisiones, tabla de cifras, 2/5 real,
   límites, FAQ y enlaces; enlazado desde landing, sitemap, `llms.txt`; cubierto por E2E, axe y
   Lighthouse.
-- [x] **P0-04 SEO técnico**: sitemap con **4 URLs**, `robots.txt`, `llms.txt`, `site.webmanifest`,
+- [x] **P0-04 SEO técnico**: sitemap con **5 URLs** (`/transpoker/caso-estudio/` añadida el 17-dic), `robots.txt`, `llms.txt` (F1-Steward + TransPoker), `site.webmanifest`,
   `favicon.svg`, OG 1200×630; home con `Person` + `ItemList` (F1-Steward y TransPoker), `sameAs`,
   `codeRepository`.
 - [x] **P0-05 Backlinks propios**: README del perfil `github.com/Nol3`, README de F1-Steward,
   README de Portfolio, enlaces internos landing ↔ caso de estudio ↔ demo ↔ home.
 - [x] **P0-06 Google Search Console — configuración**: propiedad
   `https://nol3.vercel.app/` verificada con `public/googlec341ecc98db2c4a8.html` (HTTP 200);
-  sitemap enviado el 2026-12-17 (3 URLs leídas; después añadida la 4.ª, caso de estudio).
+  sitemap enviado el 2026-12-17 (3 URLs leídas; después añadidas el caso de estudio F1 y el caso de estudio TransPoker; el sitemap sirve ya 5 URLs).
 - [~] **P0-07 Solicitar indexación (humano, cuota)**: el 17-dic el cupo diario se agotó al intentar
   `/f1-steward/` y `/demos/f1-steward/` («Cuota superada»). Inspección: `/` ya **indexada**;
-  landing y demo aún no; caso de estudio pendiente de rastreo.
+  landing, demo, caso F1 y caso TransPoker aún no. Informe: `docs/informe_indexacion_cwv.md`.
   - **Siguiente**: pasadas 24 h, inspeccionar y pulsar «Solicitar indexación» en este orden:
     1. `https://nol3.vercel.app/f1-steward/`
     2. `https://nol3.vercel.app/demos/f1-steward/`
     3. `https://nol3.vercel.app/f1-steward/caso-estudio/`
-  - Si vuelve la cuota, esperar otro día. No reenviar el sitemap repetidamente; si se quiere
-    refrescar la 4.ª URL, hacerlo una vez en Sitemaps → `sitemap.xml` → Enviar.
+    4. `https://nol3.vercel.app/transpoker/caso-estudio/`
+  - Si vuelve la cuota, esperar otro día. Reenviar `sitemap.xml` una vez para refrescar la 5.ª URL;
+    no repetirlo a diario.
 - [x] **P0-08 Backlink externo publicado (2026-12-17)**:
   - **LinkedIn**: https://www.linkedin.com/feed/update/urn:li:activity:7539121116389367808/ — post con la
     tarjeta 1:1 (`01-f1-steward-card.jpg`), sin enlaces en el cuerpo; primer comentario con caso de
@@ -160,12 +161,15 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
 ### P1 — rendimiento, accesibilidad y calidad
 
 - [x] **P1-01 E2E Playwright**: `e2e/portfolio.spec.ts` (home + ficha F1, TransPoker y retirada de
-  tarjetas, navegación/idioma) y `e2e/f1-steward.spec.ts` (landing + FAQ/JSON-LD, demo + Triage
-  FastF1 real, caso de estudio + JSON-LD/enlaces); 6/6 en verde local y en vivo.
-- [x] **P1-02 axe-core**: `e2e/accessibility.spec.ts`; 4/4 páginas sin violaciones serias/críticas;
-  corregidos contrastes y `aria-label` en pasadas anteriores.
-- [x] **P1-03 Lighthouse**: `scripts/audit-lighthouse.mjs` sobre 4 páginas; cumple umbrales
-  (perf ≥70, resto ≥90) con 93/99/98/85 en performance y 100 en el resto.
+  tarjetas, navegación/idioma), `e2e/f1-steward.spec.ts` (landing + FAQ/JSON-LD, demo + Triage
+  FastF1 real, caso de estudio + JSON-LD/enlaces) y `e2e/transpoker.spec.ts` (caso TransPoker y
+  enlace desde la home); **8/8** en verde local y CI verde.
+- [x] **P1-02 axe-core**: `e2e/accessibility.spec.ts`; **5/5** páginas sin violaciones
+  serias/críticas (incluido el caso TransPoker); corregidos contrastes y `aria-label` en pasadas
+  anteriores.
+- [x] **P1-03 Lighthouse**: `scripts/audit-lighthouse.mjs` sobre **5 páginas**; última pasada en
+  vivo: home 94, landing 98, caso F1 99, caso TransPoker 99, demo 98 en performance, **100** en
+  accesibilidad, buenas prácticas y SEO.
 - [x] **P1-04 Scripts npm** de test/auditoría y `.gitignore` para `reports/`, `test-results/`,
   `playwright-report/`.
 - [x] **P1-05 Presupuesto de rendimiento**: `scripts/check-bundle-size.mjs` mide gzip real y aplica
@@ -174,8 +178,11 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
   Además la demo de F1-Steward divide los paneles con `React.lazy` y carga el fixture de triaje
   (25,1 KiB gzip) solo al abrir la pestaña: carga inicial de la demo ~83,5 KiB gzip
   (`index` 70,7 + `api` 4,3 + `RegulationsPanel` 2,0 + CSS 6,5) frente a ~113 KiB antes.
-- [ ] **P1-06 Core Web Vitals**: cuando Search Console tenga datos (3–7 días), revisar
-  Experiencia/Core Web Vitals y corregir LCP/CLS/INP si aparecen URLs «necesita mejora».
+- [~] **P1-06 Core Web Vitals**: informe preparado en `docs/informe_indexacion_cwv.md`
+  (17-dic): laboratorio móvil en vivo con 5 páginas; LCP bueno salvo la home (2,89 s > 2,5 s),
+  CLS ≤0,034 y TBT ≤28 ms; PSI/CrUX devolvió 429 y no hay datos de campo ni INP real todavía.
+  Siguiente: revisar Search Console → Core Web Vitals cuando haya tráfico y, si la home sigue
+  >2,5 s en campo, optimizar su elemento LCP.
 - [x] **P1-07 E2E/auditorías en CI del portfolio**: workflow `.github/workflows/ci.yml` en cada
   push/PR a `main`: `npm ci`, Playwright Chromium (`--with-deps`), `npm run lint`, `npm run build`,
   `npm run check:bundle`, `npm run test:e2e` y `npm run audit:axe` (Lighthouse queda fuera de CI
@@ -194,11 +201,15 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
   (https://dev.to/nol3/como-construi-f1-steward-un-steward-de-f1-explicable-y-por-que-el-benchmark-real-da-14-5835)
   con `canonical_url` al caso de estudio, portada OG y tags `llm`, `python`, `ai`, `rag`. Borrador
   fuente en `Linkedin_MOMENTO/2026-12-17_post_devto.md`.
-- [ ] **P2-04 Revisar Search Console** periódicamente: Páginas indexadas, consultas de marca,
-  enlaces externos; no prometer #1; documentar fecha y resultados.
-- [ ] **P2-05 Añadir más casos de estudio/proyectos** con el mismo patrón: página estática +
-  JSON-LD + sitemap + E2E + axe + Lighthouse + enlaces internos. Prioridad: TransPoker si el
-  usuario quiere una ficha propia.
+- [~] **P2-04 Revisar Search Console** periódicamente: Páginas indexadas, consultas de marca,
+  enlaces externos; no prometer #1; documentar fecha y resultados. Primer informe:
+  `docs/informe_indexacion_cwv.md` (17-dic); quedan las comprobaciones humanas tras 24 h.
+- [x] **P2-05 Caso de estudio de TransPoker** (17-dic): `public/transpoker/caso-estudio/` con
+  `Article` + `FAQPage` + `BreadcrumbList`, canonical, OG/Twitter, cifras medidas (2.598.960 manos
+  exhaustivas, 77+1 tests motor, 13 shared, 43 servidor, 26 e2e Chromium/WebKit, load test 100 WS
+  0 rechazos, Lighthouse local 100/100/96), límites y FAQ; enlazado desde la ficha de la home,
+  `sitemap.xml` (5 URLs), `llms.txt` y README; E2E `transpoker.spec.ts` 2/2, axe 5/5, Lighthouse
+  en vivo 99/100/100/100. Queda como siguiente patrón para futuros proyectos.
 - [ ] **P2-06 Mantener sincronía con F1**: cuando F1 cambie tests/cobertura/benchmarks, ejecutar
   `grep -rn "545\|76,97\|76.97"` en Portfolio y actualizar todos los sitios; el verificador de
   números de F1 no revisa el Portfolio, así que es responsabilidad manual.
@@ -209,12 +220,13 @@ Propiedad: `https://nol3.vercel.app/` (URL prefix). Archivo de verificación:
 `public/googlec341ecc98db2c4a8.html` → `https://nol3.vercel.app/googlec341ecc98db2c4a8.html`
 (HTTP 200, contenido exacto). **No borrarlo**: perderías la verificación.
 
-Sitemap `https://nol3.vercel.app/sitemap.xml` — 4 URLs:
+Sitemap `https://nol3.vercel.app/sitemap.xml` — **5 URLs** (17-dic):
 
-1. `https://nol3.vercel.app/` — indexada
+1. `https://nol3.vercel.app/` — **indexada**
 2. `https://nol3.vercel.app/f1-steward/` — no indexada aún
-3. `https://nol3.vercel.app/f1-steward/caso-estudio/` — nueva, sin rastrear
+3. `https://nol3.vercel.app/f1-steward/caso-estudio/` — sin rastrear
 4. `https://nol3.vercel.app/demos/f1-steward/` — no indexada aún
+5. `https://nol3.vercel.app/transpoker/caso-estudio/` — nueva, sin rastrear
 
 Cuentas: la cuenta propietaria y una segunda cuenta de Gmail; la propiedad puede estar bajo la cuenta
 principal. Si hace falta, en Search Console → Configuración → Usuarios y permisos añadir la otra
@@ -225,7 +237,7 @@ Runbook (cuando pase la cuota de 24 h):
 
 1. Search Console → Inspección de URLs → pegar URL → Enter.
 2. Si «La URL no está en Google» → **Solicitar indexación** → esperar confirmación.
-3. Repetir con las 3 pendientes. Si «Cuota superada», parar y reintentar al día siguiente.
+3. Repetir con las 4 pendientes. Si «Cuota superada», parar y reintentar al día siguiente.
 4. No enviar el sitemap repetidamente ni quitar el archivo de verificación.
 5. A los 3–7 días: revisar Páginas (indexadas / rastreada no indexada), Core Web Vitals y consultas
    de marca (`F1-Steward`, `F1 Steward`, `site:nol3.vercel.app f1-steward`).
@@ -235,28 +247,31 @@ Runbook (cuando pase la cuota de 24 h):
 - Propiedad `https://nol3.vercel.app/` dada de alta **importando desde Google Search Console**
   (con la cuenta propietaria de GSC; la otra cuenta no tiene la propiedad). No requiere archivo de
   verificación adicional.
-- `Sitemaps`: `https://nol3.vercel.app/sitemap.xml` — estado **Success**, 4 URLs descubiertas.
-- `URL Submission`: enviadas `/`, `/f1-steward/` y `/demos/f1-steward/` (17-dic, 3 URLs, cuota 97/100).
-- Pendiente: inspeccionar dentro de unos días si Bing ha rastreado landing, demo y caso de estudio.
+- `Sitemaps`: `https://nol3.vercel.app/sitemap.xml` — estado **Success**, 4 URLs descubiertas al importar; ahora el sitemap tiene 5: reenviar una vez para refrescar.
+- `URL Submission`: enviadas `/`, `/f1-steward/` y `/demos/f1-steward/` (17-dic, 3 URLs, cuota 97/100); pendiente enviar el caso TransPoker.
+- Pendiente: inspeccionar dentro de unos días si Bing ha rastreado las URLs enviadas.
 
 ## 7 · Evidencias de auditoría (última pasada)
 
-- **E2E** (`npm run test:e2e`): 6/6 — home + ficha F1-Steward (545/76,97/adaptador FastF1),
-  TransPoker + retirada de tarjetas antiguas, navegación Proyectos + cambio idioma, landing
-  H1/FAQ/JSON-LD, demo Triage FastF1 real (NFA, 40,66 m, Descargar JSON, contrato unidades), caso
-  de estudio Article/FAQ/Breadcrumb + enlaces.
-- **axe** (`npm run audit:axe`): 4/4 — home, landing, caso de estudio, demo; 0 violaciones
-  serias/críticas. Informes `reports/axe/*.json` (local) y copia en
-  `RAG_F1/docs/auditoria_2026-12-16/`.
-- **Lighthouse**: home 93/100/100/100, landing 99/100/100/100, caso de estudio 98/100/100/100,
-  demo 85/100/100/100; JSON + resumen en `reports/lighthouse/` y copia en
-  `RAG_F1/docs/auditoria_2026-12-16/lighthouse_summary.json`.
+- **E2E** (`npm run test:e2e`): **8/8** — home + ficha F1 (545/76,97/adaptador FastF1), TransPoker
+  + retirada de tarjetas antiguas, navegación Proyectos + cambio idioma, landing H1/FAQ/JSON-LD,
+  demo Triage FastF1 real (NFA, 40,66 m, Descargar JSON, contrato unidades), caso de estudio F1
+  Article/FAQ/Breadcrumb + enlaces (2/5 real), caso de estudio TransPoker (2 tests: contenido y
+  enlace desde la home).
+- **axe** (`npm run audit:axe`): **5/5** — home, landing, caso F1, caso TransPoker, demo; 0
+  violaciones serias/críticas. Informes `reports/axe/*.json` y copia en
+  `RAG_F1/docs/auditoria_2026-12-17/`.
+- **Lighthouse** (17-dic): home 94/100/100/100, landing 98/100/100/100, caso F1 99/100/100/100,
+  caso TransPoker 99/100/100/100, demo 98/100/100/100; JSON + resumen en
+  `RAG_F1/docs/auditoria_2026-12-17/lighthouse_summary.json` (LCP/CLS/TBT en
+  `docs/informe_indexacion_cwv.md`).
 - **Build**: OK; **lint**: sin issues.
 
 ## 8 · Dependencias externas, riesgos y decisiones abiertas
 
-- **Humano**: solicitar indexación en Search Console cuando pase la cuota de 24 h (las 3 URLs
-  pendientes); decidir si se añade más contenido (TransPoker como caso de estudio). Hecho el
+- **Humano**: solicitar indexación en Search Console cuando pase la cuota de 24 h (las 4 URLs
+  pendientes: landing, demo, caso F1 y caso TransPoker); reenviar sitemap una vez en Bing y enviar
+  el caso TransPoker; actualizar el título de dev.to (aún dice 1/4). Hecho el
   2026-12-17: LinkedIn + dev.to publicados, propiedad de Bing Webmaster Tools dada de alta con
   sitemap importado y 3 URLs enviadas.
 - **No tocar** sin decisión: archivo `googlec341ecc98db2c4a8.html`, `public/demos/f1-steward/`
@@ -272,10 +287,11 @@ Runbook (cuando pase la cuota de 24 h):
 
 ## 9 · Próxima sesión: orden sugerido
 
-1. Revisar `git status`, CI y este roadmap; comprobar que las 4 URLs siguen 200.
-2. (Humano) solicitar indexación de las 3 URLs pendientes si ya pasaron 24 h; el post de LinkedIn y
-   el artículo de dev.to ya están publicados (URLs en P0-08 y P2-03); comprobar en Bing WMT si las
-   URL enviadas aparecen rastreadas.
-3. (Opcional) añadir workflow de CI para lint/build/E2E/axe y presupuesto de rendimiento.
-4. (Opcional) revisar Core Web Vitals con datos reales y añadir caso de estudio de TransPoker.
+1. Revisar `git status`, CI y este roadmap; comprobar que las 5 URLs siguen 200.
+2. (Humano) solicitar indexación de las 4 URLs pendientes si ya pasaron 24 h; actualizar dev.to al
+   nuevo benchmark (n=5, 2/5); comprobar en Bing WMT si las URLs enviadas aparecen rastreadas.
+3. Revisar Search Console → Core Web Vitals cuando haya datos de campo; si la home sigue con LCP
+   >2,5 s, optimizar su elemento LCP.
+4. (Opcional) añadir más casos de estudio con el patrón ya probado (TransPoker) y mantener el
+   presupuesto de bundles.
 5. Mantener sincronía con `F1_steward/docs/roadmap_f1_steward.md`.
