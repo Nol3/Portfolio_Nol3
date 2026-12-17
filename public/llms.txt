@@ -19,3 +19,13 @@
 - Demo: https://transpoker-nol3.fly.dev/
 - Caso de estudio: https://nol3.vercel.app/transpoker/caso-estudio/
 - Ficha: https://nol3.vercel.app/#transpoker
+
+
+# PokéForge AI — creador de criaturas con IA y cartas TCG
+
+> Describe una criatura imposible y PokéForge la ilustra con FLUX.2 o Nano Banana, le asigna stats y ataques deterministas y la convierte en una carta TCG coleccionable con holo interactivo, colección GitHub y export PNG 1575×2200.
+
+- App: https://poke-api-9egb.vercel.app/
+- Caso de estudio: https://nol3.vercel.app/pokeforge/caso-estudio/
+- Ficha: https://nol3.vercel.app/#pokeforge
+- Código: https://github.com/Nol3/PokeApi_Globant

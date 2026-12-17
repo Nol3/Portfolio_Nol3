@@ -8,6 +8,7 @@ const PAGES = [
   { name: 'landing', path: '/f1-steward/' },
   { name: 'case-study', path: '/f1-steward/caso-estudio/' },
   { name: 'transpoker-case-study', path: '/transpoker/caso-estudio/' },
+  { name: 'pokeforge-case-study', path: '/pokeforge/caso-estudio/' },
   { name: 'demo', path: '/demos/f1-steward/' },
 ];
 

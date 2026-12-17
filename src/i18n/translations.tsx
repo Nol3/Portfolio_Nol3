@@ -306,6 +306,7 @@ export const translations = {
         stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'FLUX.2', 'Nano Banana', 'NextAuth', 'PostgreSQL', 'Canvas 2D', 'Vercel'],
         demoLabel: 'Probar la app',
         repoLabel: 'Ver código en GitHub',
+        caseLabel: 'Caso de estudio',
         note: 'En Vercel sin API key arranca en modo demo (SVG procedural); con BFL_API_KEY o GEMINI_API_KEY ilustra con IA real.',
       },
       cursus: {
@@ -843,6 +844,7 @@ export const translations = {
         stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'FLUX.2', 'Nano Banana', 'NextAuth', 'PostgreSQL', 'Canvas 2D', 'Vercel'],
         demoLabel: 'Try the app',
         repoLabel: 'View code on GitHub',
+        caseLabel: 'Case study',
         note: 'On Vercel without an API key it boots in demo mode (procedural SVG); with BFL_API_KEY or GEMINI_API_KEY it illustrates with real AI.',
       },
       cursus: {

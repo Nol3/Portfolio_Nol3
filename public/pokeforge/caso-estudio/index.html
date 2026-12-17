@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caso de estudio PokéForge AI: de PokeAPI a un estudio de criaturas con IA y cartas TCG</title>
+  <meta name="description" content="Caso de estudio de PokéForge AI: adaptador de IA en servidor con FLUX.2 y Nano Banana, carta TCG interactiva con container queries, export PNG 1575×2200 en canvas, GitHub OAuth, PostgreSQL, 37 tests unitarios y límites medidos." />
+  <meta name="keywords" content="PokéForge AI, caso de estudio, Next.js 16, React 19, FLUX.2, Nano Banana, Gemini, tarjetas TCG, IA generativa, canvas, GitHub OAuth, PostgreSQL, Vercel" />
+  <meta name="author" content="Alejandro Cárdenas Parejo" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#050a18" />
+  <link rel="canonical" href="https://nol3.vercel.app/pokeforge/caso-estudio/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="PokéForge AI" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Caso de estudio PokéForge AI: de la PokeAPI a un estudio de criaturas con IA" />
+  <meta property="og:description" content="Adaptador de IA desacoplado, carta TCG real con holo interactivo, export PNG de 1575×2200 px y colección con GitHub. Decisiones de ingeniería, pruebas y límites." />
+  <meta property="og:url" content="https://nol3.vercel.app/pokeforge/caso-estudio/" />
+  <meta property="og:image" content="https://nol3.vercel.app/projects/pokeforge-card.png" />
+  <meta property="og:image:width" content="1050" />
+  <meta property="og:image:height" content="1470" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta property="article:modified_time" content="2026-12-17" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caso de estudio PokéForge AI" />
+  <meta name="twitter:description" content="De consultar la Pokédex a forjar criaturas con IA y cartas TCG coleccionables: arquitectura, 37 tests y límites reales." />
+  <meta name="twitter:image" content="https://nol3.vercel.app/projects/pokeforge-card.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "De consultar la Pokédex a forjar criaturas: cómo construí PokéForge AI",
+      "description": "Caso de estudio técnico de PokéForge AI: adaptador de IA en servidor, carta TCG interactiva, exportación en canvas, autenticación, persistencia y pruebas.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "es-ES",
+      "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "publisher": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nol3.vercel.app/pokeforge/caso-estudio/"},
+      "image": "https://nol3.vercel.app/projects/pokeforge-card.png",
+      "about": {
+        "@type": "WebApplication",
+        "name": "PokéForge AI",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "url": "https://poke-api-9egb.vercel.app/",
+        "programmingLanguage": "TypeScript",
+        "description": "Creador de criaturas imaginarias con IA generativa y cartas TCG coleccionables con holo interactivo, colección personal y exportación en alta resolución."
+      },
+      "keywords": "PokéForge AI, Next.js 16, React 19, FLUX.2, Nano Banana, tarjetas TCG, IA generativa, canvas, GitHub OAuth, PostgreSQL"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿PokéForge usa imágenes de Pokémon reales?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todas las criaturas son originales: el prompt sustituye menciones de personajes con marca registrada y pide un diseño original. Es un proyecto de fans sin afiliación con Nintendo, Creatures, GAME FREAK ni The Pokémon Company."}},
+        {"@type": "Question", "name": "¿Qué modelo de IA usa el generador?", "acceptedAnswer": {"@type": "Answer", "text": "Un adaptador en servidor con tres implementaciones intercambiables: FLUX.2 de Black Forest Labs si hay BFL_API_KEY, Nano Banana de Gemini si hay GEMINI_API_KEY o GOOGLE_API_KEY, y un proveedor demo de SVG procedural si no hay ninguna clave."}},
+        {"@type": "Question", "name": "¿Necesito una cuenta para crear o descargar una carta?", "acceptedAnswer": {"@type": "Answer", "text": "No. Como invitado puedes crear criaturas, descargar la carta en PNG y la ilustración original, y abrir enlaces públicos. La cuenta de GitHub solo es necesaria para guardar Me gusta y ver tu colección; al pulsar el corazón sin sesión aparece un aviso con la opción de entrar."}},
+        {"@type": "Question", "name": "¿Cómo se genera el PNG de 1575×2200 de la carta?", "acceptedAnswer": {"@type": "Answer", "text": "Un renderizador propio en Canvas 2D dibuja la carta con la misma jerarquía visual que el componente React (marco, ilustración, textos, orbes y rareza) sobre un lienzo lógico de 630×880 escalado 2,5 veces. La ilustración se carga desde el mismo origen, así que no hay problemas de CORS ni dependencias como html2canvas."}},
+        {"@type": "Question", "name": "¿Dónde se guardan las creaciones y los Me gusta?", "acceptedAnswer": {"@type": "Answer", "text": "Si DATABASE_URL está configurada, en PostgreSQL (tablas pf_creations y pf_likes creadas de forma idempotente). Si no, en un almacén de ficheros local; en Vercel ese directorio cae en /tmp, es efímero y por instancia, algo que el endpoint /api/health indica con persistenceDurable: false."}},
+        {"@type": "Question", "name": "¿Cuánto tarda y cuánto cuesta una generación?", "acceptedAnswer": {"@type": "Answer", "text": "El proveedor demo responde en milisegundos y no tiene coste. Con FLUX.2 o Nano Banana la latencia depende del proveedor (segundos, con límite de 60 s en la función) y el coste lo marca la cuenta de la API key configurada. La generación está limitada a 8 creaciones por IP cada 10 minutos por defecto."}}
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://nol3.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "PokéForge AI", "item": "https://nol3.vercel.app/#pokeforge"},
+        {"@type": "ListItem", "position": 3, "name": "Caso de estudio", "item": "https://nol3.vercel.app/pokeforge/caso-estudio/"}
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: #050a18;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono, .eyebrow, .chip, code, footer, .crumb, .meta { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: #7dd3fc; text-decoration: none; }
+    a:hover { color: #bae6fd; text-decoration: underline; }
+    :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 72px; }
+    .crumb { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: #94a3b8; }
+    .crumb .b { color: #60a5fa; }
+    .crumb .c { color: #22d3ee; }
+    .crumb .sep { color: #94a3b8; }
+    .eyebrow { color: #fcd34d; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; margin: 28px 0 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 12px 0; color: #fff; }
+    h1 .grad { background: linear-gradient(135deg, #fde68a, #fb7185 55%, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2 { margin-top: 42px; font-size: 1.4rem; line-height: 1.25; color: #fff; }
+    h2::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 12px; border-radius: 2px; background: linear-gradient(90deg, #fbbf24, #fb7185, #a78bfa); }
+    h3 { margin-top: 26px; font-size: 1.05rem; color: #e2e8f0; }
+    p, li { color: #cbd5e1; }
+    p.lead { color: #e2e8f0; font-size: 1.1rem; }
+    .meta { color: #94a3b8; font-size: 12px; margin: 8px 0 0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+    .btn { display: inline-block; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #e2e8f0; font-weight: 500; font-size: 14px; }
+    .btn:hover { border-color: rgba(255,255,255,.3); text-decoration: none; color: #fff; }
+    .btn.primary { background: #fbbf24; border-color: #fbbf24; color: #0f172a; font-weight: 600; }
+    .btn.primary:hover { background: #fcd34d; color: #0f172a; }
+    .btn.amber { border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.1); color: #fde68a; }
+    .btn.amber:hover { border-color: rgba(251,191,36,.65); color: #fff; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .chip { font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(251,191,36,.3); background: rgba(251,191,36,.08); color: #fde68a; }
+    .chip.ok { border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.1); color: #6ee7b7; }
+    .card { border: 1px solid #1e293b; background: #0c1428; border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+    .card h3 { margin-top: 0; }
+    .note { border-left: 3px solid #fbbf24; padding: 12px 14px; background: rgba(251,191,36,.08); color: #e2e8f0; font-size: .95rem; border-radius: 0 10px 10px 0; }
+    .warn { border-left-color: #f59e0b; background: rgba(245,158,11,.08); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; border: 1px solid #1e293b; border-radius: 12px; overflow: hidden; display: block; overflow-x: auto; }
+    th, td { border-bottom: 1px solid #1e293b; border-left: 1px solid #1e293b; padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #0c1428; color: #fff; font-weight: 600; }
+    td:first-child, th:first-child { border-left: 0; }
+    tr:last-child td { border-bottom: 0; }
+    code { background: #0c1428; border: 1px solid #1e293b; border-radius: 5px; padding: 1px 5px; font-size: .86em; color: #fde68a; word-break: break-word; }
+    pre { background: #0c1428; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.55; }
+    pre code { border: 0; padding: 0; background: transparent; color: #93c5fd; }
+    details { border: 1px solid #1e293b; border-radius: 12px; padding: 13px 16px; margin: 10px 0; background: #0c1428; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+    summary:hover { color: #fde68a; }
+    figure { margin: 18px 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #1e293b; border-radius: 14px; }
+    figcaption { color: #94a3b8; font-size: 12px; margin-top: 6px; }
+    footer { margin-top: 46px; color: #94a3b8; font-size: 12px; border-top: 1px solid #1e293b; padding-top: 16px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    @media (max-width: 640px) { .wrap { padding-top: 24px; } h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="crumb" href="https://nol3.vercel.app/">
+      <span class="b">&lt;</span>AC<span class="c">.</span>dev<span class="b"> /&gt;</span>
+      <span class="sep">/</span><span>proyectos</span><span class="sep">/</span><span>pokeforge</span><span class="sep">/</span><span>caso-estudio</span>
+    </a>
+
+    <p class="eyebrow">Caso de estudio · PokéForge AI</p>
+    <h1>De consultar la Pokédex a <span class="grad">forjar criaturas</span>: cómo construí PokéForge AI</h1>
+    <p class="lead">Era una PokeAPI de Globant que pintaba una imagen de un tercero desde el navegador. Ahora es un estudio de creación: describes una criatura imposible, un adaptador de IA en servidor la ilustra con FLUX.2 o Nano Banana, un motor determinista le calcula PS, habilidad y ataques, y el resultado es una carta TCG interactiva con holo, colección en tu cuenta y export PNG de 1575×2200 px.</p>
+    <p class="meta">Alejandro Cárdenas Parejo · Actualizado el 17 de diciembre de 2026 · Lectura ~7 min</p>
+    <div class="cta">
+      <a class="btn primary" href="https://poke-api-9egb.vercel.app/" target="_blank" rel="noopener noreferrer">Probar PokéForge ↗</a>
+      <a class="btn" href="https://github.com/Nol3/PokeApi_Globant" target="_blank" rel="noopener noreferrer">Código en GitHub</a>
+      <a class="btn" href="https://nol3.vercel.app/#pokeforge">Ficha en el portfolio</a>
+      <a class="btn amber" href="https://github.com/Nol3/PokeApi_Globant/blob/main/docs/GUIA-DESPLIEGUE-VERCEL.md" target="_blank" rel="noopener noreferrer">Guía de despliegue</a>
+    </div>
+    <div class="chips">
+      <span class="chip ok">37 tests unitarios en verde</span>
+      <span class="chip">PNG 1575 × 2200 sin marca de agua</span>
+      <span class="chip">18 tipos · 4 acabados TCG</span>
+      <span class="chip">FLUX.2 · Nano Banana · demo</span>
+      <span class="chip">Next.js 16 · React 19</span>
+    </div>
+
+    <figure>
+      <img src="/pokeforge/caso-estudio/studio.jpg" alt="Interfaz de PokéForge AI en escritorio: formulario de creación a la izquierda y vista previa de la carta TCG de Pyrofel a la derecha" width="1440" height="1000" loading="eager" decoding="async" />
+      <figcaption>El estudio: descripción libre, tipo, estilo y acabado a la izquierda; la carta TCG con holo interactivo a la derecha.</figcaption>
+    </figure>
+
+    <div class="note"><strong>Qué es real hoy y qué está pendiente de claves.</strong> El código está completo y verificado; el despliegue público arranca sin claves de IA, así que ilustra con el proveedor <code>demo</code> (SVG procedural) y guarda en el almacén de ficheros efímero de Vercel hasta que se configuren <code>BFL_API_KEY</code> o <code>GEMINI_API_KEY</code> y <code>DATABASE_URL</code>. El endpoint <code>/api/health</code> lo declara sin ambigüedad: <code>"demoMode": true</code>, <code>"persistenceDurable": false</code>.</div>
+
+    <h2>El problema: la PokeAPI antigua no pedía otra imagen, pedía criterio</h2>
+    <p>La primera versión funcionaba, pero con deudas que se veían en cuanto la mirabas de cerca: Pollinations construido como una URL pública desde el cliente, sin clave oculta ni control de modelo; React 18 conviviendo con Next 16 y un <code>eslint</code> que ya no casaba con <code>next lint</code>; dependencias muertas (Radix, react-hook-form, axios, <code>@shadcn/ui</code>); dos carpetas de componentes duplicadas; un secreto JWT literal de reserva; descarga por <code>fetch</code> sujeto al CORS del tercero; cero persistencia y cero tests.</p>
+    <p>El encargo no era “cambiar el modelo de imagen”: era convertir una consulta en un producto con <strong>estética Pokémon TCG moderna</strong>, cuenta, colección, descarga fiable e IA en servidor. La regla de trabajo fue la misma que en mis otros proyectos: si no se puede verificar de extremo a extremo en un navegador real, no está hecho.</p>
+
+    <h2>Arquitectura: cuatro piezas con una sola dirección de dependencias</h2>
+    <div class="card">
+      <h3>01 · Dominio compartido — <code>lib/shared</code>, <code>prompt.ts</code>, <code>creature.ts</code>, <code>validation.ts</code></h3>
+      <p>Tipos y temas visuales de los 18 elementos, estilos y acabados; esquema Zod 4 compartido entre formulario y API; constructores de prompt en inglés con rasgos por tipo y entorno; generador determinista (<code>mulberry32</code>) de PS, categoría, habilidad, dos ataques, debilidad, retirada y flavor. Funciones puras, sin React ni Node, testeadas una a una.</p>
+    </div>
+    <div class="card">
+      <h3>02 · Proveedor de IA en servidor — <code>lib/server/image</code></h3>
+      <p>Interfaz <code>ImageProvider</code> con tres implementaciones: <strong>FLUX.2</strong> (Black Forest Labs: envío asíncrono, <code>polling_url</code>, descarga de la muestra antes de que caduque), <strong>Nano Banana</strong> (Gemini: <code>generateContent</code> con modalidades <code>IMAGE</code> y proporción mapeada) y <strong>demo</strong> (SVG procedural determinista). El selector prioriza FLUX.2 → Nano Banana → demo y admite <code>IMAGE_PROVIDER</code> explícito. Módulos <code>server-only</code>: las claves nunca entran al bundle del cliente.</p>
+    </div>
+    <div class="card">
+      <h3>03 · Carta TCG y export — <code>TcgCard.tsx</code>, <code>card-render.ts</code></h3>
+      <p>Un componente React con <code>container-type: inline-size</code> y unidades <code>cqw</code> que escala de miniatura a 420 px sin variantes. Cuatro acabados (Holo Clásica, Ilustración Rara, Arte Especial a sangre y Secreta Dorada), tilt 3D y brillo holo que sigue al puntero. El mismo lenguaje visual se reproduce en Canvas 2D para exportar la carta a PNG 1575×2200 px.</p>
+    </div>
+    <div class="card">
+      <h3>04 · Cuenta, persistencia y borde — <code>app/api</code>, <code>lib/server/store</code>, <code>auth.ts</code></h3>
+      <p>NextAuth con GitHub y JWT exponiendo <code>user.id</code>; interfaz <code>CreationStore</code> con implementación PostgreSQL (esquema idempotente <code>pf_creations</code>/<code>pf_likes</code>) y almacén de ficheros local; likes idempotentes; rate limit por IP y usuario; Zod en el borde, cabeceras de seguridad y CSP en la ruta de imágenes.</p>
+    </div>
+
+    <h2>Tres decisiones que sostienen el resto</h2>
+    <h3>1. El proveedor de IA es un detalle reemplazable</h3>
+    <p>La ruta <code>POST /api/generate</code> no sabe si dibuja FLUX.2, Gemini o un SVG. Valida, aplica rate limit, construye el prompt, genera la ficha y llama a la interfaz. Cambiar de modelo es cambiar una variable de entorno; <code>demo</code> es el mismo contrato sin clave. El prompt enriquecido se devuelve y la UI lo muestra en «Ver prompt enriquecido»: se puede auditar exactamente qué recibió el modelo, incluida la cláusula que sustituye marcas registradas y prohíbe texto, marcos y logos.</p>
+    <h3>2. Una carta, un componente, dos renderizadores</h3>
+    <p>La carta de la UI y el PNG exportado comparten proporciones (63:88), jerarquía y tokens de color, pero no tecnología: React con container queries para la pantalla, Canvas 2D para el archivo. Así el export no depende de <code>html2canvas</code> ni de capturas del DOM, funciona sin CORS (la ilustración se carga del mismo origen) y produce un PNG nítido de 1575×2200 px con marco, arte, textos con ajuste y elipsis, orbes de energía, estrellas de rareza, flavor y colofón. La ilustración se descarga por una ruta propia (<code>/api/creations/:id/image</code>) nunca desde la URL firmada del proveedor.</p>
+    <h3>3. Invitado primero, cuenta después</h3>
+    <p>Crear, ver, descargar y compartir no exigen iniciar sesión: al pulsar «Me gusta» como invitado aparece un aviso con la acción «Entrar con GitHub» que vuelve a la misma URL. Con sesión, el like viaja a <code>/api/creations/:id/like</code> y la colección se llena con pestañas «Me gusta» y «Mis creaciones». Cada carta tiene página pública <code>/c/[id]</code> con metadatos Open Graph y su propio botón de compartir.</p>
+
+    <figure>
+      <img src="/pokeforge/caso-estudio/modal.jpg" alt="Modal de detalle de PokéForge AI con la carta TCG de Pyrofel a la izquierda y su ficha, estadísticas y acciones de descarga a la derecha" width="1440" height="1000" loading="lazy" decoding="async" />
+      <figcaption>Detalle de una carta de ejemplo: ficha legible con PS, categoría, altura, peso, habilidad, ataques, debilidad y retirada, más allá de la microtipografía de la carta.</figcaption>
+    </figure>
+
+    <h2>Lo que dicen los números (y lo que no)</h2>
+    <p>Datos de la verificación local y del despliegue del 17 de diciembre de 2026. No hay estimaciones: cada fila se comprobó ejecutando el comando o abriendo la URL.</p>
+    <table>
+      <thead><tr><th scope="col">Métrica</th><th scope="col">Valor</th><th scope="col">Cómo se mide</th></tr></thead>
+      <tbody>
+        <tr><td>Tests unitarios</td><td><strong>37 / 37</strong> en 6 archivos</td><td>Vitest 5: prompt, criatura, validación, almacén de ficheros, proveedores (incluye FLUX.2 con <code>fetch</code> simulado) y rate limit</td></tr>
+        <tr><td>Calidad estática</td><td>TypeScript 0 errores · ESLint 0 avisos</td><td><code>tsc --noEmit</code> y <code>eslint .</code> con configuración plana de Next 16</td></tr>
+        <tr><td>Build de producción</td><td>Next.js 16.5.3 (Turbopack) · 11 rutas</td><td><code>npm run build</code>: portada estática, APIs y <code>/c/[id]</code> dinámicas</td></tr>
+        <tr><td>E2E en navegador real</td><td>Flujo completo, 0 errores de consola</td><td>Edge headless con Playwright: generar, toast de invitado, login local, like, colección, modal, descarga PNG y SVG, compartir, explorar y móvil 390 px sin overflow</td></tr>
+        <tr><td>Export de carta</td><td><strong>1575 × 2200 px</strong> PNG (3,1 MB)</td><td>Lienzo lógico 630×880 × 2,5; descarga real interceptada con el evento <code>download</code></td></tr>
+        <tr><td>Portfolio</td><td>Suite e2e + axe en verde</td><td>Playwright con canal Edge: contenido, posición, enlaces, imágenes y auditoría axe sin violaciones graves</td></tr>
+        <tr><td>Producción</td><td><code>/api/health</code> honesto</td><td><code>{"demoMode": true, "persistence": "file", "persistenceDurable": false}</code> mientras no se añadan claves y base de datos</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn"><strong>Las ilustraciones de ejemplo son arte de muestra estático.</strong> Las cuatro cartas de la portada (Pyrofel, Truenox, Verdrak y Aurelyn) usan imágenes estáticas servidas desde <code>/showcase</code>; las criaturas que se generan en producción pasan por el proveedor activo, que hoy es el SVG procedural <code>demo</code>. No son una promesa de la calidad de FLUX.2 o Nano Banana hasta que se configure una API key.</div>
+
+    <figure>
+      <img src="/pokeforge/caso-estudio/explore.jpg" alt="Galería Explorar de PokéForge AI con cuatro cartas de ejemplo: Holo Clásica, Ilustración Rara, Arte Especial y Secreta Dorada" width="1200" height="760" loading="lazy" decoding="async" />
+      <figcaption>Los cuatro acabados disponibles en la galería de ejemplos cuando todavía no hay creaciones públicas.</figcaption>
+    </figure>
+
+    <h2>Límites escritos en el propio producto</h2>
+    <ul>
+      <li><strong>Sin clave de IA no hay difusión:</strong> el proveedor <code>demo</code> es vectorial y determinista, no un modelo generativo. La interfaz lo etiqueta en la cabecera de la vista previa y en la ficha.</li>
+      <li><strong>Sin <code>DATABASE_URL</code> en Vercel no hay persistencia durable:</strong> las creaciones caen en <code>/tmp</code> de la instancia que atendió la petición. La vista previa y las descargas inmediatas funcionan (la respuesta incluye <code>imageDataUrl</code>), pero un «Me gusta» o un enlace <code>/c/[id]</code> pueden fallar si los atiende otra instancia. Por eso el README y la guía de despliegue piden PostgreSQL.</li>
+      <li><strong>El rate limit es por instancia:</strong> ventana fija en memoria (8 creaciones / 10 min / IP y 120 likes / min / usuario). Frena abuso básico, no ataques distribuidos; para límites globales habría que cambiarlo por Upstash o Redis.</li>
+      <li><strong>La generación real depende de la cuenta y la cuota</strong> de Black Forest Labs o Google AI Studio, y tiene un límite de 60 s por función en Vercel.</li>
+      <li><strong>Un solo idioma en la interfaz de la app</strong> (español); el portfolio y esta página están en español, con versión inglesa de la ficha del portfolio. El README y el informe tienen versión en inglés en el repositorio.</li>
+      <li><strong>Proyecto de fans sin afiliación</strong> con Nintendo, Creatures, GAME FREAK ni The Pokémon Company; las criaturas e ilustraciones son originales.</li>
+    </ul>
+
+    <h2>Cómo se prueba y cómo se despliega</h2>
+    <p>En local no hace falta ninguna clave: <code>npm install && npm run dev</code> arranca en modo demo; <code>npm test</code>, <code>npm run lint</code>, <code>npm run typecheck</code> y <code>npm run build</code> son las cuatro puertas de calidad. Para probar «Me gusta» sin OAuth existe <code>DEV_AUTH=1</code>, que solo registra un proveedor de credenciales de desarrollo cuando <code>NODE_ENV !== "production"</code>.</p>
+    <p>En Vercel el repo despliega por push a <code>main</code>. La autenticación GitHub ya estaba configurada; para IA real se añade <code>BFL_API_KEY</code> o <code>GEMINI_API_KEY</code>, y para persistencia <code>DATABASE_URL</code>. El esquema de PostgreSQL se crea solo en el primer uso y <code>/api/health</code> confirma qué proveedor y almacén están activos sin filtrar secretos. La guía paso a paso está en <a href="https://github.com/Nol3/PokeApi_Globant/blob/main/docs/GUIA-DESPLIEGUE-VERCEL.md" target="_blank" rel="noopener noreferrer">docs/GUIA-DESPLIEGUE-VERCEL.md</a>.</p>
+
+    <pre><code>POST /api/generate
+  ├─ Zod + rate limit + sesión opcional
+  ├─ buildCreaturePrompt()· inglés, sin marcas registradas, sin texto ni logos
+  ├─ generateCreature()···· PS, habilidad, 2 ataques, debilidad, flavor (determinista)
+  └─ getImageProvider()
+        ├─ flux2······· BFL_API_KEY → /v1/flux-2-pro → polling → descarga
+        ├─ nano-banana· GEMINI_API_KEY → gemini-3-pro-image → inlineData
+        └─ demo········ sin clave → SVG procedural en servidor</code></pre>
+
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿PokéForge usa imágenes de Pokémon reales?</summary>
+      <p>No. Todas las criaturas son originales: el prompt sustituye menciones de personajes con marca registrada y pide un diseño original. Es un proyecto de fans sin afiliación con Nintendo, Creatures, GAME FREAK ni The Pokémon Company.</p>
+    </details>
+    <details>
+      <summary>¿Qué modelo de IA usa el generador?</summary>
+      <p>Un adaptador en servidor con tres implementaciones intercambiables: FLUX.2 de Black Forest Labs si hay <code>BFL_API_KEY</code>, Nano Banana de Gemini si hay <code>GEMINI_API_KEY</code> o <code>GOOGLE_API_KEY</code>, y un proveedor demo de SVG procedural si no hay ninguna clave.</p>
+    </details>
+    <details>
+      <summary>¿Necesito una cuenta para crear o descargar una carta?</summary>
+      <p>No. Como invitado puedes crear criaturas, descargar la carta en PNG y la ilustración original, y abrir enlaces públicos. La cuenta de GitHub solo es necesaria para guardar «Me gusta» y ver tu colección; al pulsar el corazón sin sesión aparece un aviso con la opción de entrar.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se genera el PNG de 1575×2200 de la carta?</summary>
+      <p>Un renderizador propio en Canvas 2D dibuja la carta con la misma jerarquía visual que el componente React (marco, ilustración, textos, orbes y rareza) sobre un lienzo lógico de 630×880 escalado 2,5 veces. La ilustración se carga desde el mismo origen, así que no hay problemas de CORS ni dependencias como <code>html2canvas</code>.</p>
+    </details>
+    <details>
+      <summary>¿Dónde se guardan las creaciones y los Me gusta?</summary>
+      <p>Si <code>DATABASE_URL</code> está configurada, en PostgreSQL (tablas <code>pf_creations</code> y <code>pf_likes</code> creadas de forma idempotente). Si no, en un almacén de ficheros local; en Vercel ese directorio cae en <code>/tmp</code>, es efímero y por instancia, algo que el endpoint <code>/api/health</code> indica con <code>persistenceDurable: false</code>.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto tarda y cuánto cuesta una generación?</summary>
+      <p>El proveedor demo responde en milisegundos y no tiene coste. Con FLUX.2 o Nano Banana la latencia depende del proveedor (segundos, con límite de 60 s en la función) y el coste lo marca la cuenta de la API key configurada. La generación está limitada a 8 creaciones por IP cada 10 minutos por defecto.</p>
+    </details>
+
+    <h2>Probar y seguir leyendo</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://poke-api-9egb.vercel.app/" target="_blank" rel="noopener noreferrer">Probar PokéForge ↗</a>
+      <a class="btn" href="https://github.com/Nol3/PokeApi_Globant" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
+      <a class="btn" href="https://nol3.vercel.app/#pokeforge">Volver a la ficha del portfolio</a>
+      <a class="btn amber" href="https://nol3.vercel.app/transpoker/caso-estudio/">Otro caso: TransPoker</a>
+    </div>
+    <p>Si te interesa cómo se lleva una idea creativa hasta producción con pruebas y límites explícitos, esta página y el <a href="https://nol3.vercel.app/f1-steward/caso-estudio/">caso de estudio de F1-Steward</a> usan la misma regla: cada afirmación tiene un enlace o un comando que la respalda.</p>
+
+    <footer>
+      Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://poke-api-9egb.vercel.app/" target="_blank" rel="noopener noreferrer">poke-api-9egb.vercel.app</a> · <a href="https://github.com/Nol3/PokeApi_Globant" target="_blank" rel="noopener noreferrer">código abierto</a> · Proyecto de fans sin afiliación con Nintendo, Creatures, GAME FREAK ni The Pokémon Company.
+    </footer>
+  </main>
+</body>
+</html>

@@ -49,6 +49,7 @@ test.describe('Portfolio Nol3 — home', () => {
     await expect(pf.locator('a[href="https://poke-api-9egb.vercel.app/"]').first()).toBeVisible();
     await expect(pf.locator('a[href="https://github.com/Nol3/PokeApi_Globant"]').first()).toBeVisible();
     await expect(pf.locator('img[src="/projects/pokeforge-card.png"]')).toBeVisible();
+    await expect(pf.locator('a[href="/pokeforge/caso-estudio/"]').first()).toBeVisible();
 
     const afterExisting = await page.locator('#projects').evaluate((section) => {
       const cards = section.querySelector('.space-y-8');
