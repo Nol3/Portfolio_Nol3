@@ -25,10 +25,10 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 
 | Elemento | Valor |
 |---|---|
-| Commits recientes | `e993665` fuera tarjetas antiguas + spotlight TripRecommendator · `a135d84` Proyectos primero, copy compacto, rail Piscina 42 y caso Trip · `7a6f043` gap uniforme entre proyectos, 02–05 más visuales y fuera el Terminal · tanda actual: overflow móvil 0 px + API y ruta en mapa en el caso Trip |
+| Commits recientes | `e993665` fuera tarjetas antiguas + spotlight TripRecommendator · `a135d84` Proyectos primero, copy compacto, rail Piscina 42 y caso Trip · `7a6f043` gap uniforme entre proyectos, 02–05 más visuales y fuera el Terminal · `802a318` overflow móvil 0 px + API y ruta en mapa en el caso Trip · tanda actual: 3.ª figura (PDF) del caso Escáner, spec e2e del Escáner y axe 10/10 |
 | Build / lint | `npm run build` OK · `npm run lint` «No issues found» |
-| E2E (Playwright) | **19/19 en verde** en local en 6 specs (`portfolio`, `f1-steward`, `transpoker`, `pokeforge`, `piscina`, `trip-recommendator`) · CI verde |
-| axe-core | **9/9 páginas** sin violaciones serias/críticas (home, landings/casos F1, TransPoker, PokéForge, Escáner y TripRecommendator, portal Piscina y su caso) |
+| E2E (Playwright) | **21/21 en verde** en local en 7 specs (`portfolio`, `f1-steward`, `transpoker`, `pokeforge`, `piscina`, `trip-recommendator`, `escaner-vulnerabilidades`) · CI verde |
+| axe-core | **10/10 páginas** sin violaciones serias/críticas (home, landings/casos F1, TransPoker, PokéForge, Escáner y TripRecommendator, portal Piscina y su caso, demo) |
 | Lighthouse (en vivo, 17-dic) | home **94 / 100 / 100 / 100** · landing **98 / 100 / 100 / 100** · caso F1 **99 / 100 / 100 / 100** · caso TransPoker **99 / 100 / 100 / 100** · demo **98 / 100 / 100 / 100** (perf / a11y / best-practices / SEO) |
 | Sitemap | **10 URLs**: `/`, `/f1-steward/`, `/f1-steward/caso-estudio/`, `/demos/f1-steward/`, `/transpoker/caso-estudio/`, `/pokeforge/caso-estudio/`, `/escaner-de-vulnerabilidades/caso-estudio/`, `/trip-recommendator/caso-estudio/`, `/piscina-ciberseguridad-42/`, `/piscina-ciberseguridad-42/caso-estudio/` |
 | Search Console | Propiedad verificada con archivo; sitemap enviado (5 URLs tras añadir TransPoker); `/` **indexada**; landing, demo, caso F1 y caso TransPoker pendientes; cupo diario agotado el 17-dic; informe en `docs/informe_indexacion_cwv.md` |
@@ -47,7 +47,7 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 | Demo estática | `public/demos/f1-steward/` (build de `F1_steward/frontend` con `VITE_DEMO_MODE=1`; no editar a mano: reconstruir y copiar) |
 | SEO / archivos raíz | `index.html`, `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt`, `public/site.webmanifest`, `public/og-image.png`, `public/CV_Alejandro_Cardenas_{ES,EN}.pdf` |
 | Verificación Google | `public/googlec341ecc98db2c4a8.html` (contenido: `google-site-verification: googlec341ecc98db2c4a8.html`) — **no borrar** |
-| E2E | `playwright.config.ts`, `e2e/{portfolio,f1-steward,transpoker,pokeforge,piscina,trip-recommendator,accessibility}.spec.ts` |
+| E2E | `playwright.config.ts`, `e2e/{portfolio,f1-steward,transpoker,pokeforge,piscina,trip-recommendator,escaner-vulnerabilidades,accessibility}.spec.ts` |
 | Accesibilidad | `e2e/accessibility.spec.ts` (`@axe-core/playwright`, WCAG 2 A/AA + 2.1 A/AA) |
 | Lighthouse | `scripts/audit-lighthouse.mjs` (`AUDIT_BASE_URL` o URLs por argumento; umbrales perf ≥70, resto ≥90) |
 | Config | `package.json` scripts `dev/build/typecheck/lint/preview/test:e2e/audit:axe/audit:lighthouse/audit`; `vite.config.ts`; `.gitignore` ignora `reports/`, `test-results/`, `playwright-report/`, `*.tsbuildinfo` |
@@ -383,5 +383,15 @@ Runbook (cuando pase la cuota de 24 h):
   `https://trip-recommendator-two.vercel.app` el 17-dic-2026 (ojo: `trip-recommender-two` es el proyecto
   antiguo AddAStop; la demo válida es `trip-recommendat**o**r`).
 - **Verificación**: `npm run typecheck` OK · `npm run lint` sin avisos · `npm run build` OK ·
-  `npm run check:bundle` OK (JS 129,2 KiB < 140) · `npm run test:e2e` **19/19** · `npm run audit:axe`
-  **9/9** · en vivo tras push: overflow 0 px y numeración 01–07 sin `#terminal`.
+  `npm run check:bundle` OK (JS 129,2 KiB < 140) · `npm run test:e2e` **21/21** · `npm run audit:axe`
+  **10/10** · en vivo tras push: overflow 0 px y numeración 01–07 sin `#terminal`.
+- **Caso Escáner (tanda actual)**: las dos capturas del spotlight ya estaban en el caso desde `4565850`
+  (dashboard y detalle del escaneo). Se añade una **tercera figura** con la página 2 real del PDF
+  (`public/projects/vuln_scanner_report.webp`, 1241×1584, 102 KB, recorte hasta «Top findings by
+  priority» para excluir el pie solapado que genera hoy el PDF del escáner). El PDF se obtuvo del
+  stack local en Docker (`/api/v1/reports/6/pdf`, 5 páginas) y se renderizó con `pdftoppm` a 150 dpi.
+  Se corrige además el overflow móvil **preexistente** de las tablas del caso de estudio
+  (`@media (max-width:700px) { table { display:block; overflow-x:auto } }`; en escritorio quedan a
+  ancho completo) → a 390 px `scrollWidth == clientWidth`. Nuevo `e2e/escaner-vulnerabilidades.spec.ts`
+  (spotlight + caso con 3 figuras + sin overflow a 390) añadido a `package.json` (`test:e2e`), y el caso
+  del Escáner entra por fin en `e2e/accessibility.spec.ts` (axe 10/10).

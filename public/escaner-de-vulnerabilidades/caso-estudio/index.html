@@ -105,6 +105,7 @@
     table { width:100%; border-collapse:collapse; margin:16px 0 22px; font-size:14px; }
     th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
     th { font:600 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform:uppercase; letter-spacing:.12em; color:#94a3b8; background:rgba(255,255,255,.025); }
+    @media (max-width:700px) { table { display:block; max-width:100%; overflow-x:auto; } }
     .callout { border:1px solid rgba(251,191,36,.28); background:rgba(251,191,36,.06); border-radius:14px; padding:16px 18px; margin:20px 0; }
     .callout strong { color:#fde68a; }
     .callout p:last-child { margin-bottom:0; }
@@ -154,6 +155,11 @@
     <figure>
       <img src="/projects/vuln_scanner_scan.png" alt="Detalle de un escaneo real: nginx 1.24.0 detectado, 10 CVEs priorizados con CVSS, EPSS, CISA KEV y confianza del match, y desglose del score" width="1440" height="1100" loading="lazy">
       <figcaption>Escaneo real en Docker (nginx 1.24.0 en el laboratorio): matching CPE exacto, diez CVEs priorizados y el desglose numérico de cada score.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="/projects/vuln_scanner_report.webp" alt="Página 2 del informe PDF de un escaneo: Executive Summary con Overall Risk HIGH, 10 coincidencias CVE en 1 puerto abierto del objetivo 172.31.0.8, caja Scope &amp; method con el alcance autorizado (172.31.0.0/16) y tabla Top findings by priority con cinco CVE encabezados por CVE-2016-4450 con prioridad 46/100" width="1241" height="1584" loading="lazy" decoding="async">
+      <figcaption>Informe PDF real (página 2 de 5, recorte hasta la tabla «Top findings by priority»): riesgo global HIGH, alcance y método con lo que queda fuera del escaneo, y los cinco CVE con mayor prioridad con CVSS · EPSS · KEV · confianza del match.</figcaption>
     </figure>
 
     <section>
