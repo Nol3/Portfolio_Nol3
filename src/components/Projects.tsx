@@ -659,7 +659,7 @@ const PokeforgeSpotlight = () => {
   );
 };
 
-/** Spotlight de la Piscina de Ciberseguridad 42: monorepo de 8 módulos + anexo y portal estático. */
+/** Spotlight de la Piscina de Ciberseguridad 42: monorepo de 8 módulos y portal estático. */
 const PiscinaSpotlight = () => {
   const { t } = useLang();
   const p = t.projects.piscina;

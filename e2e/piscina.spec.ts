@@ -7,11 +7,11 @@ test.describe('Piscina de Ciberseguridad 42 — portal y caso de estudio', () =>
     await page.goto('/piscina-ciberseguridad-42/');
     await expect(page).toHaveTitle(/Piscina de Ciberseguridad 42/);
     await expect(page.locator('h1')).toContainText('Piscina de');
-    await expect(page.locator('.card')).toHaveCount(9);
-    await expect(page.locator('#result-count')).toContainText('Mostrando 9 de 9 proyectos');
+    await expect(page.locator('.card')).toHaveCount(8);
+    await expect(page.locator('#result-count')).toContainText('Mostrando 8 de 8 proyectos');
 
     await page.locator('.filter', { hasText: /^Redes$/ }).click();
-    await expect(page.locator('#result-count')).toContainText('Mostrando 2 de 9 proyectos');
+    await expect(page.locator('#result-count')).toContainText('Mostrando 2 de 8 proyectos');
     await expect(page.locator('.card:not([hidden]) .card-title')).toHaveText(['ft_onion', 'Inquisitor']);
 
     await page.locator('.filter', { hasText: /^Todos$/ }).click();

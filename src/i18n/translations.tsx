@@ -311,15 +311,15 @@ export const translations = {
       },
       piscina: {
         badge: 'Proyecto · Piscina de Ciberseguridad 42',
-        status: ['En vivo', 'Open source · MIT', '9 proyectos'],
+        status: ['En vivo', 'Open source · MIT', '8 proyectos'],
         title: 'Piscina de Ciberseguridad 42',
         subtitle: 'Ocho módulos de la piscina de ciberseguridad de 42 explicados desde el código: del crawler a la inyección SQL',
         description:
-          'Monorepo público con los 8 módulos de la Piscine Pedago de Ciberseguridad de 42 más un anexo de investigación: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine. Cada proyecto trae su README con ficha uniforme, documentación de estudio y defensa, tests y laboratorio Docker; un portal estático permite filtrar por área, abrir fichas y leer el caso de estudio.',
+          'Monorepo público con los 8 módulos de la Piscine Pedago de Ciberseguridad de 42: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine. Cada proyecto trae su README con ficha uniforme, documentación de estudio y defensa, tests y laboratorio Docker; un portal estático permite filtrar por área, abrir fichas y leer el caso de estudio.',
         points: [
           {
             title: 'Una ficha por proyecto',
-            desc: 'Los nueve README abren con el mismo bloque (qué hace, stack, puntos de interés, verificación) y cierran con Aprendizajes clave, notas de ética y un docs/04_APRENDIZAJE.md como punto final.',
+            desc: 'Los ocho README abren con el mismo bloque (qué hace, stack, puntos de interés, verificación) y cierran con Aprendizajes clave, notas de ética y un docs/04_APRENDIZAJE.md como punto final.',
           },
           {
             title: 'Un monorepo con QA real',
@@ -330,11 +330,11 @@ export const translations = {
             desc: '26 tests de Arachnida, 80 de ft_otp, 9/9 de ft_onion, 16/16 de Reverse me, 24 de Stockholm, 27 de Iron Dome, 22 de Inquisitor y 26 de Vaccine, con los labs Docker verificados en local y la CI en verde.',
           },
         ],
-        mediaLabel: 'Portal: portada con el catálogo filtrable de los 9 proyectos',
-        mediaAlt: 'Portada del portal de la Piscina de Ciberseguridad 42 con el titular, las cifras (8 módulos, 9 proyectos, 230 comprobaciones) y las primeras tarjetas de proyectos',
+        mediaLabel: 'Portal: portada con el catálogo filtrable de los 8 proyectos',
+        mediaAlt: 'Portada del portal de la Piscina de Ciberseguridad 42 con el titular, las cifras (8 módulos, 8 proyectos, 230 comprobaciones) y las primeras tarjetas de proyectos',
         highlights: ['8 módulos', '230 checks', '0 dependencias', 'CI + axe'],
         bullets: [
-          { value: '8', label: 'módulos de la piscine + 1 anexo de investigación' },
+          { value: '8', label: 'módulos de la piscine en orden bloqueante' },
           { value: '230', label: 'comprobaciones verificadas en suites y laboratorios' },
           { value: '0', label: 'dependencias externas en los módulos Python' },
           { value: '100%', label: 'suites en verde · axe sin violaciones' },
@@ -516,7 +516,7 @@ export const translations = {
         {
           label: 'Proyecto abierto',
           title: 'Piscina de Ciberseguridad 42 — 8 módulos y un portal',
-          desc: 'Monorepo MIT con los 8 módulos de la piscine de ciberseguridad de 42 y un anexo: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine. 230 comprobaciones verificadas, READMEs con ficha uniforme, laboratorios Docker, CI en verde y portal estático con catálogo filtrable y caso de estudio.',
+          desc: 'Monorepo MIT con los 8 módulos de la piscine de ciberseguridad de 42: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine. 230 comprobaciones verificadas, READMEs con ficha uniforme, laboratorios Docker, CI en verde y portal estático con catálogo filtrable y caso de estudio.',
           link: 'https://nol3.vercel.app/piscina-ciberseguridad-42/',
           linkLabel: 'Abrir el portal',
         },
@@ -892,15 +892,15 @@ export const translations = {
       },
       piscina: {
         badge: 'Project · 42 Cybersecurity Piscine',
-        status: ['Live', 'Open source · MIT', '9 projects'],
+        status: ['Live', 'Open source · MIT', '8 projects'],
         title: '42 Cybersecurity Piscine',
         subtitle: 'Eight modules of the 42 cybersecurity piscine explained from the code: from crawler to SQL injection',
         description:
-          'Public monorepo with the 8 modules of the 42 Cybersecurity Piscine plus a research annex: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor and Vaccine. Every project ships its README with a uniform data sheet, study and defence docs, tests and a Docker lab; a static portal lets you filter by area, open detail sheets and read the case study.',
+          'Public monorepo with the 8 modules of the 42 Cybersecurity Piscine: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor and Vaccine. Every project ships its README with a uniform data sheet, study and defence docs, tests and a Docker lab; a static portal lets you filter by area, open detail sheets and read the case study.',
         points: [
           {
             title: 'One data sheet per project',
-            desc: 'All nine READMEs open with the same block (what it does, stack, points of interest, verification) and close with Key learnings, ethics notes and a docs/04_APRENDIZAJE.md as the final step.',
+            desc: 'All eight READMEs open with the same block (what it does, stack, points of interest, verification) and close with Key learnings, ethics notes and a docs/04_APRENDIZAJE.md as the final step.',
           },
           {
             title: 'A monorepo with real QA',
@@ -911,11 +911,11 @@ export const translations = {
             desc: '26 Arachnida tests, 80 ft_otp, 9/9 ft_onion, 16/16 Reverse me, 24 Stockholm, 27 Iron Dome, 22 Inquisitor and 26 Vaccine, with the Docker labs verified locally and CI green.',
           },
         ],
-        mediaLabel: 'Portal: home with the filterable catalogue of the 9 projects',
-        mediaAlt: '42 Cybersecurity Piscine portal home with its headline, figures (8 modules, 9 projects, 230 checks) and the first project cards',
+        mediaLabel: 'Portal: home with the filterable catalogue of the 8 projects',
+        mediaAlt: '42 Cybersecurity Piscine portal home with its headline, figures (8 modules, 8 projects, 230 checks) and the first project cards',
         highlights: ['8 modules', '230 checks', '0 dependencies', 'CI + axe'],
         bullets: [
-          { value: '8', label: 'piscine modules + 1 research annex' },
+          { value: '8', label: 'piscine modules in blocking order' },
           { value: '230', label: 'verified checks across suites and labs' },
           { value: '0', label: 'external dependencies in the Python modules' },
           { value: '100%', label: 'suites green · axe with zero violations' },
@@ -1097,7 +1097,7 @@ export const translations = {
         {
           label: 'Open-source project',
           title: '42 Cybersecurity Piscine — 8 modules and a portal',
-          desc: 'MIT monorepo with the 8 modules of the 42 cybersecurity piscine plus a research annex: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor and Vaccine. 230 verified checks, uniform README data sheets, Docker labs, CI green and a static portal with a filterable catalogue and case study.',
+          desc: 'MIT monorepo with the 8 modules of the 42 cybersecurity piscine: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor and Vaccine. 230 verified checks, uniform README data sheets, Docker labs, CI green and a static portal with a filterable catalogue and case study.',
           link: 'https://nol3.vercel.app/piscina-ciberseguridad-42/',
           linkLabel: 'Open the portal',
         },

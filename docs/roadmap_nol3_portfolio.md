@@ -340,3 +340,8 @@ Runbook (cuando pase la cuota de 24 h):
   o falta sesión, dejará el aviso. El test `scripts/test_sync_portal.py` (4 tests) ya corre en el job QA
   del monorepo (commit `545a388`, run `50096185926` en verde). Versión EN del post de LinkedIn:
   `post-principal-en.txt` (2167 car.) + `post-linkedin-en.md`.
+- **Catálogo a 8 proyectos (17-dic, tarde)**: se retiró la ficha anexa de la Piscina del portal, del repo
+  público y de las releases; quedan **8 módulos / 8 proyectos / 230 comprobaciones**. Regenerados
+  `projects.js`, `og.png`, captura del portal, imagen de la tarjeta del portfolio y las tarjetas 1:1 ES/EN;
+  copy ES/EN del spotlight, Evidencia y `llms.txt` sin el anexo; E2E actualizado a 8 tarjetas.
+
