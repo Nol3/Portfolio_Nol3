@@ -12,7 +12,9 @@
     "test:e2e": "npm run build && playwright test e2e/portfolio.spec.ts e2e/f1-steward.spec.ts",
     "audit:axe": "npm run build && playwright test e2e/accessibility.spec.ts",
     "audit:lighthouse": "node scripts/audit-lighthouse.mjs",
-    "audit": "npm run test:e2e && npm run audit:axe && npm run audit:lighthouse"
+    "audit": "npm run test:e2e && npm run audit:axe && npm run audit:bundle && npm run audit:lighthouse",
+    "check:bundle": "node scripts/check-bundle-size.mjs",
+    "audit:bundle": "npm run build && npm run check:bundle"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

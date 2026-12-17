@@ -31,11 +31,13 @@ npm run lint
 
 ```bash
 npm run test:e2e          # Playwright: home, navegación/idioma, landing, demo + triaje FastF1
-npm run audit:axe         # axe-core (WCAG 2 A/AA + 2.1 A/AA) sobre home, landing y demo
-npm run audit:lighthouse   # Lighthouse (performance, accessibility, best-practices, SEO)
-npm run audit             # todo lo anterior
+npm run audit:axe         # axe-core (WCAG 2 A/AA + 2.1 A/AA) sobre home, landing, caso de estudio y demo
+npm run audit:bundle      # build + presupuesto de tamaño gzip de home y demo
+npm run audit:lighthouse  # Lighthouse (performance, accessibility, best-practices, SEO)
+npm run audit             # E2E + axe + bundle + Lighthouse
 ```
 
-Los informes locales quedan en `reports/axe/` y `reports/lighthouse/` (ignorados por git). El
+Los informes locales quedan en `reports/axe/` y `reports/lighthouse/` (ignorados por git). GitHub Actions
+(`.github/workflows/ci.yml`) ejecuta en cada push/PR: `lint`, `build`, presupuesto de bundles, E2E y axe. El
 detalle de lo comprobado y lo pendiente está en
 [`docs/roadmap_nol3_portfolio.md`](docs/roadmap_nol3_portfolio.md).

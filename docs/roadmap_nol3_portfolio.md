@@ -168,15 +168,17 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
   (perf ≥70, resto ≥90) con 93/99/98/85 en performance y 100 en el resto.
 - [x] **P1-04 Scripts npm** de test/auditoría y `.gitignore` para `reports/`, `test-results/`,
   `playwright-report/`.
-- [~] **P1-05 Presupuesto de rendimiento**: demo con bundle JS ~442 KB (gzip ~109 KB) y home ~407 KB
-  (gzip 125 KB); vigilar al añadir features (code splitting de paneles, lazy de imágenes/vídeos).
-  Aceptación: no superar claramente los actuales sin justificar; revisar `dist/assets/*.js`.
+- [x] **P1-05 Presupuesto de rendimiento**: `scripts/check-bundle-size.mjs` mide gzip real y aplica
+  presupuestos: home JS ≤ 140 KiB / CSS ≤ 12 KiB (medido 123,4 / 8,2 KiB); demo JS ≤ 120 KiB /
+  CSS ≤ 10 KiB (medido 106,7 / 6,5 KiB). Scripts `npm run check:bundle` y `npm run audit:bundle`;
+  integrado en CI. Si se supera, falla con el bundle y la cifra.
 - [ ] **P1-06 Core Web Vitals**: cuando Search Console tenga datos (3–7 días), revisar
   Experiencia/Core Web Vitals y corregir LCP/CLS/INP si aparecen URLs «necesita mejora».
-- [ ] **P1-07 E2E/auditorías en CI del portfolio**: hoy se ejecutan en local; no hay workflow en
-  `.github/workflows/` para `npm run lint && npm run build && npm run test:e2e && npm run audit:axe`.
-  Aceptación: workflow en PR/push a `main` en verde (instalar dependencias y navegador/msedge;
-  `audit:lighthouse` puede quedar fuera de CI por red/Vercel).
+- [x] **P1-07 E2E/auditorías en CI del portfolio**: workflow `.github/workflows/ci.yml` en cada
+  push/PR a `main`: `npm ci`, Playwright Chromium (`--with-deps`), `npm run lint`, `npm run build`,
+  `npm run check:bundle`, `npm run test:e2e` y `npm run audit:axe` (Lighthouse queda fuera de CI
+  porque depende de la URL desplegada). En Windows local se sigue usando Edge; en Linux CI usa el
+  Chromium instalado por Playwright (`playwright.config.ts` ya no fija canal en Linux).
 - [ ] **P1-08 Imágenes/vídeos**: `loading="lazy"` donde aplique, posters optimizados y sin
   recursos pesados en la home; comprobar con Lighthouse si la home baja de 90.
 
