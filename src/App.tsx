@@ -12,6 +12,7 @@ import Skills from './components/Skills';
 import Evidence from './components/Evidence';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CyberRail from './components/CyberRail';
 
 function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -51,10 +52,10 @@ function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Projects />
         <About />
         <Approach />
         <Experience />
-        <Projects />
         <Skills />
         <Terminal />
         <Evidence />
@@ -62,6 +63,7 @@ function App() {
       </main>
       <Footer />
       <BackToTop />
+      <CyberRail />
     </div>
   );
 }

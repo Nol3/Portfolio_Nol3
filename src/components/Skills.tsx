@@ -68,7 +68,7 @@ const Skills = () => {
   const { t } = useLang();
 
   return (
-    <section id="skills" className="py-24 bg-deep relative">
+    <section id="skills" className="py-24 bg-surface relative">
       <div className="section-divider" />
 
       <div className="container mx-auto px-6 max-w-6xl">

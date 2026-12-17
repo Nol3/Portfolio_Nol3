@@ -12,7 +12,7 @@ export const translations = {
     },
     hero: {
       hello: 'Hola, soy',
-      positioning: 'Ingeniero de Software × Ciberseguridad, Redes y DevOps · IA aplicada',
+      positioning: 'Ingeniero de software · Ciberseguridad, redes e IA aplicada',
       roles: [
         'raw sockets en C',
         'agentes LLM con LangGraph',
@@ -24,42 +24,22 @@ export const translations = {
       featured: {
         eyebrow: 'Proyecto principal',
         name: 'F1 Steward',
-        line: 'RAG sobre los reglamentos de la FIA con citas verificables, agente de telemetría con HITL y steward forense que firma expedientes.',
+        line: 'RAG sobre los reglamentos FIA, agente de telemetría con HITL y steward forense que firma expedientes.',
         cta: 'Abrir workbench',
       },
-      bio: (
-        <>
-          Construyo, despliego y aseguro sistemas que tienen que aguantar
-          producción: de <span className="text-white font-medium">sockets crudos
-          y drivers de kernel</span> a{' '}
-          <span className="text-white font-medium">microservicios contenerizados</span>.
-          Graduado del Common Core de{' '}
-          <span className="text-white font-medium">42 Málaga</span> y Máster en
-          Ciberseguridad (Deusto).
-        </>
-      ),
+      bio: 'Sistemas, redes y seguridad: de los sockets crudos en C al informe firmado. 42 Málaga (Common Core 100%) y Máster en Ciberseguridad y Pentesting (Deusto).',
       available: 'Disponible para trabajar',
       viewProjects: 'Ver proyectos',
-      contact: 'Contacto',
+      piscinaCta: 'Piscina de Ciberseguridad 42',
       scroll: 'scroll',
       location: 'Málaga, España',
       photoAlt: 'Alejandro Cárdenas — Ingeniero de Software',
-      techBadges: ['C / C++', 'Python', 'TypeScript', 'React', 'FastAPI', 'Docker'],
     },
     about: {
-      section: '01 — Sobre mí',
-      title: '¿Quién soy?',
-      p1: (
-        <>
-          Ingeniero de software con base académica en redes, concurrencia y
-          sistemas: Common Core completado al 100% en{' '}
-          <strong className="text-white font-semibold">42 Málaga</strong>{' '}
-          (Fundación Telefónica) y Máster en Ciberseguridad y Pentesting por la
-          Universidad de Deusto.
-        </>
-      ),
-      p2: 'Entiendo lo que ocurre debajo del framework y de la red: desde raw sockets en C y drivers de kernel en Python hasta arquitecturas multi-contenedor bajo criterios OWASP Top 10. Cierro el ciclo entero — motor → API → interfaz → informe — y entrego herramientas que puede instalar alguien que no es programador.',
-      p3: 'Experiencia profesional en administración de redes y soporte avanzado (Zelenza, L1/L1.5): incidencias ITIL bajo SLA, diagnóstico remoto vía SSH y hardening de equipamiento con una reducción del downtime del ~20%.',
+      section: '02 — Sobre mí',
+      title: 'Quién soy',
+      p1: 'Ingeniero de software con base en sistemas, redes y concurrencia: Common Core de 42 Málaga al 100% (nivel 11.2/21, 25 proyectos validados) y Máster en Ciberseguridad y Pentesting por la Universidad de Deusto.',
+      p2: 'Mis proyectos actuales van en tres direcciones: IA aplicada con citas verificables (F1 Steward), seguridad de red con prioridad explicable (Escáner de Vulnerabilidades) y tráfico a nivel de kernel (limitador de ancho de banda con WinDivert). Del motor a la interfaz y al informe, con tests y CI en verde.',
       profile42: 'Perfil 42 Málaga (alcarden)',
       stackLabel: 'Stack principal',
       stack: ['C / C++', 'Python', 'TypeScript', 'React', 'Angular', 'FastAPI', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'Linux', 'Git'],
@@ -91,37 +71,37 @@ export const translations = {
       ],
     },
     approach: {
-      section: '02 — Cómo trabajo',
-      title: 'Mi método, sin adjetivos',
+      section: '03 — Cómo trabajo',
+      title: 'Método: reproducir, medir, documentar',
       subtitle:
-        'No listo tecnologías que no pueda enseñar. Todos los proyectos de esta página tienen código público y enlazado, escritos para que puedas abrirlos y juzgarlos tú mismo.',
+        'Reproduzco antes de tocar, verifico antes de afirmar y escribo lo que no cubre.',
       steps: [
         {
           n: '01',
-          title: 'Entender',
-          desc: 'Leo el repositorio y el sistema antes de tocar nada. Diagnostico con trazas y logs antes que parchear a ciegas.',
+          title: 'Reproducir',
+          desc: 'Reproduzco el fallo con logs y trazas antes de tocar nada.',
         },
         {
           n: '02',
-          title: 'Construir',
-          desc: 'Escribo el código ejecutándolo y rompiéndolo hasta verificar que hace exactamente lo que digo que hace.',
+          title: 'Acotar',
+          desc: 'Fijo alcance, límites y política de seguridad; si algo queda fuera, se dice.',
         },
         {
           n: '03',
-          title: 'Probar',
-          desc: 'Lo reproduzco en local y lo cubro con tests: pytest, Playwright (E2E), TDD y >80% de cobertura donde aplica.',
+          title: 'Construir y medir',
+          desc: 'Camino mínimo, tests (pytest, Playwright, TDD) y cobertura verificada en CI.',
         },
         {
           n: '04',
           title: 'Documentar',
-          desc: 'Informes técnicos, READMEs y post-mortems escritos para quien venga detrás — incluido tú, si me contratáis.',
+          desc: 'README, caso de estudio e informe con límites explícitos y evidencia enlazada.',
         },
       ],
       quote:
         'Prefiero enseñarte el criterio con un caso real que describirlo con adjetivos.',
     },
     experience: {
-      section: '03 — Experiencia',
+      section: '04 — Experiencia',
       title: 'Dónde he operado',
       role: 'Administrador de Redes y Soporte Técnico (L1 / L1.5)',
       company: 'Zelenza',
@@ -130,30 +110,26 @@ export const translations = {
       bullets: [
         {
           title: 'Diagnóstico y operación remota',
-          desc: 'Resolución autónoma de incidentes críticos de conectividad y sistemas mediante acceso remoto seguro vía SSH y análisis metódico de trazas y logs de red.',
+          desc: 'Incidencias críticas de conectividad y sistemas resueltas por SSH con análisis de trazas y logs de red.',
         },
         {
-          title: 'Hardening y optimización de equipamiento',
-          desc: 'Revisión, depuración y actualización de plantillas de configuración de equipamiento de red distribuido, reduciendo el tiempo de inactividad (downtime) en un ~20%.',
+          title: 'Hardening de equipamiento',
+          desc: 'Depuración y actualización de plantillas de configuración en red distribuida; ~20% menos downtime.',
         },
         {
-          title: 'Gestión de incidencias ITIL',
-          desc: 'Clasificación, priorización y tramitación de tickets enterprise con cumplimiento de SLAs, informes post-mortem estructurados y comunicación directa con clientes.',
-        },
-        {
-          title: 'Coordinación operativa',
-          desc: 'Briefings técnicos diarios e intervenciones en directo coordinadas con técnicos de campo, asegurando la resolución en primera instancia.',
+          title: 'ITIL y coordinación',
+          desc: 'Tickets enterprise bajo SLA con post-mortems, briefings técnicos diarios y coordinación con técnicos de campo.',
         },
       ],
       metrics: [
-        { value: '-20%', label: 'Downtime reducido' },
+        { value: '-20%', label: 'Downtime' },
         { value: 'L1 / L1.5', label: 'Nivel de soporte' },
         { value: 'ITIL', label: 'Gestión de incidencias' },
-        { value: 'SLA', label: 'Cumplimiento garantizado' },
+        { value: 'SLA', label: 'Cumplimiento SLA' },
       ],
     },
     projects: {
-      section: '04 — Proyectos',
+      section: '01 — Proyectos',
       title: 'Lo que he construido',
       allRepos: 'Ver todos los repositorios',
       featured: {
@@ -346,7 +322,7 @@ export const translations = {
         title: 'TripRecommendator',
         subtitle: 'Tu próximo destino, con lugares reales, fuentes y un plan de día explicable',
         description:
-          'Rediseño completo del proyecto original para Globant 42Málaga: catálogo verificado de 51 ciudades y 255 lugares (imprescindibles y joyas locales), búsqueda con autocompletado y un plan de día que se recalcula según tiempo, energía y movilidad. Cada ficha cita su fuente (Wikipedia, Wikidata o Wikivoyage) con fecha de verificación; fuera del catálogo se consulta OpenStreetMap y, si no hay un lugar real, se responde 422. Sin LLM en el camino crítico.',
+          'Rediseño del proyecto original para Globant 42Málaga: catálogo verificado de 51 ciudades y 255 lugares (imprescindibles y joyas locales), búsqueda con autocompletado y un plan de día que se recalcula según tiempo, energía y movilidad. Cada ficha cita su fuente —Wikipedia, Wikidata o Wikivoyage— con su fecha de verificación; fuera del catálogo se consulta OpenStreetMap. Sin IA generativa en el camino crítico.',
         points: [
           {
             title: 'Catálogo verificado, no inventado',
@@ -358,7 +334,7 @@ export const translations = {
           },
           {
             title: 'Honestidad como producto',
-            desc: 'Fuera del catálogo: Nominatim + Overpass; si no hay resultados, 422. Sin valoraciones inventadas, stepFree nulo cuando no está verificado y axe sin infracciones WCAG AA.',
+            desc: 'Fuera del catálogo: Nominatim + Overpass; si no hay un lugar real, 422. Sin valoraciones inventadas, stepFree nulo cuando no está verificado y 0 infracciones axe WCAG AA.',
           },
         ],
         mediaTabsLabel: 'Vistas de TripRecommendator',
@@ -373,11 +349,12 @@ export const translations = {
           { value: '51', label: 'ciudades · 255 lugares con fuente y fecha de verificación' },
           { value: '41', label: 'tests unitarios (Vitest) + 6 e2e Playwright en verde' },
           { value: '51/51', label: 'ciudades con tiempos a pie reales sobre calles OSM' },
-          { value: '0', label: 'IA en el camino crítico · 0 infracciones axe' },
+          { value: '0', label: 'IA generativa en el camino crítico · 0 infracciones axe' },
         ],
         stack: ['Express', 'Node.js', 'JavaScript', 'Leaflet', 'Valhalla · OSM', 'Nominatim · Overpass', 'Wikidata · Wikivoyage', 'Vercel', 'Vitest', 'Playwright'],
         demoLabel: 'Abrir la app',
         repoLabel: 'Ver código en GitHub',
+        caseLabel: 'Caso de estudio',
         note: 'Proyecto original para Globant 42Málaga, rehecho con catálogo y motor de plan propios. Login solo opcional.',
       },
       piscina: {
@@ -631,6 +608,18 @@ export const translations = {
       built: 'Construido con React + TypeScript + Tailwind + Framer Motion',
       tagline: 'Ingeniero de Software × Ciberseguridad, Redes y DevOps',
     },
+    piscinaRail: {
+      label: 'Acceso a la Piscina de Ciberseguridad 42',
+      tab: 'PISCINA_42 // 8 MÓDULOS',
+      status: 'en vivo',
+      panelTitle: 'piscina_42',
+      command: 'ls piscina_42/',
+      modules: ['Arachnida', 'ft_otp', 'ft_onion', 'Reverse me', 'Stockholm', 'Iron Dome', 'Inquisitor', 'Vaccine'],
+      summary: '8 módulos · 230 comprobaciones · MIT',
+      open: 'Abrir el portal',
+      case: 'Caso de estudio',
+      mobile: 'piscina_42',
+    },
   },
   en: {
     header: {
@@ -643,7 +632,7 @@ export const translations = {
     },
     hero: {
       hello: 'Hello, I\'m',
-      positioning: 'Software Engineer × Cybersecurity, Networking & DevOps · Applied AI',
+      positioning: 'Software engineer · Cybersecurity, networking & applied AI',
       roles: [
         'raw sockets in C',
         'LLM agents with LangGraph',
@@ -655,42 +644,22 @@ export const translations = {
       featured: {
         eyebrow: 'Flagship project',
         name: 'F1 Steward',
-        line: 'RAG over FIA regulations with verifiable citations, a telemetry agent with HITL and a forensic steward that signs dossiers.',
+        line: 'RAG over FIA regulations, a telemetry agent with HITL and a forensic steward that signs dossiers.',
         cta: 'Open workbench',
       },
-      bio: (
-        <>
-          I build, deploy and secure systems that have to hold up in
-          production: from <span className="text-white font-medium">raw sockets
-          and kernel drivers</span> to{' '}
-          <span className="text-white font-medium">containerized microservices</span>.
-          Common Core graduate of{' '}
-          <span className="text-white font-medium">42 Málaga</span> and Master's
-          in Cybersecurity (Deusto).
-        </>
-      ),
+      bio: 'Systems, networking and security: from raw sockets in C to the signed report. 42 Málaga (Common Core 100%) and MSc in Cybersecurity and Pentesting (Deusto).',
       available: 'Available for work',
       viewProjects: 'View projects',
-      contact: 'Contact',
+      piscinaCta: '42 Cybersecurity Piscine',
       scroll: 'scroll',
       location: 'Málaga, Spain',
       photoAlt: 'Alejandro Cárdenas — Software Engineer',
-      techBadges: ['C / C++', 'Python', 'TypeScript', 'React', 'FastAPI', 'Docker'],
     },
     about: {
-      section: '01 — About me',
-      title: 'Who am I?',
-      p1: (
-        <>
-          Software engineer with an academic foundation in networking,
-          concurrency and systems: Common Core completed at 100% at{' '}
-          <strong className="text-white font-semibold">42 Málaga</strong>{' '}
-          (Fundación Telefónica) and Master's in Cybersecurity and Pentesting
-          from the University of Deusto.
-        </>
-      ),
-      p2: 'I understand what happens beneath the framework and the network: from raw sockets in C and kernel drivers in Python to multi-container architectures under OWASP Top 10 standards. I close the whole cycle — engine → API → interface → report — and deliver tools a non-programmer can install.',
-      p3: 'Professional experience in network administration and advanced support (Zelenza, L1/L1.5): ITIL incident management under SLAs, remote SSH diagnostics and hardware hardening that cut downtime by ~20%.',
+      section: '02 — About me',
+      title: 'Who I am',
+      p1: 'Software engineer grounded in systems, networking and concurrency: 42 Málaga Common Core at 100% (level 11.2/21, 25 validated projects) and MSc in Cybersecurity and Pentesting from the University of Deusto.',
+      p2: 'My current work runs in three directions: applied AI with verifiable citations (F1 Steward), network security with explainable priority (Vulnerability Scanner) and kernel-level traffic control (bandwidth limiter with WinDivert). From engine to interface and report, with tests and CI green.',
       profile42: '42 Málaga profile (alcarden)',
       stackLabel: 'Main stack',
       stack: ['C / C++', 'Python', 'TypeScript', 'React', 'Angular', 'FastAPI', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'Linux', 'Git'],
@@ -722,37 +691,37 @@ export const translations = {
       ],
     },
     approach: {
-      section: '02 — How I work',
-      title: 'My method, no adjectives',
+      section: '03 — How I work',
+      title: 'Method: reproduce, measure, document',
       subtitle:
-        'I don\'t list technologies I couldn\'t teach you. Every project on this page has public, linked source code, written so you can open it and judge it yourself.',
+        'I reproduce before touching, verify before claiming and write down what it does not cover.',
       steps: [
         {
           n: '01',
-          title: 'Understand',
-          desc: 'I read the repository and the system before touching anything. Diagnosis with traces and logs before any blind patch.',
+          title: 'Reproduce',
+          desc: 'I reproduce the failure with logs and traces before touching anything.',
         },
         {
           n: '02',
-          title: 'Build',
-          desc: 'I write the code by running it and breaking it until I\'ve verified it does exactly what I say it does.',
+          title: 'Scope',
+          desc: 'I fix scope, limits and security policy; if something stays out, I say so.',
         },
         {
           n: '03',
-          title: 'Test',
-          desc: 'I reproduce it locally and cover it with tests: pytest, Playwright (E2E), TDD and >80% coverage where it applies.',
+          title: 'Build and measure',
+          desc: 'Minimal path, tests (pytest, Playwright, TDD) and coverage verified in CI.',
         },
         {
           n: '04',
           title: 'Document',
-          desc: 'Technical reports, READMEs and post-mortems written for whoever comes next — including you, if you hire me.',
+          desc: 'README, case study and report with explicit limits and linked evidence.',
         },
       ],
       quote:
         'I\'d rather show you my judgment on a real case than describe it with adjectives.',
     },
     experience: {
-      section: '03 — Experience',
+      section: '04 — Experience',
       title: 'Where I\'ve operated',
       role: 'Network Administrator & Technical Support Engineer (L1 / L1.5)',
       company: 'Zelenza',
@@ -761,30 +730,26 @@ export const translations = {
       bullets: [
         {
           title: 'Remote diagnostics & operations',
-          desc: 'Autonomously diagnosed and resolved critical network connectivity and systems incidents via secure SSH remote access and methodical analysis of network traces and logs.',
+          desc: 'Critical connectivity and systems incidents resolved over SSH through trace and log analysis.',
         },
         {
-          title: 'Device optimization & hardening',
-          desc: 'Audited, debugged and updated configuration templates for distributed network hardware, reducing downtime by ~20%.',
+          title: 'Device hardening',
+          desc: 'Debugged and updated configuration templates for distributed network hardware; ~20% less downtime.',
         },
         {
-          title: 'ITIL incident management',
-          desc: 'Classified, prioritized and processed enterprise support tickets ensuring strict SLA compliance, authoring structured post-mortem reports and maintaining direct client communication.',
-        },
-        {
-          title: 'Operational coordination',
-          desc: 'Led daily technical briefings and coordinated live interventions with on-site field technicians, ensuring first-contact resolution.',
+          title: 'ITIL & coordination',
+          desc: 'Enterprise tickets under SLA with post-mortems, daily technical briefings and coordination with field engineers.',
         },
       ],
       metrics: [
-        { value: '-20%', label: 'Downtime reduced' },
+        { value: '-20%', label: 'Downtime' },
         { value: 'L1 / L1.5', label: 'Support level' },
         { value: 'ITIL', label: 'Incident management' },
-        { value: 'SLA', label: 'Compliance guaranteed' },
+        { value: 'SLA', label: 'SLA compliance' },
       ],
     },
     projects: {
-      section: '04 — Projects',
+      section: '01 — Projects',
       title: 'What I\'ve built',
       allRepos: 'View all repositories',
       featured: {
@@ -977,7 +942,7 @@ export const translations = {
         title: 'TripRecommendator',
         subtitle: 'Your next destination, with real places, sources and an explainable day plan',
         description:
-          'Full redesign of the original Globant 42Málaga project: a verified catalogue of 51 cities and 255 places (must-sees and local gems), autocomplete search and a day plan that recalculates from time, energy and mobility. Every entry cites its source (Wikipedia, Wikidata or Wikivoyage) with a verification date; outside the catalogue it queries OpenStreetMap and returns an honest 422 when there is no real place. No LLM in the critical path.',
+          'Redesign of the original Globant 42Málaga project: a verified catalogue of 51 cities and 255 places (must-sees and local gems), autocomplete search and a day plan that recalculates from time, energy and mobility. Every entry cites its source —Wikipedia, Wikidata or Wikivoyage— with its verification date; outside the catalogue it queries OpenStreetMap. No generative AI in the critical path.',
         points: [
           {
             title: 'Verified catalogue, not invented',
@@ -989,7 +954,7 @@ export const translations = {
           },
           {
             title: 'Honesty as a feature',
-            desc: 'Outside the catalogue: Nominatim + Overpass; no results, 422. No invented ratings, stepFree null when unverified, and axe with zero WCAG AA violations.',
+            desc: 'Outside the catalogue: Nominatim + Overpass; no real place, 422. No invented ratings, stepFree null when unverified, and 0 WCAG AA axe violations.',
           },
         ],
         mediaTabsLabel: 'TripRecommendator views',
@@ -1004,11 +969,12 @@ export const translations = {
           { value: '51', label: 'cities · 255 places with source and verification date' },
           { value: '41', label: 'unit tests (Vitest) + 6 Playwright e2e green' },
           { value: '51/51', label: 'cities with real walking times over OSM streets' },
-          { value: '0', label: 'LLM in the critical path · 0 axe violations' },
+          { value: '0', label: 'Generative AI in the critical path · 0 axe violations' },
         ],
         stack: ['Express', 'Node.js', 'JavaScript', 'Leaflet', 'Valhalla · OSM', 'Nominatim · Overpass', 'Wikidata · Wikivoyage', 'Vercel', 'Vitest', 'Playwright'],
         demoLabel: 'Open the app',
         repoLabel: 'View code on GitHub',
+        caseLabel: 'Case study',
         note: 'Original Globant 42Málaga project, rebuilt with its own catalogue and planning engine. Login optional.',
       },
       piscina: {
@@ -1261,6 +1227,18 @@ export const translations = {
     footer: {
       built: 'Built with React + TypeScript + Tailwind + Framer Motion',
       tagline: 'Software Engineer × Cybersecurity, Networking & DevOps',
+    },
+    piscinaRail: {
+      label: '42 Cybersecurity Piscine shortcut',
+      tab: 'CYBER_PISCINE_42 // 8 MODULES',
+      status: 'live',
+      panelTitle: 'piscina_42',
+      command: 'ls piscina_42/',
+      modules: ['Arachnida', 'ft_otp', 'ft_onion', 'Reverse me', 'Stockholm', 'Iron Dome', 'Inquisitor', 'Vaccine'],
+      summary: '8 modules · 230 checks · MIT',
+      open: 'Open the portal',
+      case: 'Case study',
+      mobile: 'piscina_42',
     },
   },
 };

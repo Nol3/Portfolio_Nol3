@@ -26,6 +26,7 @@
 > Catálogo verificado de 51 ciudades y 255 lugares (imprescindibles y joyas locales) con coordenadas, fuente fechada y foto con crédito. Tiempos a pie reales (Valhalla/OSM) y plan de día explicable según tiempo, energía y movilidad; el plan se comparte por URL y se dibuja como ruta en el mapa. Sin LLM en el camino crítico.
 
 - App: https://trip-recommendator-two.vercel.app/
+- Caso de estudio: https://nol3.vercel.app/trip-recommendator/caso-estudio/
 - Ficha: https://nol3.vercel.app/#trip-recommendator
 - Código (GPL-3.0): https://github.com/Nol3/TripRecommendator
 

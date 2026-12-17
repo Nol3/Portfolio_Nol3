@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caso de estudio TripRecommendator: catálogo verificado, tiempos a pie reales y plan de día explicable</title>
+  <meta name="description" content="Caso de estudio de TripRecommendator: catálogo verificado de 51 ciudades y 255 lugares con fuente fechada, tiempos a pie reales (Valhalla/OSM) y un plan de día explicable; 41 tests Vitest, 6 e2e Playwright y CI en verde." />
+  <meta name="keywords" content="TripRecommendator, caso de estudio, recomendador de viaje, Node.js, Express, JavaScript, Leaflet, OpenStreetMap, Valhalla, Wikidata, Wikivoyage, plan de día, catálogo verificado" />
+  <meta name="author" content="Alejandro Cárdenas Parejo" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#050a18" />
+  <link rel="canonical" href="https://nol3.vercel.app/trip-recommendator/caso-estudio/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TripRecommendator" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Caso de estudio TripRecommendator: recomendar viajes sin inventar nada" />
+  <meta property="og:description" content="Catálogo verificado, tiempos a pie reales sobre calles OSM y un plan de día que explica cada parada. Decisiones de ingeniería, pruebas y límites escritos." />
+  <meta property="og:url" content="https://nol3.vercel.app/trip-recommendator/caso-estudio/" />
+  <meta property="og:image" content="https://nol3.vercel.app/projects/trip_recommendator.webp" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="1180" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta property="article:modified_time" content="2026-12-17" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caso de estudio TripRecommendator" />
+  <meta name="twitter:description" content="51 ciudades, 255 lugares verificados, tiempos a pie reales y un plan de día explicable. Sin IA generativa en el camino crítico." />
+  <meta name="twitter:image" content="https://nol3.vercel.app/projects/trip_recommendator.webp" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Cómo reconstruí TripRecommendator: catálogo verificado, tiempos a pie reales y un plan de día explicable",
+      "description": "Caso de estudio técnico de TripRecommendator: catálogo verificado de 51 ciudades y 255 lugares, tiempos a pie reales sobre OpenStreetMap, plan de día explicable y pruebas ejecutadas.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "es-ES",
+      "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "publisher": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nol3.vercel.app/trip-recommendator/caso-estudio/"},
+      "image": "https://nol3.vercel.app/projects/trip_recommendator.webp",
+      "about": {
+        "@type": "WebApplication",
+        "name": "TripRecommendator",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "url": "https://trip-recommendator-two.vercel.app/",
+        "programmingLanguage": ["JavaScript", "TypeScript"],
+        "description": "Recomendador de viaje con catálogo verificado de 51 ciudades y 255 lugares, tiempos a pie reales sobre OpenStreetMap y un plan de día explicable."
+      },
+      "keywords": "TripRecommendator, recomendador de viaje, catálogo verificado, OpenStreetMap, Valhalla, Wikidata, Wikivoyage, plan de día, Express, Leaflet"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿De dónde salen los lugares del catálogo?", "acceptedAnswer": {"@type": "Answer", "text": "El catálogo (ex00/data/cities/*.json) se genera desde Wikidata, Wikipedia y Wikivoyage en español: 51 ciudades y 255 fichas con coordenadas, porqué, historia breve, foto con crédito y fuente con URL y fecha de verificación. Se reconstruye con npm run catalog."}},
+        {"@type": "Question", "name": "¿Las recomendaciones las genera un LLM?", "acceptedAnswer": {"@type": "Answer", "text": "No. El camino crítico no usa IA generativa: hay un catálogo verificado, un motor de reglas y pruebas que vigilan que no se llame a proveedores de IA para recomendar o ilustrar. Los textos de las fichas son fuente citada, no texto inventado."}},
+        {"@type": "Question", "name": "¿Cómo se calculan los tiempos a pie del plan de día?", "acceptedAnswer": {"@type": "Answer", "text": "Con una matriz 6×6 por ciudad precalculada con Valhalla peatonal (FOSSGIS) sobre calles de OpenStreetMap. El modo a pie usa esa matriz real y, si falta un par, cae a la estimación por distancia. Las 51 ciudades del catálogo incluyen la matriz."}},
+        {"@type": "Question", "name": "¿Qué pasa si busco una ciudad que no está en el catálogo?", "acceptedAnswer": {"@type": "Answer", "text": "La API intenta Nominatim + Overpass (OpenStreetMap) y solo devuelve lugares reales con id y coordenadas de OSM. Si no hay resultados, responde 422 con un mensaje honesto: nunca inventa sitios ni valoraciones."}},
+        {"@type": "Question", "name": "¿La app cumple accesibilidad?", "acceptedAnswer": {"@type": "Answer", "text": "El contraste de texto secundario está corregido a WCAG AA y axe-core registra 0 infracciones. El campo stepFree se devuelve null cuando no está verificado, así que la app no promete accesibilidad física; la verificación real de accesibilidad está en el roadmap."}}
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://nol3.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "TripRecommendator", "item": "https://nol3.vercel.app/#trip-recommendator"},
+        {"@type": "ListItem", "position": 3, "name": "Caso de estudio", "item": "https://nol3.vercel.app/trip-recommendator/caso-estudio/"}
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: #050a18;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono, .eyebrow, .chip, code, footer, .crumb, .meta { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: #7dd3fc; text-decoration: none; }
+    a:hover { color: #bae6fd; text-decoration: underline; }
+    :focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 72px; }
+    .crumb { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: #94a3b8; }
+    .crumb .b { color: #60a5fa; }
+    .crumb .c { color: #22d3ee; }
+    .crumb .sep { color: #94a3b8; }
+    .eyebrow { color: #7dd3fc; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; margin: 28px 0 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 12px 0; color: #fff; }
+    h1 .grad { background: linear-gradient(135deg, #60a5fa, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2 { margin-top: 42px; font-size: 1.4rem; line-height: 1.25; color: #fff; }
+    h2::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 12px; border-radius: 2px; background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+    h3 { margin-top: 26px; font-size: 1.05rem; color: #e2e8f0; }
+    p, li { color: #cbd5e1; }
+    p.lead { color: #e2e8f0; font-size: 1.1rem; }
+    .meta { color: #94a3b8; font-size: 12px; margin: 8px 0 0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+    .btn { display: inline-block; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #e2e8f0; font-weight: 500; font-size: 14px; }
+    .btn:hover { border-color: rgba(255,255,255,.3); text-decoration: none; color: #fff; }
+    .btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .btn.primary:hover { background: #2563eb; }
+    .btn.cyan { border-color: rgba(6,182,212,.4); background: rgba(6,182,212,.1); color: #67e8f9; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .chip { font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(59,130,246,.25); background: rgba(59,130,246,.08); color: #93c5fd; }
+    .chip.ok { border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.1); color: #6ee7b7; }
+    .card { border: 1px solid #1e293b; background: #0c1428; border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+    .card h3 { margin-top: 0; }
+    .note { border-left: 3px solid #3b82f6; padding: 12px 14px; background: rgba(59,130,246,.08); color: #e2e8f0; font-size: .95rem; border-radius: 0 10px 10px 0; }
+    .warn { border-left-color: #f59e0b; background: rgba(245,158,11,.08); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; border: 1px solid #1e293b; border-radius: 12px; overflow: hidden; display: block; overflow-x: auto; }
+    th, td { border-bottom: 1px solid #1e293b; border-left: 1px solid #1e293b; padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #0c1428; color: #fff; font-weight: 600; }
+    td:first-child, th:first-child { border-left: 0; }
+    tr:last-child td { border-bottom: 0; }
+    code { background: #0c1428; border: 1px solid #1e293b; border-radius: 5px; padding: 1px 5px; font-size: .86em; color: #93c5fd; word-break: break-word; }
+    pre { background: #0c1428; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.55; }
+    pre code { border: 0; padding: 0; background: transparent; }
+    details { border: 1px solid #1e293b; border-radius: 12px; padding: 13px 16px; margin: 10px 0; background: #0c1428; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+    summary:hover { color: #bae6fd; }
+    figure { margin: 18px 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #1e293b; border-radius: 14px; }
+    figcaption { color: #94a3b8; font-size: 12px; margin-top: 6px; }
+    footer { margin-top: 46px; color: #94a3b8; font-size: 12px; border-top: 1px solid #1e293b; padding-top: 16px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    @media (max-width: 640px) { .wrap { padding-top: 24px; } h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="crumb" href="https://nol3.vercel.app/">
+      <span class="b">&lt;</span>AC<span class="c">.</span>dev<span class="b"> /&gt;</span>
+      <span class="sep">/</span><span>proyectos</span><span class="sep">/</span><span>trip-recommendator</span><span class="sep">/</span><span>caso-estudio</span>
+    </a>
+
+    <p class="eyebrow">Caso de estudio · TripRecommendator</p>
+    <h1>Cómo reconstruí <span class="grad">TripRecommendator</span>: catálogo verificado, tiempos a pie reales y un plan de día explicable</h1>
+    <p class="lead">Un recomendador de viajes que no inventa. 51 ciudades y 255 lugares con coordenadas, porqué, historia, foto con crédito y fuente fechada; tiempos a pie calculados sobre calles de OpenStreetMap; y un plan de día que se recalcula con tiempo, energía y movilidad y explica cada parada. Sin IA generativa en el camino crítico.</p>
+    <p class="meta">Alejandro Cárdenas Parejo · Actualizado el 17 de diciembre de 2026 · Lectura ~6 min</p>
+    <div class="cta">
+      <a class="btn primary" href="https://trip-recommendator-two.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir TripRecommendator ↗</a>
+      <a class="btn" href="https://nol3.vercel.app/#trip-recommendator">Ficha en el portfolio</a>
+      <a class="btn cyan" href="https://github.com/Nol3/TripRecommendator" target="_blank" rel="noopener noreferrer">Código en GitHub (GPL-3.0)</a>
+    </div>
+    <div class="chips">
+      <span class="chip ok">51 ciudades · 255 fichas</span>
+      <span class="chip ok">51/51 con tiempos a pie reales</span>
+      <span class="chip">41 tests Vitest + 6 e2e</span>
+      <span class="chip">axe 0 infracciones</span>
+      <span class="chip">CI en verde</span>
+    </div>
+
+    <figure>
+      <img src="/projects/trip_recommendator.webp" alt="Portada de TripRecommendator: titular «Tu próximo destino te está esperando», buscador con ciudades y tarjetas de destinos Barcelona, Madrid y Valencia" width="1440" height="1180" loading="lazy" decoding="async" />
+      <figcaption>Portada: buscador, accesos rápidos, filtros por categoría y destinos recomendados con su porqué y su fuente.</figcaption>
+    </figure>
+
+    <div class="note"><strong>Qué es y qué no es.</strong> TripRecommendator nació como proyecto para Globant 42Málaga y se rehízo con catálogo, motor de plan y pruebas propios. El código es público (GPL-3.0) y la demo está en Vercel; el login con GitHub es opcional: la app funciona sin cuenta. No es una agencia de viajes ni una guía comercial: es un catálogo verificable con un planificador que enseña sus reglas.</div>
+
+    <h2>El problema: recomendar sin poder justificarlo</h2>
+    <p>La versión inicial respondía «¿a dónde voy?» con APIs externas y un LLM: sugerencias plausibles, difíciles de comprobar y fáciles de inventar. Para una app de viaje eso es lo contrario de lo que pide el usuario. La pregunta útil no es qué destino suena bien, sino qué lugar existe, por qué merece la visita, cuánto se tarda en llegar y quién lo respalda.</p>
+    <p>TripRecommendator se reconstruyó con tres reglas incómodas: <strong>cada lugar tiene coordenadas y una fuente con fecha</strong>; <strong>cada duración a pie sale de una matriz sobre calles reales</strong>, no de una estimación del modelo; y <strong>si algo no está verificado, se dice</strong> (<code>stepFree</code> nulo, <code>422</code> honesto).</p>
+
+    <h2>Qué hace hoy</h2>
+    <ul>
+      <li><strong>Catálogo verificado:</strong> 51 ciudades × 5 lugares (3 principales y 2 joyas locales) = <strong>255 fichas</strong> con porqué, historia breve, foto con crédito y fuente (Wikipedia o Wikidata) con URL y fecha de verificación.</li>
+      <li><strong>Búsqueda y filtros:</strong> autocompletado con las 51 ciudades vía <code>/api/cities</code>, 12 accesos rápidos en portada y categorías canónicas (cultura, gastronomía, naturaleza, historia, ocio).</li>
+      <li><strong>Plan de día:</strong> tiempo (2 h / medio día / día completo), energía (baja/media/alta), movilidad (andando/bici/transporte/coche) y, en «Más ajustes», ritmo y hora de inicio. El plan se recalcula y explica cada parada.</li>
+      <li><strong>Plan compartible:</strong> el estado (ciudad, tiempo, energía, movilidad, ritmo, hora, categoría) se refleja en la URL y se restaura al abrirla; <em>Copiar enlace</em> lo genera.</li>
+      <li><strong>Ruta en el mapa:</strong> <em>Ver ruta en mapa</em> dibuja una polilínea con marcadores numerados de las paradas (Leaflet, sin backend).</li>
+      <li><strong>«Conecta con»:</strong> para cada lugar, hasta 3 lugares del catálogo a ≤15 min a pie (estimación editorial) para encadenar paradas cercanas.</li>
+      <li><strong>Fuente a la vista:</strong> cada ficha muestra su verificación; 62 de las 102 joyas locales (123 fichas en total) citan además una guía local de Wikivoyage en español.</li>
+    </ul>
+
+    <figure>
+      <img src="/projects/trip_recommendator_plan.webp" alt="Plan de día de TripRecommendator tras buscar Madrid: 3 paradas con horas, duración, esfuerzo y motivos, 230 minutos totales y controles de tiempo, energía y movilidad" width="1440" height="760" loading="lazy" decoding="async" />
+      <figcaption>Plan de día para Madrid: 3 paradas, 230 minutos y el porqué de cada decisión; los controles recalculan el plan en vivo.</figcaption>
+    </figure>
+
+    <h2>Arquitectura: estático delante, reglas en medio, datos verificados detrás</h2>
+    <div class="card">
+      <h3>01 · <code>ex00/public</code> — front estático</h3>
+      <p>HTML, CSS y JavaScript sin framework, con imágenes adaptativas (<code>srcset</code> 330/500/960 px, <code>sizes</code>, <code>loading="lazy"</code> y <code>decoding="async"</code>). El buscador, las tarjetas, el plan de día y el mapa (Leaflet) consumen la API; el servidor sirve los estáticos y la API desde el mismo proceso.</p>
+    </div>
+    <div class="card">
+      <h3>02 · <code>ex00/routes/&#123;search,plan,cities,auth&#125;.js</code> — API Express</h3>
+      <p><code>POST /api/search</code>, <code>POST /api/plan</code>, <code>GET /api/cities</code> y OAuth con GitHub opcional. Códigos explícitos (400 entrada inválida, 422 sin datos verificados, 429 demasiadas peticiones, 504 tiempo agotado), límite de 30 peticiones/min por IP y cookies de sesión firmadas con <code>SESSION_SECRET</code>.</p>
+    </div>
+    <div class="card">
+      <h3>03 · <code>src/domain/</code> → <code>services/domain/</code> — motor y guardia en TypeScript</h3>
+      <p>El planificador y la guardia de LLM viven en TypeScript con sus propios tests. El CI recompila <code>src/domain</code> y falla si <code>services/domain</code> no está sincronizado; si tocas el dominio, se commitea también el compilado.</p>
+    </div>
+    <div class="card">
+      <h3>04 · <code>ex00/data/cities/*.json</code> + <code>scripts/build-catalog.mjs</code> — catálogo y Valhalla</h3>
+      <p>Catálogo generado desde Wikidata, Wikipedia y Wikivoyage, con una matriz <code>walkTimes</code> 6×6 por ciudad precalculada con Valhalla peatonal (FOSSGIS) sobre calles de OpenStreetMap. Una petición por ciudad, cacheada; <code>npm run catalog</code> lo reconstruye (admite <code>CATALOG_ONLY</code>, <code>CATALOG_OUT</code>, <code>CATALOG_CACHE_DIR</code> y <code>CATALOG_SKIP_WALKTIMES=1</code>).</p>
+    </div>
+
+    <h2>Cuatro decisiones que hacen el catálogo verificable</h2>
+    <h3>1. Una ficha sin fuente no entra</h3>
+    <p>Cada lugar del catálogo guarda <code>verified: &#123; source, url, checkedAt &#125;</code> y el crédito de su imagen, además de coordenadas comprobadas, porqué, historia, duración de visita, esfuerzo y categoría. La API no acepta un lugar sin id: si la búsqueda cae fuera del catálogo, intenta <strong>Nominatim + Overpass</strong> (OpenStreetMap) y solo devuelve sitios reales con id y coordenadas; si no hay resultados, responde <code>422</code> con un mensaje honesto. Nunca inventa lugares ni valoraciones.</p>
+    <h3>2. Los tiempos a pie se miden sobre calles</h3>
+    <p>Para cada ciudad hay una matriz 6×6 de tiempos a pie precalculada con Valhalla peatonal (FOSSGIS) sobre calles de OpenStreetMap. En modo a pie el plan usa esa matriz; si falta algún par o la ciudad no la trae, cae a la estimación por distancia y lo dice. Las <strong>51/51</strong> ciudades del catálogo llevan <code>provider: 'valhalla-pedestrian'</code>.</p>
+    <h3>3. La guía local se cita, no se parafrasea</h3>
+    <p>Las señales de guía local (<code>localSignals</code>) son citas breves extraídas de los listados de <strong>Wikivoyage en español</strong>, con enlace y fecha, enlazadas por Wikidata o por nombre exacto. Cubren <strong>62 de las 102 joyas locales</strong> y 123 fichas en total. Las citas se normalizan (nombre + fragmento) y se descartan los fragmentos sin sujeto: si no hay listado, no hay señal.</p>
+    <h3>4. El plan explica cada decisión</h3>
+    <p>En el plan de día cada parada trae hora de llegada y salida, minutos de visita, tramo desde la parada anterior y razones visibles («encaja en la franja de mañana», «joya local: fuera del circuito masivo»). Con sesión iniciada, <code>visitedIds</code> (hasta 100 ids del catálogo) excluye los lugares que ya marcaste como visitados. El estado del plan vive en la URL y se restaura al compartir.</p>
+
+    <h2>Lo que dicen los números (y lo que no)</h2>
+    <p>Las cifras de catálogo salen de los datos y del README del repositorio; las de tests son de la ejecución del 17 de diciembre de 2026 en local (Vitest) y del último run de CI en <code>main</code> (<code>972d9f2</code>), con conclusión <code>success</code>.</p>
+    <table>
+      <thead><tr><th>Métrica</th><th>Valor</th><th>Cómo se mide</th></tr></thead>
+      <tbody>
+        <tr><td>Catálogo</td><td><strong>51 ciudades · 255 fichas</strong> · 51/51 con <code>walkTimes</code></td><td>JSON de <code>ex00/data/cities</code>; <code>provider: 'valhalla-pedestrian'</code></td></tr>
+        <tr><td>Tests unitarios</td><td><strong>41 passed</strong> en 5 archivos (461 ms)</td><td><code>npm test</code> en <code>ex00</code> (Vitest), 17 dic 2026: catálogo, categorías, motor, guardia y rate limit</td></tr>
+        <tr><td>E2E</td><td><strong>6 pruebas Playwright</strong> (Chromium)</td><td><code>npm run e2e</code> en CI contra el servidor real: portada, búsqueda, plan interactivo, chips, 422 honesto y mapa</td></tr>
+        <tr><td>CI</td><td><strong>success</strong> en <code>main</code> (<code>972d9f2</code>)</td><td>GitHub Actions: lint, dominio sincronizado, tests y e2e</td></tr>
+        <tr><td>Accesibilidad</td><td><strong>axe-core: 0 infracciones</strong> · contraste AA</td><td>Auditoría registrada en el README tras corregir el texto secundario</td></tr>
+        <tr><td>Señal de guía local</td><td><strong>62 de 102</strong> joyas locales · 123 fichas</td><td>Citas de Wikivoyage en español con enlace y fecha en el catálogo</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Límites que están escritos en el propio producto</h2>
+    <ul>
+      <li><strong>Sin IA generativa en el camino crítico:</strong> una prueba de guardia (<code>tests/guard.test.ts</code>) vigila que no se use Gemini/Unsplash para recomendar ni para poner imágenes. Un LLM solo se contempla como narración sobre candidatos reales (ver <code>TODO.md</code>).</li>
+      <li><strong>Accesibilidad física sin verificar:</strong> <code>stepFree</code> se devuelve <code>null</code> cuando no está comprobado y la interfaz no promete accesibilidad; la verificación real de accesibilidad está en el roadmap.</li>
+      <li><strong>Transporte público:</strong> la matriz real es peatonal; el resto de modos (bici, transporte, coche) son estimaciones del motor. Integrar GTFS real está pendiente.</li>
+      <li><strong>Catálogo acotado:</strong> 51 ciudades y 255 fichas (versión <code>2026-12-17</code>). Es un subconjunto verificable, no un almanaque mundial: fuera de él se consulta OpenStreetMap o se responde 422.</li>
+      <li><strong>Fuentes de terceros:</strong> Wikimedia, Wikidata, Nominatim/Overpass y Vercel. Si una fuente falla, la API responde 422 o 504 en lugar de rellenar con datos inventados.</li>
+      <li><strong>Sesiones:</strong> login con GitHub opcional; sesiones persistentes y <code>maxDuration</code> en preview siguen en el roadmap.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿De dónde salen los lugares del catálogo?</summary>
+      <p>El catálogo (<code>ex00/data/cities/*.json</code>) se genera desde Wikidata, Wikipedia y Wikivoyage en español: 51 ciudades y 255 fichas con coordenadas, porqué, historia breve, foto con crédito y fuente con URL y fecha de verificación. Se reconstruye con <code>npm run catalog</code>.</p>
+    </details>
+    <details>
+      <summary>¿Las recomendaciones las genera un LLM?</summary>
+      <p>No. El camino crítico no usa IA generativa: hay un catálogo verificado, un motor de reglas y pruebas que vigilan que no se llame a proveedores de IA para recomendar o ilustrar. Los textos de las fichas son fuente citada, no texto inventado.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se calculan los tiempos a pie del plan de día?</summary>
+      <p>Con una matriz 6×6 por ciudad precalculada con Valhalla peatonal (FOSSGIS) sobre calles de OpenStreetMap. El modo a pie usa esa matriz real y, si falta un par, cae a la estimación por distancia. Las 51 ciudades del catálogo incluyen la matriz.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si busco una ciudad que no está en el catálogo?</summary>
+      <p>La API intenta Nominatim + Overpass (OpenStreetMap) y solo devuelve lugares reales con id y coordenadas de OSM. Si no hay resultados, responde <code>422</code> con un mensaje honesto: nunca inventa sitios ni valoraciones.</p>
+    </details>
+    <details>
+      <summary>¿La app cumple accesibilidad?</summary>
+      <p>El contraste de texto secundario está corregido a WCAG AA y axe-core registra 0 infracciones. El campo <code>stepFree</code> se devuelve <code>null</code> cuando no está verificado, así que la app no promete accesibilidad física; la verificación real de accesibilidad está en el roadmap.</p>
+    </details>
+
+    <h2>Probar y comparar</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://trip-recommendator-two.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir TripRecommendator ↗</a>
+      <a class="btn" href="https://nol3.vercel.app/#trip-recommendator">Volver a la ficha del portfolio</a>
+      <a class="btn cyan" href="https://github.com/Nol3/TripRecommendator" target="_blank" rel="noopener noreferrer">Ver el código (GPL-3.0)</a>
+      <a class="btn" href="https://github.com/Nol3">Perfil de GitHub</a>
+    </div>
+    <p>Si te interesa el otro extremo del portfolio —un workbench de seguridad en tres capas— el <a href="https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/">caso de estudio del Escáner de Vulnerabilidades</a> cuenta sus decisiones y sus límites con la misma honestidad.</p>
+
+    <footer>
+      Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://trip-recommendator-two.vercel.app/" target="_blank" rel="noopener noreferrer">trip-recommendator-two.vercel.app</a> · Código GPL-3.0 en <a href="https://github.com/Nol3/TripRecommendator" target="_blank" rel="noopener noreferrer">GitHub</a> · Proyecto original para Globant 42Málaga, rehecho con catálogo y motor propios.
+    </footer>
+  </main>
+</body>
+</html>

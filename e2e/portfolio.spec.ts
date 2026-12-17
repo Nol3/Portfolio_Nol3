@@ -82,4 +82,31 @@ test.describe('Portfolio Nol3 — home', () => {
     expect(projectsText).not.toContain('PokéAPI Explorer');
     expect(projectsText).not.toContain('Plataforma de recomendaciones de viaje impulsada por IA');
   });
+
+  test('el recorrido abre por Proyectos (01) y el rail de la Piscina 42 despliega su panel', async ({ page }) => {
+    await page.goto('/?lang=es');
+    const order = await page.evaluate(() => {
+      const ids = ['hero', 'projects', 'about', 'approach', 'experience', 'skills', 'terminal', 'evidence', 'contact'];
+      return ids.map((id) => {
+        const el = document.getElementById(id);
+        return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1;
+      });
+    });
+    expect(order.every((top) => top >= 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+
+    await expect(page.locator('#projects')).toContainText('01 — Proyectos');
+    await expect(page.locator('#about')).toContainText('02 — Sobre mí');
+    await expect(page.locator('#approach')).toContainText('03 — Cómo trabajo');
+    await expect(page.locator('#experience')).toContainText('04 — Experiencia');
+
+    // La piscina queda a un clic desde el hero y desde el rail lateral
+    await expect(page.locator('#hero a[href="/piscina-ciberseguridad-42/"]').first()).toBeVisible();
+    const rail = page.locator('aside[aria-label="Acceso a la Piscina de Ciberseguridad 42"]');
+    await expect(rail).toBeVisible();
+    await expect(page.locator('#piscina-rail-panel')).toHaveAttribute('aria-hidden', 'true');
+    await rail.locator('a').first().hover();
+    await expect(page.locator('#piscina-rail-panel')).toHaveAttribute('aria-hidden', 'false');
+    await expect(page.locator('#piscina-rail-panel a[href="/piscina-ciberseguridad-42/caso-estudio/"]')).toBeVisible();
+  });
 });

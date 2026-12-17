@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ArrowRight, MapPin, FileDown, Shield, Terminal, Server, Rocket } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, MapPin, FileDown, Shield, ShieldCheck, Terminal, Server, Rocket } from 'lucide-react';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { useLang } from '../i18n/LanguageContext';
 import { fadeUp, staggerContainer } from '../motion';
 import Marquee from './Marquee';
 import MagneticButton from './MagneticButton';
+import { PISCINA_URL } from '../config/links';
 
 const fotoPerfil = '/photo.jpeg';
 
@@ -99,16 +100,17 @@ const Hero = () => {
                 {t.hero.viewProjects}
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform duration-200" />
               </MagneticButton>
-              <MagneticButton
-                onClick={() => scrollTo('contact')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/4 hover:bg-white/8 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white rounded-lg font-medium text-sm transition-all duration-200"
+              <a
+                href={PISCINA_URL}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 hover:border-cyan-400/40 text-cyan-300 hover:text-cyan-200 rounded-lg font-medium text-sm transition-all duration-200"
               >
-                {t.hero.contact}
-              </MagneticButton>
+                <ShieldCheck size={15} />
+                {t.hero.piscinaCta}
+              </a>
               <a
                 href={CV_URL}
                 download
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 hover:border-cyan-400/40 text-cyan-300 hover:text-cyan-200 rounded-lg font-medium text-sm transition-all duration-200"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/4 hover:bg-white/8 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white rounded-lg font-medium text-sm transition-all duration-200"
               >
                 <FileDown size={15} />
                 {t.hero.downloadCv}
@@ -217,17 +219,6 @@ const Hero = () => {
               </div>
             </div>
 
-            {/* Tech badge pills */}
-            <div className="flex flex-wrap gap-2 justify-center" style={{ maxWidth: 280 }}>
-              {t.hero.techBadges.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 bg-white/[0.04] border border-white/8 rounded-md text-xs text-slate-400 font-mono hover:border-blue-500/30 hover:text-slate-200 hover:bg-blue-600/5 transition-all duration-200 cursor-default"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
           </motion.div>
         </motion.div>
 
@@ -239,7 +230,7 @@ const Hero = () => {
           className="flex justify-center mt-14"
         >
           <button
-            onClick={() => scrollTo('about')}
+            onClick={() => scrollTo('projects')}
             className="flex flex-col items-center gap-2 text-slate-400 transition-colors duration-300 group"
           >
             <span className="text-[10px] font-mono tracking-[0.2em] uppercase group-hover:text-slate-300 transition-colors">

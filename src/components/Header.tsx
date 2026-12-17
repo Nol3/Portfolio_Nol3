@@ -9,9 +9,9 @@ const Header = () => {
   const { t, lang, setLang } = useLang();
 
   const NAV_ITEMS = [
+    { label: t.header.projects, id: 'projects' },
     { label: t.header.about, id: 'about' },
     { label: t.header.experience, id: 'experience' },
-    { label: t.header.projects, id: 'projects' },
     { label: t.header.skills, id: 'skills' },
   ];
 
@@ -19,7 +19,7 @@ const Header = () => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 60);
 
-      const ids = ['contact', 'evidence', 'skills', 'projects', 'experience', 'approach', 'about', 'hero'];
+      const ids = ['contact', 'evidence', 'terminal', 'skills', 'experience', 'approach', 'about', 'projects', 'hero'];
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el && window.scrollY + 120 >= el.offsetTop) {

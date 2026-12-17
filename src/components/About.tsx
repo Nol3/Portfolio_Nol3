@@ -50,9 +50,6 @@ const About = () => {
             <p className="text-slate-400 leading-relaxed">
               {t.about.p2}
             </p>
-            <p className="text-slate-400 leading-relaxed">
-              {t.about.p3}
-            </p>
 
             {/* 42 link */}
             <div className="pt-2">
@@ -190,15 +187,18 @@ const About = () => {
           </div>
         </div>
 
-        {/* Certifications */}
-        <div className="mt-20">
-          <div className="flex items-center gap-4 mb-8">
-            <p className="text-slate-400 text-xs font-mono uppercase tracking-[0.2em] whitespace-nowrap">
-              {t.about.certificationsTitle}
-            </p>
-            <div className="flex-1 h-px bg-gradient-to-r from-white/8 to-transparent" />
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Certifications — plegadas para no alargar el muro de texto */}
+        <details className="group mt-20">
+          <summary className="flex cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+            <span className="text-slate-400 text-xs font-mono uppercase tracking-[0.2em] whitespace-nowrap">
+              {t.about.certificationsTitle} ({t.about.certifications.length})
+            </span>
+            <span className="flex-1 h-px bg-gradient-to-r from-white/8 to-transparent" />
+            <span className="text-slate-400 text-xs font-mono transition-transform group-open:rotate-180" aria-hidden="true">
+              ▾
+            </span>
+          </summary>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
             {t.about.certifications.map((item) => {
               const { year, name, org } = item;
               const link = 'link' in item ? item.link : undefined;
@@ -225,7 +225,7 @@ const About = () => {
               );
             })}
           </div>
-        </div>
+        </details>
       </div>
     </section>
   );

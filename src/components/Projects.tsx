@@ -19,18 +19,17 @@ import CountUp from './CountUp';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n/LanguageContext';
 import { chipIn, fadeUp, inView, staggerFast } from '../motion';
+import { PISCINA_URL, PISCINA_CASE_URL, PISCINA_REPO } from '../config/links';
 
 const F1_CASE = '/f1-steward/';
 const TP_DEMO = 'https://transpoker-nol3.fly.dev';
 const TP_CASE = '/transpoker/caso-estudio/';
 const POKEFORGE_DEMO = 'https://poke-api-9egb.vercel.app/';
 const POKEFORGE_REPO = 'https://github.com/Nol3/PokeApi_Globant';
-const PISCINA_DEMO = '/piscina-ciberseguridad-42/';
-const PISCINA_CASE = '/piscina-ciberseguridad-42/caso-estudio/';
-const PISCINA_REPO = 'https://github.com/Nol3/piscina-ciberseguridad-42';
 
 const TRIP_DEMO = 'https://trip-recommendator-two.vercel.app/';
 const TRIP_REPO = 'https://github.com/Nol3/TripRecommendator';
+const TRIP_CASE = '/trip-recommendator/caso-estudio/';
 
 const TRIP_MEDIA = [
   { id: 'home', src: '/projects/trip_recommendator.webp', width: 1440, height: 1180 },
@@ -684,7 +683,7 @@ const PiscinaSpotlight = () => {
 
             <div>
               <a
-                href={PISCINA_DEMO}
+                href={PISCINA_URL}
                 className="group block rounded-2xl overflow-hidden border border-cyan-400/20 bg-[#070b14] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)]"
                 aria-label={`${p.title} — ${p.demoLabel}`}
               >
@@ -727,7 +726,7 @@ const PiscinaSpotlight = () => {
 
         <div className="p-7 md:p-9 flex flex-wrap items-center gap-3">
           <a
-            href={PISCINA_DEMO}
+            href={PISCINA_URL}
             className="group inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 rounded-lg font-semibold text-sm transition-all duration-200 shadow-lg shadow-cyan-500/25"
           >
             <ExternalLink size={15} />
@@ -744,7 +743,7 @@ const PiscinaSpotlight = () => {
             {p.repoLabel}
           </a>
           <a
-            href={PISCINA_CASE}
+            href={PISCINA_CASE_URL}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-100 hover:border-cyan-300/50 hover:text-white text-sm font-medium transition-colors"
           >
             <FileText size={15} />
@@ -1067,6 +1066,13 @@ const TripSpotlight = () => {
             <ExternalLink size={15} />
             {p.demoLabel}
             <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+          </a>
+          <a
+            href={TRIP_CASE}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 text-slate-200 hover:text-white rounded-lg font-medium text-sm transition-all duration-200"
+          >
+            <FileText size={15} />
+            {p.caseLabel}
           </a>
           <a
             href={TRIP_REPO}

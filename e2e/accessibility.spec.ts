@@ -9,6 +9,7 @@ const PAGES = [
   { name: 'case-study', path: '/f1-steward/caso-estudio/' },
   { name: 'transpoker-case-study', path: '/transpoker/caso-estudio/' },
   { name: 'pokeforge-case-study', path: '/pokeforge/caso-estudio/' },
+  { name: 'trip-recommendator-case-study', path: '/trip-recommendator/caso-estudio/' },
   { name: 'piscina', path: '/piscina-ciberseguridad-42/' },
   { name: 'piscina-case-study', path: '/piscina-ciberseguridad-42/caso-estudio/' },
   { name: 'demo', path: '/demos/f1-steward/' },
