@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, BadgeCheck, Globe, Rocket } from 'lucide-react';
+import { ExternalLink, Github, BadgeCheck, Globe, Rocket, ShieldCheck } from 'lucide-react';
 import { SectionTitle } from './SectionTitle';
 import { fadeUp, inView, staggerContainer } from '../motion';
 import { useLang } from '../i18n/LanguageContext';
 
-const ICONS = [Rocket, Github, BadgeCheck, Globe];
+const ICONS = [Rocket, ShieldCheck, Github, BadgeCheck, Globe];
 
 const Evidence = () => {
   const { t } = useLang();
@@ -34,7 +34,7 @@ const Evidence = () => {
           initial="hidden"
           whileInView="visible"
           viewport={inView}
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          className="grid sm:grid-cols-2 lg:grid-cols-6 gap-5"
         >
           {ev.items.map((item, i) => {
             const Icon = ICONS[i % ICONS.length];
@@ -48,7 +48,9 @@ const Evidence = () => {
                 custom={i}
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                className="group card-glow rounded-2xl p-6 flex flex-col h-full"
+                className={`group card-glow rounded-2xl p-6 flex flex-col h-full ${
+                  i < 3 ? 'lg:col-span-2' : i === 4 ? 'sm:col-span-2 lg:col-span-3' : 'lg:col-span-3'
+                }`}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-600/20 transition-colors duration-300">

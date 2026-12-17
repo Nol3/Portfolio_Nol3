@@ -514,6 +514,13 @@ export const translations = {
           linkLabel: 'Abrir repositorio',
         },
         {
+          label: 'Proyecto abierto',
+          title: 'Piscina de Ciberseguridad 42 — 8 módulos y un portal',
+          desc: 'Monorepo MIT con los 8 módulos de la piscine de ciberseguridad de 42 y un anexo: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine. 230 comprobaciones verificadas, READMEs con ficha uniforme, laboratorios Docker, CI en verde y portal estático con catálogo filtrable y caso de estudio.',
+          link: 'https://nol3.vercel.app/piscina-ciberseguridad-42/',
+          linkLabel: 'Abrir el portal',
+        },
+        {
           label: 'Código fuente',
           title: '40+ repositorios públicos',
           desc: 'github.com/Nol3 — incluidos F1 Steward, el Escáner de Vulnerabilidades, Internet Limiter y el 42 Cursus completo, además de este portfolio. Código público y enlazado para que puedas juzgarlo tú mismo.',
@@ -1086,6 +1093,13 @@ export const translations = {
           desc: 'RAG over FIA regulations with verified citations, a LangGraph telemetry agent with HITL, a forensic steward that signs dossiers and deterministic triage. 545 tests green, 76.97 % coverage, GitHub Actions CI and MIT license.',
           link: 'https://github.com/Nol3/F1-Steward',
           linkLabel: 'Open repository',
+        },
+        {
+          label: 'Open-source project',
+          title: '42 Cybersecurity Piscine — 8 modules and a portal',
+          desc: 'MIT monorepo with the 8 modules of the 42 cybersecurity piscine plus a research annex: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor and Vaccine. 230 verified checks, uniform README data sheets, Docker labs, CI green and a static portal with a filterable catalogue and case study.',
+          link: 'https://nol3.vercel.app/piscina-ciberseguridad-42/',
+          linkLabel: 'Open the portal',
         },
         {
           label: 'Source code',

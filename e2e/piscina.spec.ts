@@ -75,4 +75,19 @@ test.describe('Piscina de Ciberseguridad 42 — portal y caso de estudio', () =>
     });
     expect(after).toBe(true);
   });
+
+  test('la sección Evidencia verificable enlaza el portal (ES y EN)', async ({ page }) => {
+    await page.goto('/?lang=es');
+    const evidence = page.locator('#evidence');
+    await evidence.scrollIntoViewIfNeeded();
+    await expect(evidence.locator('a[href="https://nol3.vercel.app/piscina-ciberseguridad-42/"]')).toBeVisible();
+    await expect(evidence).toContainText('Piscina de Ciberseguridad 42');
+    await expect(evidence).toContainText('230');
+    await expect(evidence.locator('.card-glow')).toHaveCount(5);
+
+    await page.goto('/?lang=en');
+    await evidence.scrollIntoViewIfNeeded();
+    await expect(evidence).toContainText('42 Cybersecurity Piscine');
+    await expect(evidence.locator('a[href="https://nol3.vercel.app/piscina-ciberseguridad-42/"]')).toBeVisible();
+  });
 });

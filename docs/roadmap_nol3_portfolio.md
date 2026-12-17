@@ -312,3 +312,17 @@ Runbook (cuando pase la cuota de 24 h):
 - **Motivo**: el dominio nol3.tech caducó; el portal de la piscine se sirve como subsitio estático del
   portfolio en Vercel (mismo origen, sin cuenta nueva) y mantiene espejo en GitHub Pages
   (`https://nol3.github.io/piscina-ciberseguridad-42/`).
+- **Evidencia verificable**: la sección `#evidence` incluye la tarjeta «Piscina de Ciberseguridad 42 — 8 módulos y un portal» (ES/EN); rejilla 3+2 (6 columnas) con 5 tarjetas.
+- **Indexación (2026-12-17, tras publicar el portal)**:
+  - Google Search Console: `sitemap.xml` reenviado → toast «Se ha enviado el sitemap correctamente»;
+    la tabla seguía mostrando 3 páginas descubiertas (se actualizará al releerlo; el sitemap tiene 7 URLs).
+  - Inspección de `https://nol3.vercel.app/piscina-ciberseguridad-42/`: «La URL no está en Google»
+    (Google no reconoce esta URL todavía). «Solicitar indexación» → **«Cuota superada… prueba mañana»**
+    (cupo diario por propiedad; afecta igual a `/piscina-ciberseguridad-42/caso-estudio/`). Reintentar
+    ambas mañana desde la cuenta propietaria.
+  - Bing/IndexNow: `POST https://api.indexnow.org/indexnow` con las 2 URLs nuevas → **HTTP 200**;
+    Bing Webmaster Tools no tenía sesión iniciada en el navegador local (solo «Sign In»), así que el
+    reenvío del sitemap en BWT queda pendiente para cuando haya sesión; IndexNow ya notificó a Bing.
+- **Difusión**: borradores (sin publicar) en `Desktop\Linkedin_MOMENTO\piscina-ciberseguridad-42\`
+  (`post-principal.txt`, `primer-comentario.txt`, `post-linkedin.md`, `2026-12-17_post_devto.md`).
+
