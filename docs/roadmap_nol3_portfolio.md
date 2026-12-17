@@ -385,13 +385,17 @@ Runbook (cuando pase la cuota de 24 h):
 - **Verificación**: `npm run typecheck` OK · `npm run lint` sin avisos · `npm run build` OK ·
   `npm run check:bundle` OK (JS 129,2 KiB < 140) · `npm run test:e2e` **21/21** · `npm run audit:axe`
   **10/10** · en vivo tras push: overflow 0 px y numeración 01–07 sin `#terminal`.
-- **Caso Escáner (tanda actual)**: las dos capturas del spotlight ya estaban en el caso desde `4565850`
+- **Caso Escáner**: las dos capturas del spotlight ya estaban en el caso desde `4565850`
   (dashboard y detalle del escaneo). Se añade una **tercera figura** con la página 2 real del PDF
-  (`public/projects/vuln_scanner_report.webp`, 1241×1584, 102 KB, recorte hasta «Top findings by
-  priority» para excluir el pie solapado que genera hoy el PDF del escáner). El PDF se obtuvo del
-  stack local en Docker (`/api/v1/reports/6/pdf`, 5 páginas) y se renderizó con `pdftoppm` a 150 dpi.
-  Se corrige además el overflow móvil **preexistente** de las tablas del caso de estudio
+  (`public/projects/vuln_scanner_report.webp`, 1241×1754, 112 KB). El PDF se obtuvo del stack local
+  en Docker (`/api/v1/reports/6/pdf`, 5 páginas) y se renderizó con `pdftoppm` a 150 dpi. Al revisarlo
+  se detectó que el pie fijo (`position: fixed`) se solapaba con la nota de fórmula (pág. 2) y con la
+  última fila de la tabla de vulnerabilidades (pág. 4): **corregido en `Escaner-de-vulnerabilidades`**
+  moviendo el pie a los margin boxes de `@page` (`@bottom-left`/`@bottom-right`, `@page :first` sin
+  pie) con `margin: 48px 48px 92px`, y permitiendo que las páginas de contenido fragmenten en vez de
+  desbordar; aserciones de regresión añadidas al test existente (170 tests siguen siendo 170). Se
+  corrige además el overflow móvil **preexistente** de las tablas del caso de estudio
   (`@media (max-width:700px) { table { display:block; overflow-x:auto } }`; en escritorio quedan a
   ancho completo) → a 390 px `scrollWidth == clientWidth`. Nuevo `e2e/escaner-vulnerabilidades.spec.ts`
   (spotlight + caso con 3 figuras + sin overflow a 390) añadido a `package.json` (`test:e2e`), y el caso
-  del Escáner entra por fin en `e2e/accessibility.spec.ts` (axe 10/10).
+  del Escáner entra en `e2e/accessibility.spec.ts` (axe 10/10).
