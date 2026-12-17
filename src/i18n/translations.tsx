@@ -155,10 +155,6 @@ export const translations = {
     projects: {
       section: '04 — Proyectos',
       title: 'Lo que he construido',
-      github: 'Código',
-      demo: 'Demo en vivo',
-      systems: 'Proyecto de sistemas / infraestructura',
-      personal: 'Proyecto personal de seguridad',
       allRepos: 'Ver todos los repositorios',
       featured: {
         badge: 'Proyecto principal · AI Engineering sobre datos reales de F1',
@@ -344,6 +340,46 @@ export const translations = {
         caseLabel: 'Caso de estudio',
         note: 'Demo local con Docker (run.sh): no hay instancia pública para no exponer un escáner de red. Uso autorizado únicamente.',
       },
+      trip: {
+        badge: 'Proyecto · Recomendador de viaje verificado',
+        status: ['En vivo', 'Open source · GPL-3.0', 'CI en verde'],
+        title: 'TripRecommendator',
+        subtitle: 'Tu próximo destino, con lugares reales, fuentes y un plan de día explicable',
+        description:
+          'Rediseño completo del proyecto original para Globant 42Málaga: catálogo verificado de 51 ciudades y 255 lugares (imprescindibles y joyas locales), búsqueda con autocompletado y un plan de día que se recalcula según tiempo, energía y movilidad. Cada ficha cita su fuente (Wikipedia, Wikidata o Wikivoyage) con fecha de verificación; fuera del catálogo se consulta OpenStreetMap y, si no hay un lugar real, se responde 422. Sin LLM en el camino crítico.',
+        points: [
+          {
+            title: 'Catálogo verificado, no inventado',
+            desc: '255 fichas en 51 ciudades con coordenadas, porqué, historia, foto con crédito y fuente fechada. 62 de las 102 joyas locales llevan además cita de guía local de Wikivoyage.',
+          },
+          {
+            title: 'Plan de día explicable',
+            desc: 'Con tiempo, energía y movilidad, el motor ordena las paradas con tiempos a pie reales (matriz Valhalla/OSM en las 51 ciudades) y explica cada decisión. El plan se comparte por URL y se dibuja como ruta en Leaflet.',
+          },
+          {
+            title: 'Honestidad como producto',
+            desc: 'Fuera del catálogo: Nominatim + Overpass; si no hay resultados, 422. Sin valoraciones inventadas, stepFree nulo cuando no está verificado y axe sin infracciones WCAG AA.',
+          },
+        ],
+        mediaTabsLabel: 'Vistas de TripRecommendator',
+        tabHome: 'Portada',
+        tabPlan: 'Plan de día',
+        mediaLabelHome: 'Portada: buscador, 51 ciudades y destinos recomendados',
+        mediaAltHome: 'Portada oscura de TripRecommendator con el titular «Tu próximo destino te está esperando», el buscador y tres tarjetas de destinos: Barcelona, Madrid y Valencia',
+        mediaLabelPlan: 'Plan de día en Madrid: 3 paradas, 230 min y el porqué de cada una',
+        mediaAltPlan: 'Panel Plan de día tras buscar Madrid: 3 paradas (Plaza Mayor, Puerta del Sol y Museo del Prado), 230 minutos totales y controles de tiempo, energía y movilidad',
+        highlights: ['Catálogo verificado', 'Tiempos a pie reales', 'Plan por reglas', 'Ruta en mapa', 'Axe AA'],
+        bullets: [
+          { value: '51', label: 'ciudades · 255 lugares con fuente y fecha de verificación' },
+          { value: '41', label: 'tests unitarios (Vitest) + 6 e2e Playwright en verde' },
+          { value: '51/51', label: 'ciudades con tiempos a pie reales sobre calles OSM' },
+          { value: '0', label: 'IA en el camino crítico · 0 infracciones axe' },
+        ],
+        stack: ['Express', 'Node.js', 'JavaScript', 'Leaflet', 'Valhalla · OSM', 'Nominatim · Overpass', 'Wikidata · Wikivoyage', 'Vercel', 'Vitest', 'Playwright'],
+        demoLabel: 'Abrir la app',
+        repoLabel: 'Ver código en GitHub',
+        note: 'Proyecto original para Globant 42Málaga, rehecho con catálogo y motor de plan propios. Login solo opcional.',
+      },
       piscina: {
         badge: 'Proyecto · Piscina de Ciberseguridad 42',
         status: ['En vivo', 'Open source · MIT', '8 proyectos'],
@@ -396,28 +432,6 @@ export const translations = {
           { title: 'Net_practice', desc: 'Diseño de redes TCP/IP: direccionamiento, subredes y enrutamiento.', repo: 'https://github.com/Nol3/Net_practice' },
         ],
       },
-      items: [
-        {
-          title: 'Escáner de Vulnerabilidades',
-          description: 'Workbench de evaluación de red autorizada en 3 capas (C → FastAPI → Next.js). Motor TCP SYN con sockets crudos y CAP_NET_RAW, banner grabbing, enriquecimiento CPE-first contra NVD con fallback a palabra clave y prioridad explicable por CVE (CVSS · EPSS · CISA KEV · confianza del match). Backend con RBAC, TOTP, cookies httpOnly, política de alcance por CIDR, Celery + Redis, auditoría y métricas; informes PDF con resumen ejecutivo/alcance y CSV. CI en verde: 170 tests backend (92%), Playwright + axe; UDP no soportado y rechazado explícitamente.',
-          tags: ['C', 'Raw Sockets', 'FastAPI', 'Celery / Redis', 'CPE / NVD', 'EPSS / KEV', 'Next.js', 'Playwright'],
-        },
-        {
-          title: 'Limitador de Ancho de Banda',
-          description: 'Gestor de tráfico IP a nivel kernel para Windows. Interceptación de paquetes con el driver WinDivert, algoritmo Token Bucket con burst de 20 ms y Active Queue Management que descarta paquetes si la latencia supera 30 ms (anti-bufferbloat). Exclusión automática de LAN local y empaquetado como ejecutable autónomo con elevación UAC nativa.',
-          tags: ['Python', 'WinDivert', 'Kernel', 'Token Bucket', 'AQM', 'PyInstaller'],
-        },
-        {
-          title: 'TripRecommendator',
-          description: 'Plataforma de recomendaciones de viaje impulsada por IA. Integra múltiples APIs externas para generar sugerencias personalizadas de destinos. Arquitectura orientada a servicios con gestión asíncrona de peticiones y respuestas de LLM.',
-          tags: ['JavaScript', 'API Integration', 'AI / LLM', 'Vercel'],
-        },
-        {
-          title: 'PokéAPI Explorer',
-          description: 'Aplicación React con tipado estricto TypeScript que consume la PokéAPI y genera imágenes complementarias mediante IA. Implementa gestión de estado eficiente, lazy loading de recursos y renders optimizados. Desplegada en Vercel con CI automático.',
-          tags: ['React', 'TypeScript', 'AI Images', 'Vite', 'REST API'],
-        },
-      ],
     },
     skills: {
       section: '05 — Habilidades',
@@ -487,8 +501,9 @@ export const translations = {
         '     demo: https://transpoker-nol3.fly.dev',
         '03 · Escáner de Vulnerabilidades — C (raw sockets) + FastAPI + React 19',
         '     https://github.com/Nol3/Escaner-de-vulnerabilidades',
-        '04 · Limitador de Ancho de Banda — Python + WinDivert a nivel kernel',
-        '     https://github.com/Nol3/Internet_Limiter',
+        '04 · TripRecommendator — 51 ciudades y 255 lugares verificados + plan de día',
+        '     demo: https://trip-recommendator-two.vercel.app/',
+        '     https://github.com/Nol3/TripRecommendator',
         '05 · minishell — shell POSIX en C: parsing, pipes y señales',
         '     https://github.com/Nol3/Minishell',
       ],
@@ -771,10 +786,6 @@ export const translations = {
     projects: {
       section: '04 — Projects',
       title: 'What I\'ve built',
-      github: 'Code',
-      demo: 'Live demo',
-      systems: 'Systems / infrastructure project',
-      personal: 'Personal security project',
       allRepos: 'View all repositories',
       featured: {
         badge: 'Flagship project · AI engineering on real F1 data',
@@ -960,6 +971,46 @@ export const translations = {
         caseLabel: 'Case study',
         note: 'Local Docker demo (run.sh): no public instance, to avoid exposing a network scanner. Authorized use only.',
       },
+      trip: {
+        badge: 'Project · Verified travel recommender',
+        status: ['Live', 'Open source · GPL-3.0', 'CI green'],
+        title: 'TripRecommendator',
+        subtitle: 'Your next destination, with real places, sources and an explainable day plan',
+        description:
+          'Full redesign of the original Globant 42Málaga project: a verified catalogue of 51 cities and 255 places (must-sees and local gems), autocomplete search and a day plan that recalculates from time, energy and mobility. Every entry cites its source (Wikipedia, Wikidata or Wikivoyage) with a verification date; outside the catalogue it queries OpenStreetMap and returns an honest 422 when there is no real place. No LLM in the critical path.',
+        points: [
+          {
+            title: 'Verified catalogue, not invented',
+            desc: '255 entries across 51 cities with coordinates, why-visit, story, credited photo and dated source. 62 of the 102 local gems also carry a local-guide quote from Wikivoyage.',
+          },
+          {
+            title: 'Explainable day plan',
+            desc: 'Given time, energy and mobility, the engine orders stops with real walking times (Valhalla/OSM matrix in all 51 cities) and explains every decision. The plan is shareable via URL and drawn as a route in Leaflet.',
+          },
+          {
+            title: 'Honesty as a feature',
+            desc: 'Outside the catalogue: Nominatim + Overpass; no results, 422. No invented ratings, stepFree null when unverified, and axe with zero WCAG AA violations.',
+          },
+        ],
+        mediaTabsLabel: 'TripRecommendator views',
+        tabHome: 'Home',
+        tabPlan: 'Day plan',
+        mediaLabelHome: 'Home: search, 51 cities and recommended destinations',
+        mediaAltHome: 'Dark TripRecommendator home with the headline “Tu próximo destino te está esperando”, the search bar and three destination cards: Barcelona, Madrid and Valencia',
+        mediaLabelPlan: 'Day plan in Madrid: 3 stops, 230 min and the reason for each one',
+        mediaAltPlan: 'Day plan panel after searching Madrid: 3 stops (Plaza Mayor, Puerta del Sol and Museo del Prado), 230 total minutes and time, energy and mobility controls',
+        highlights: ['Verified catalogue', 'Real walking times', 'Rule-based plan', 'Route on map', 'Axe AA'],
+        bullets: [
+          { value: '51', label: 'cities · 255 places with source and verification date' },
+          { value: '41', label: 'unit tests (Vitest) + 6 Playwright e2e green' },
+          { value: '51/51', label: 'cities with real walking times over OSM streets' },
+          { value: '0', label: 'LLM in the critical path · 0 axe violations' },
+        ],
+        stack: ['Express', 'Node.js', 'JavaScript', 'Leaflet', 'Valhalla · OSM', 'Nominatim · Overpass', 'Wikidata · Wikivoyage', 'Vercel', 'Vitest', 'Playwright'],
+        demoLabel: 'Open the app',
+        repoLabel: 'View code on GitHub',
+        note: 'Original Globant 42Málaga project, rebuilt with its own catalogue and planning engine. Login optional.',
+      },
       piscina: {
         badge: 'Project · 42 Cybersecurity Piscine',
         status: ['Live', 'Open source · MIT', '8 projects'],
@@ -1012,28 +1063,6 @@ export const translations = {
           { title: 'Net_practice', desc: 'TCP/IP network design: addressing, subnets and routing.', repo: 'https://github.com/Nol3/Net_practice' },
         ],
       },
-      items: [
-        {
-          title: 'Vulnerability Scanner',
-          description: 'Authorized network assessment workbench in 3 layers (C → FastAPI → Next.js). TCP SYN engine with raw sockets and CAP_NET_RAW, banner grabbing, CPE-first NVD enrichment with keyword fallback and explainable per-CVE priority (CVSS · EPSS · CISA KEV · match confidence). Backend with RBAC, TOTP, httpOnly cookies, CIDR scope policy, Celery + Redis, audit logging and metrics; PDF reports with executive summary/scope and CSV. CI green: 170 backend tests (92%), Playwright + axe; UDP unsupported and explicitly rejected.',
-          tags: ['C', 'Raw Sockets', 'FastAPI', 'Celery / Redis', 'CPE / NVD', 'EPSS / KEV', 'Next.js', 'Playwright'],
-        },
-        {
-          title: 'Bandwidth Limiter',
-          description: 'Kernel-level IP traffic manager for Windows. Packet interception with the WinDivert driver, Token Bucket algorithm with 20 ms burst and Active Queue Management dropping packets when latency exceeds 30 ms (anti-bufferbloat). Automatic LAN exclusion and standalone executable with native UAC elevation.',
-          tags: ['Python', 'WinDivert', 'Kernel', 'Token Bucket', 'AQM', 'PyInstaller'],
-        },
-        {
-          title: 'TripRecommendator',
-          description: 'AI-powered travel recommendation platform. Integrates multiple external APIs to generate personalized destination suggestions. Service-oriented architecture with asynchronous handling of requests and LLM responses.',
-          tags: ['JavaScript', 'API Integration', 'AI / LLM', 'Vercel'],
-        },
-        {
-          title: 'PokéAPI Explorer',
-          description: 'React app with strict TypeScript that consumes the PokéAPI and generates complementary images with AI. Efficient state management, resource lazy loading and optimized renders. Deployed on Vercel with automatic CI.',
-          tags: ['React', 'TypeScript', 'AI Images', 'Vite', 'REST API'],
-        },
-      ],
     },
     skills: {
       section: '05 — Skills',
@@ -1103,8 +1132,9 @@ export const translations = {
         '     demo: https://transpoker-nol3.fly.dev',
         '03 · Vulnerability Scanner — C (raw sockets) + FastAPI + React 19',
         '     https://github.com/Nol3/Escaner-de-vulnerabilidades',
-        '04 · Bandwidth Limiter — Python + WinDivert at kernel level',
-        '     https://github.com/Nol3/Internet_Limiter',
+        '04 · TripRecommendator — 51 cities and 255 verified places + day plan',
+        '     demo: https://trip-recommendator-two.vercel.app/',
+        '     https://github.com/Nol3/TripRecommendator',
         '05 · minishell — POSIX shell in C: parsing, pipes and signals',
         '     https://github.com/Nol3/Minishell',
       ],

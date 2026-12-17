@@ -51,12 +51,35 @@ test.describe('Portfolio Nol3 — home', () => {
     await expect(pf.locator('img[src="/projects/pokeforge-card.png"]')).toBeVisible();
     await expect(pf.locator('a[href="/pokeforge/caso-estudio/"]').first()).toBeVisible();
 
-    const afterExisting = await page.locator('#projects').evaluate((section) => {
-      const cards = section.querySelector('.space-y-8');
+    const afterTrip = await page.locator('#projects').evaluate((section) => {
+      const trip = section.querySelector('#trip-recommendator');
       const spotlight = section.querySelector('#pokeforge');
-      if (!cards || !spotlight) return false;
-      return Boolean(cards.compareDocumentPosition(spotlight) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (!trip || !spotlight) return false;
+      return Boolean(trip.compareDocumentPosition(spotlight) & Node.DOCUMENT_POSITION_FOLLOWING);
     });
-    expect(afterExisting).toBe(true);
+    expect(afterTrip).toBe(true);
+  });
+
+  test('TripRecommendator es un spotlight nuevo con portada y plan de día (y sin tarjetas antiguas)', async ({ page }) => {
+    await page.goto('/?lang=es');
+    const trip = page.locator('#trip-recommendator');
+    await trip.scrollIntoViewIfNeeded();
+    await expect(trip).toBeVisible();
+    await expect(trip).toContainText('TripRecommendator');
+    await expect(trip).toContainText('255');
+    await expect(trip.locator('a[href="https://trip-recommendator-two.vercel.app/"]').first()).toBeVisible();
+    await expect(trip.locator('a[href="https://github.com/Nol3/TripRecommendator"]').first()).toBeVisible();
+    await expect(trip.locator('img[src="/projects/trip_recommendator.webp"]')).toBeVisible();
+
+    await trip.getByRole('tab', { name: 'Plan de día' }).click();
+    await expect(trip.locator('img[src="/projects/trip_recommendator_plan.webp"]')).toBeVisible();
+    await expect(trip).toContainText('230');
+
+    // Las cuatro tarjetas antiguas (01–04) ya no se renderizan
+    await expect(page.locator('#projects .space-y-8')).toHaveCount(0);
+    const projectsText = (await page.locator('#projects').innerText()).replace(/\s+/g, ' ');
+    expect(projectsText).not.toContain('Limitador de Ancho de Banda');
+    expect(projectsText).not.toContain('PokéAPI Explorer');
+    expect(projectsText).not.toContain('Plataforma de recomendaciones de viaje impulsada por IA');
   });
 });

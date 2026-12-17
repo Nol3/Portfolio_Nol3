@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ExternalLink,
@@ -11,6 +11,7 @@ import {
   Smartphone,
   Sparkles,
   Layers,
+  MapPin,
   ShieldCheck,
 } from 'lucide-react';
 import TiltCard from './TiltCard';
@@ -18,63 +19,6 @@ import CountUp from './CountUp';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useLang } from '../i18n/LanguageContext';
 import { chipIn, fadeUp, inView, staggerFast } from '../motion';
-
-interface Project {
-  id: number;
-  num: string;
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  github?: string;
-  demo?: string;
-  personal?: boolean;
-  accentFrom: string;
-  accentTo: string;
-  borderColor: string;
-}
-
-const PROJECTS: Omit<Project, 'title' | 'description' | 'tags'>[] = [
-  {
-    id: 1,
-    num: '01',
-    image: '/projects/vuln_scanner.png',
-    github: 'https://github.com/Nol3/Escaner-de-vulnerabilidades',
-    personal: true,
-    accentFrom: 'from-blue-500/15',
-    accentTo: 'to-cyan-500/5',
-    borderColor: 'border-blue-500/15',
-  },
-  {
-    id: 2,
-    num: '02',
-    image: '/projects/limiter.png',
-    github: 'https://github.com/Nol3/Internet_Limiter',
-    accentFrom: 'from-cyan-500/15',
-    accentTo: 'to-blue-500/5',
-    borderColor: 'border-cyan-500/15',
-  },
-  {
-    id: 3,
-    num: '03',
-    image: '/projects/trip_recommendator.png',
-    github: 'https://github.com/Nol3/TripRecommendator',
-    demo: 'https://trip-recommendator-two.vercel.app/',
-    accentFrom: 'from-blue-500/15',
-    accentTo: 'to-cyan-500/5',
-    borderColor: 'border-blue-500/15',
-  },
-  {
-    id: 4,
-    num: '04',
-    image: '/projects/pokeapi.png',
-    github: 'https://github.com/Nol3/PokeApi_Globant',
-    demo: 'https://poke-api-9egb.vercel.app/',
-    accentFrom: 'from-cyan-500/15',
-    accentTo: 'to-blue-500/5',
-    borderColor: 'border-cyan-500/15',
-  },
-];
 
 const F1_CASE = '/f1-steward/';
 const TP_DEMO = 'https://transpoker-nol3.fly.dev';
@@ -84,6 +28,14 @@ const POKEFORGE_REPO = 'https://github.com/Nol3/PokeApi_Globant';
 const PISCINA_DEMO = '/piscina-ciberseguridad-42/';
 const PISCINA_CASE = '/piscina-ciberseguridad-42/caso-estudio/';
 const PISCINA_REPO = 'https://github.com/Nol3/piscina-ciberseguridad-42';
+
+const TRIP_DEMO = 'https://trip-recommendator-two.vercel.app/';
+const TRIP_REPO = 'https://github.com/Nol3/TripRecommendator';
+
+const TRIP_MEDIA = [
+  { id: 'home', src: '/projects/trip_recommendator.webp', width: 1440, height: 1180 },
+  { id: 'plan', src: '/projects/trip_recommendator_plan.webp', width: 1440, height: 760 },
+] as const;
 
 const LEGEND_DOT: Record<string, string> = {
   blue: 'bg-blue-400',
@@ -953,146 +905,185 @@ const ScannerSpotlight = () => {
   );
 };
 
-const ProjectCard = ({ project, content, reversed }: { project: (typeof PROJECTS)[number]; content: { title: string; description: string; tags: string[] }; reversed: boolean }) => {
-  const { ref, visible } = useScrollReveal(0.08);
+/** Spotlight de TripRecommendator: rediseño con catálogo verificado, dos capturas y plan de día. */
+const TripSpotlight = () => {
   const { t } = useLang();
-  const openRepo = () => {
-    if (project.github) {
-      window.open(project.github, '_blank', 'noopener,noreferrer');
-    }
-  };
-  const stopClick = (e: React.MouseEvent) => e.stopPropagation();
+  const p = t.projects.trip;
+  const [view, setView] = useState<(typeof TRIP_MEDIA)[number]['id']>('home');
+  const media = TRIP_MEDIA.find((m) => m.id === view) ?? TRIP_MEDIA[0];
+  const label = view === 'home' ? p.mediaLabelHome : p.mediaLabelPlan;
+  const alt = view === 'home' ? p.mediaAltHome : p.mediaAltPlan;
+  const tabLabel = (id: (typeof TRIP_MEDIA)[number]['id']) =>
+    id === 'home' ? p.tabHome : p.tabPlan;
 
   return (
-    <div
-      ref={ref}
-      className={`reveal ${visible ? 'visible' : ''} group relative`}
-      style={{ transitionDelay: `${project.id * 80}ms` }}
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={inView}
+      className="mb-12"
+      id="trip-recommendator"
     >
       <TiltCard
-        intensity={3}
-        className={`spotlight relative grid md:grid-cols-[1fr_1.15fr] rounded-2xl overflow-hidden border ${project.borderColor} bg-card hover:bg-card-hover transition-all duration-500 hover:border-opacity-40 ${project.github ? 'cursor-pointer' : ''}`}
-        style={{ direction: reversed ? 'rtl' : 'ltr' }}
-        role={project.github ? 'link' : undefined}
-        tabIndex={project.github ? 0 : undefined}
-        aria-label={project.github ? content.title : undefined}
-        onClick={openRepo}
-        onKeyDown={(e) => {
-          if (project.github && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            openRepo();
-          }
-        }}
+        intensity={1.1}
+        className="spotlight relative rounded-3xl overflow-hidden border border-violet-400/25 bg-gradient-to-br from-violet-500/[0.08] via-fuchsia-500/[0.04] to-card"
       >
-        {/* Image */}
-        <div className="relative overflow-hidden" style={{ direction: 'ltr' }}>
-          <img
-            src={project.image}
-            alt={content.title}
-            loading="lazy"
-            className="w-full h-52 md:h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-          />
-          {/* Gradient overlays */}
-          <div
-            className={`absolute inset-0 bg-gradient-to-t ${project.accentFrom} ${project.accentTo} mix-blend-screen pointer-events-none`}
-          />
-          <div
-            className={`absolute inset-0 ${reversed ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-transparent to-card pointer-events-none`}
-          />
-          {/* Quick-action badges */}
-          <div className="absolute top-4 left-4 flex gap-2">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={stopClick}
-                className="w-8 h-8 bg-[#050a18]/80 backdrop-blur-sm rounded-lg flex items-center justify-center text-slate-400 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-200"
-                aria-label="GitHub"
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300" />
+
+        <div className="p-7 md:p-9">
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-400/30 text-[11px] font-mono text-violet-200">
+              <MapPin size={12} />
+              {p.badge}
+            </span>
+            {p.status.map((s, i) => (
+              <span
+                key={s}
+                className={`px-2.5 py-1 rounded-full border text-[11px] font-mono ${
+                  i === p.status.length - 1
+                    ? 'border-white/10 bg-white/[0.03] text-slate-300'
+                    : 'border-emerald-400/25 bg-emerald-400/[0.07] text-emerald-300'
+                }`}
               >
-                <Github size={14} />
-              </a>
-            )}
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={stopClick}
-                className="w-8 h-8 bg-[#050a18]/80 backdrop-blur-sm rounded-lg flex items-center justify-center text-slate-400 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-200"
-                aria-label="Demo"
-              >
-                <ExternalLink size={14} />
-              </a>
-            )}
+                {s}
+              </span>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 items-start">
+            <div>
+              <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight">{p.title}</h3>
+              <p className="mt-2 text-violet-200/90 text-base md:text-lg font-medium leading-snug">{p.subtitle}</p>
+              <p className="mt-4 text-slate-400 text-sm leading-relaxed">{p.description}</p>
+
+              <ul className="mt-6 space-y-3.5">
+                {p.points.map((d, i) => (
+                  <li key={d.title} className="flex gap-3">
+                    <span className="mt-0.5 w-5 h-5 rounded-md bg-violet-500/10 border border-violet-400/25 text-violet-200 text-[10px] font-mono flex items-center justify-center flex-shrink-0">
+                      {i + 1}
+                    </span>
+                    <p className="text-sm text-slate-400 leading-relaxed">
+                      <span className="text-white font-medium">{d.title}.</span> {d.desc}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {p.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 bg-violet-500/[0.06] border border-violet-400/15 rounded text-[11px] text-violet-100/70 font-mono"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              {/* Capturas conmutables: portada / plan de día */}
+              <div className="rounded-2xl overflow-hidden border border-violet-400/20 bg-[#070b14] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)]">
+                <a
+                  href={TRIP_DEMO}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                  aria-label={`${p.title} — ${p.demoLabel}`}
+                >
+                  <img
+                    key={media.id}
+                    src={media.src}
+                    alt={alt}
+                    width={media.width}
+                    height={media.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto group-hover:scale-[1.01] transition-transform duration-500"
+                  />
+                </a>
+                <div
+                  role="tablist"
+                  aria-label={p.mediaTabsLabel}
+                  className="flex gap-1.5 border-t border-white/[0.06] bg-white/[0.015] px-3 py-2"
+                >
+                  {TRIP_MEDIA.map((m) => {
+                    const selected = view === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => setView(m.id)}
+                        className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                          selected
+                            ? 'border-violet-400/35 bg-violet-500/[0.12] text-violet-100'
+                            : 'border-transparent text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {tabLabel(m.id)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <p className="mt-3 text-center text-[11px] font-mono text-slate-400">↳ {label}</p>
+
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {p.highlights.map((h) => (
+                  <span
+                    key={h}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 text-[11px] font-mono text-slate-300"
+                  >
+                    <Layers size={11} className="text-violet-300" />
+                    {h}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Content */}
-        <div className="p-8 flex flex-col justify-center" style={{ direction: 'ltr' }}>
-          <p className="text-blue-400/60 font-mono text-xs mb-3 tracking-widest">{project.num}</p>
-          <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors duration-300">
-            {content.title}
-          </h3>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6">{content.description}</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/[0.06] border-y border-white/[0.06] bg-white/[0.015]">
+          {p.bullets.map((b) => (
+            <div key={b.label} className="px-5 md:px-6 py-5">
+              <div className="text-2xl md:text-3xl font-bold text-gradient font-mono">
+                <CountUp value={b.value} />
+              </div>
+              <div className="text-[11px] text-slate-400 leading-snug mt-1">{b.label}</div>
+            </div>
+          ))}
+        </div>
 
-          {/* Tags */}
-          <motion.div
-            variants={staggerFast}
-            initial="hidden"
-            whileInView="visible"
-            viewport={inView}
-            className="flex flex-wrap gap-2 mb-6"
+        <div className="p-7 md:p-9 flex flex-wrap items-center gap-3">
+          <a
+            href={TRIP_DEMO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 bg-violet-400 hover:bg-violet-300 text-slate-950 rounded-lg font-semibold text-sm transition-all duration-200 shadow-lg shadow-violet-500/25"
           >
-            {content.tags.map((tag) => (
-              <motion.span
-                key={tag}
-                variants={chipIn}
-                className="px-2.5 py-1 bg-blue-600/[0.06] border border-blue-500/12 rounded text-xs text-blue-300/60 font-mono"
-              >
-                {tag}
-              </motion.span>
-            ))}
-          </motion.div>
-
-          {/* Links */}
-          <div className="flex gap-4 items-center">
-            {project.github ? (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={stopClick}
-                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white text-sm transition-colors duration-200"
-              >
-                <Github size={14} />
-                {t.projects.github}
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 text-slate-400 text-xs font-mono uppercase tracking-wide">
-                {t.projects.personal}
-              </span>
-            )}
-            {project.demo ? (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={stopClick}
-                className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 text-sm font-medium transition-colors duration-200"
-              >
-                {t.projects.demo}
-                <ArrowUpRight size={14} />
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 text-slate-400 text-xs font-mono uppercase tracking-wide">
-                {project.personal ? t.projects.personal : t.projects.systems}
-              </span>
-            )}
-          </div>
+            <ExternalLink size={15} />
+            {p.demoLabel}
+            <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+          </a>
+          <a
+            href={TRIP_REPO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 text-slate-200 hover:text-white rounded-lg font-medium text-sm transition-all duration-200"
+          >
+            <Github size={15} />
+            {p.repoLabel}
+          </a>
+          <p className="lg:ml-auto inline-flex items-start gap-2 text-[11px] font-mono text-slate-400 max-w-xs leading-relaxed">
+            <Lock size={11} className="mt-0.5 flex-shrink-0" />
+            {p.note}
+          </p>
         </div>
       </TiltCard>
-    </div>
+    </motion.div>
   );
 };
 
@@ -1124,20 +1115,11 @@ const Projects = () => {
         <Featured />
         <TransPokerFeatured />
 
-        {/* Cards */}
-        <div className="space-y-8">
-          {PROJECTS.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              content={t.projects.items[i]}
-              reversed={i % 2 === 1}
-            />
-          ))}
-        </div>
-
         {/* Escáner de Vulnerabilidades — ficha y caso de estudio */}
         <ScannerSpotlight />
+
+        {/* TripRecommendator — rediseño con catálogo verificado y plan de día */}
+        <TripSpotlight />
 
         {/* PokéForge — spotlight debajo de los proyectos ya publicados */}
         <PokeforgeSpotlight />

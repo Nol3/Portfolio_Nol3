@@ -110,21 +110,23 @@
             "@type": "SoftwareApplication",
             "name": "Escáner de Vulnerabilidades",
             "applicationCategory": "SecurityApplication",
-            "description": "Plataforma de seguridad enterprise en tres capas: motor de escaneo en C con raw sockets (TCP SYN stealth, UDP, banner grabbing), backend FastAPI con correlación de CVEs contra NVD y dashboard de riesgo CVSS en React.",
+            "description": "Workbench de evaluación autorizada en tres capas: motor TCP SYN en C con sockets crudos, backend FastAPI + Celery y dashboard Next.js. Matching CPE-first contra NVD con fallback a palabra clave, prioridad explicable 0–100 (CVSS, EPSS, CISA KEV y confianza del match), RBAC y TOTP, alcance por CIDR, informes PDF/CSV y 170 tests backend.",
             "programmingLanguage": ["C", "Python", "TypeScript"],
-            "url": "https://github.com/Nol3/Escaner-de-vulnerabilidades"
+            "url": "https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/",
+            "sameAs": ["https://github.com/Nol3/Escaner-de-vulnerabilidades"]
           }
         },
         {
           "@type": "ListItem",
           "position": 3,
           "item": {
-            "@type": "SoftwareApplication",
-            "name": "Limitador de Ancho de Banda a nivel kernel",
-            "applicationCategory": "UtilitiesApplication",
-            "description": "Gestor de tráfico IP para Windows sobre el driver WinDivert: Token Bucket con ráfagas de 20 ms y Active Queue Management que elimina el bufferbloat.",
-            "programmingLanguage": "Python",
-            "url": "https://github.com/Nol3/Internet_Limiter"
+            "@type": "WebApplication",
+            "name": "TripRecommendator",
+            "applicationCategory": "TravelApplication",
+            "description": "Recomendador de viaje con catálogo verificado de 51 ciudades y 255 lugares (fuente y fecha de verificación), tiempos a pie reales sobre OpenStreetMap y un plan de día explicable que se recalcula con tiempo, energía y movilidad. Sin LLM en el camino crítico.",
+            "programmingLanguage": ["JavaScript", "Node.js"],
+            "url": "https://trip-recommendator-two.vercel.app/",
+            "sameAs": ["https://github.com/Nol3/TripRecommendator"]
           }
         },
         {

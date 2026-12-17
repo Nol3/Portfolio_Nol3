@@ -68,10 +68,10 @@ test.describe('Piscina de Ciberseguridad 42 — portal y caso de estudio', () =>
     await expect(block.locator('a[href="/piscina-ciberseguridad-42/caso-estudio/"]').first()).toBeVisible();
     await expect(block.locator('img[src="/projects/piscina-ciberseguridad-42.png"]')).toBeVisible();
     const after = await page.locator('#projects').evaluate((section) => {
-      const cards = section.querySelector('.space-y-8');
+      const trip = section.querySelector('#trip-recommendator');
       const spotlight = section.querySelector('#piscina-ciberseguridad-42');
-      if (!cards || !spotlight) return false;
-      return Boolean(cards.compareDocumentPosition(spotlight) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (!trip || !spotlight) return false;
+      return Boolean(trip.compareDocumentPosition(spotlight) & Node.DOCUMENT_POSITION_FOLLOWING);
     });
     expect(after).toBe(true);
   });

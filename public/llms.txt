@@ -21,6 +21,15 @@
 - Ficha: https://nol3.vercel.app/#transpoker
 
 
+# TripRecommendator — recomendador de viaje verificado con plan de día
+
+> Catálogo verificado de 51 ciudades y 255 lugares (imprescindibles y joyas locales) con coordenadas, fuente fechada y foto con crédito. Tiempos a pie reales (Valhalla/OSM) y plan de día explicable según tiempo, energía y movilidad; el plan se comparte por URL y se dibuja como ruta en el mapa. Sin LLM en el camino crítico.
+
+- App: https://trip-recommendator-two.vercel.app/
+- Ficha: https://nol3.vercel.app/#trip-recommendator
+- Código (GPL-3.0): https://github.com/Nol3/TripRecommendator
+
+
 # PokéForge AI — creador de criaturas con IA y cartas TCG
 
 > Describe una criatura imposible y PokéForge la ilustra con FLUX.2 o Nano Banana, le asigna stats y ataques deterministas y la convierte en una carta TCG coleccionable con holo interactivo, colección GitHub y export PNG 1575×2200.
