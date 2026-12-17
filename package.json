@@ -9,7 +9,7 @@
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:e2e": "npm run build && playwright test e2e/portfolio.spec.ts e2e/f1-steward.spec.ts e2e/transpoker.spec.ts e2e/pokeforge.spec.ts",
+    "test:e2e": "npm run build && playwright test e2e/portfolio.spec.ts e2e/f1-steward.spec.ts e2e/transpoker.spec.ts e2e/pokeforge.spec.ts e2e/piscina.spec.ts",
     "audit:axe": "npm run build && playwright test e2e/accessibility.spec.ts",
     "audit:lighthouse": "node scripts/audit-lighthouse.mjs",
     "audit": "npm run test:e2e && npm run audit:axe && npm run audit:bundle && npm run audit:lighthouse",

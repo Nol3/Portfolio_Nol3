@@ -29,3 +29,14 @@
 - Caso de estudio: https://nol3.vercel.app/pokeforge/caso-estudio/
 - Ficha: https://nol3.vercel.app/#pokeforge
 - Código: https://github.com/Nol3/PokeApi_Globant
+
+
+# Piscina de Ciberseguridad 42 — 8 módulos + anexo en un monorepo
+
+> Piscine Pedago de Ciberseguridad de 42 (Málaga): Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine, más un anexo de investigación. 230 comprobaciones verificadas, READMEs con ficha uniforme, documentación de estudio y defensa, tests, laboratorios Docker y portal estático con catálogo filtrable.
+
+- Portal: https://nol3.vercel.app/piscina-ciberseguridad-42/
+- Caso de estudio: https://nol3.vercel.app/piscina-ciberseguridad-42/caso-estudio/
+- Ficha: https://nol3.vercel.app/#piscina-ciberseguridad-42
+- Código (MIT): https://github.com/Nol3/piscina-ciberseguridad-42
+- Releases por módulo: https://github.com/Nol3/piscina-ciberseguridad-42/releases

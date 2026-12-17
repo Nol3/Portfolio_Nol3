@@ -295,3 +295,20 @@ Runbook (cuando pase la cuota de 24 h):
 4. (Opcional) añadir más casos de estudio con el patrón ya probado (TransPoker) y mantener el
    presupuesto de bundles.
 5. Mantener sincronía con `F1_steward/docs/roadmap_f1_steward.md`.
+
+
+## 10 · Añadido 2026-12-17 — Piscina de Ciberseguridad 42 (portal en el portfolio)
+
+- **Qué se añadió**: spotlight «Piscina de Ciberseguridad 42» en `src/components/Projects.tsx`
+  (`#piscina-ciberseguridad-42`) después de PokéForge, con copy ES/EN en
+  `src/i18n/translations.tsx` (`projects.piscina`), imagen `public/projects/piscina-ciberseguridad-42.png`
+  y el portal estático copiado en `public/piscina-ciberseguridad-42/` (portada + caso de estudio + assets;
+  fuente: `Nol3/piscina-ciberseguridad-42/docs/`).
+- **URLs nuevas**: `https://nol3.vercel.app/piscina-ciberseguridad-42/` y
+  `https://nol3.vercel.app/piscina-ciberseguridad-42/caso-estudio/` — añadidas a
+  `public/sitemap.xml`, `public/llms.txt`, README e `index.html` (JSON-LD, ItemList posición 5).
+- **Pruebas**: `e2e/piscina.spec.ts` incluido en `test:e2e`; las dos URLs nuevas añadidas a
+  `e2e/accessibility.spec.ts` (axe) y a `scripts/audit-lighthouse.mjs`.
+- **Motivo**: el dominio nol3.tech caducó; el portal de la piscine se sirve como subsitio estático del
+  portfolio en Vercel (mismo origen, sin cuenta nueva) y mantiene espejo en GitHub Pages
+  (`https://nol3.github.io/piscina-ciberseguridad-42/`).

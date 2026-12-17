@@ -12,6 +12,8 @@ const pages = targets.length
       { name: 'case-study', url: `${base}/f1-steward/caso-estudio/` },
       { name: 'transpoker-case-study', url: `${base}/transpoker/caso-estudio/` },
       { name: 'demo', url: `${base}/demos/f1-steward/` },
+      { name: 'piscina', url: `${base}/piscina-ciberseguridad-42/` },
+      { name: 'piscina-case-study', url: `${base}/piscina-ciberseguridad-42/caso-estudio/` },
     ];
 
 const outDir = join(process.cwd(), 'reports', 'lighthouse');

@@ -309,6 +309,42 @@ export const translations = {
         caseLabel: 'Caso de estudio',
         note: 'En Vercel sin API key arranca en modo demo (SVG procedural); con BFL_API_KEY o GEMINI_API_KEY ilustra con IA real.',
       },
+      piscina: {
+        badge: 'Proyecto · Piscina de Ciberseguridad 42',
+        status: ['En vivo', 'Open source · MIT', '9 proyectos'],
+        title: 'Piscina de Ciberseguridad 42',
+        subtitle: 'Ocho módulos de la piscina de ciberseguridad de 42 explicados desde el código: del crawler a la inyección SQL',
+        description:
+          'Monorepo público con los 8 módulos de la Piscine Pedago de Ciberseguridad de 42 más un anexo de investigación: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine. Cada proyecto trae su README con ficha uniforme, documentación de estudio y defensa, tests y laboratorio Docker; un portal estático permite filtrar por área, abrir fichas y leer el caso de estudio.',
+        points: [
+          {
+            title: 'Una ficha por proyecto',
+            desc: 'Los nueve README abren con el mismo bloque (qué hace, stack, puntos de interés, verificación) y cierran con Aprendizajes clave, notas de ética y un docs/04_APRENDIZAJE.md como punto final.',
+          },
+          {
+            title: 'Un monorepo con QA real',
+            desc: 'data/projects.json es la fuente del portal; scripts/check_site.py valida esquema, READMEs, enlaces relativos y ausencia de rutas personales o secretos; la CI ejecuta QA y suites unitarias en Linux.',
+          },
+          {
+            title: '230 comprobaciones verificadas',
+            desc: '26 tests de Arachnida, 80 de ft_otp, 9/9 de ft_onion, 16/16 de Reverse me, 24 de Stockholm, 27 de Iron Dome, 22 de Inquisitor y 26 de Vaccine, con los labs Docker verificados en local y la CI en verde.',
+          },
+        ],
+        mediaLabel: 'Portal: portada con el catálogo filtrable de los 9 proyectos',
+        mediaAlt: 'Portada del portal de la Piscina de Ciberseguridad 42 con el titular, las cifras (8 módulos, 9 proyectos, 230 comprobaciones) y las primeras tarjetas de proyectos',
+        highlights: ['8 módulos', '230 checks', '0 dependencias', 'CI + axe'],
+        bullets: [
+          { value: '8', label: 'módulos de la piscine + 1 anexo de investigación' },
+          { value: '230', label: 'comprobaciones verificadas en suites y laboratorios' },
+          { value: '0', label: 'dependencias externas en los módulos Python' },
+          { value: '100%', label: 'suites en verde · axe sin violaciones' },
+        ],
+        stack: ['Python 3', 'C11', 'libpcap', 'Docker', 'Tor', 'nginx', 'SQLite', 'MariaDB', 'ChaCha20', 'GitHub Actions'],
+        demoLabel: 'Abrir el portal',
+        repoLabel: 'Ver monorepo en GitHub',
+        caseLabel: 'Caso de estudio',
+        note: 'Monorepo público (MIT) · portal estático servido en este portfolio · espejo en GitHub Pages.',
+      },
       cursus: {
         title: 'Bajo el capó — 42 Cursus',
         note: 'Sistemas, redes y algoritmia sin librerías que hagan el trabajo por mí. Todos con código público.',
@@ -846,6 +882,42 @@ export const translations = {
         repoLabel: 'View code on GitHub',
         caseLabel: 'Case study',
         note: 'On Vercel without an API key it boots in demo mode (procedural SVG); with BFL_API_KEY or GEMINI_API_KEY it illustrates with real AI.',
+      },
+      piscina: {
+        badge: 'Project · 42 Cybersecurity Piscine',
+        status: ['Live', 'Open source · MIT', '9 projects'],
+        title: '42 Cybersecurity Piscine',
+        subtitle: 'Eight modules of the 42 cybersecurity piscine explained from the code: from crawler to SQL injection',
+        description:
+          'Public monorepo with the 8 modules of the 42 Cybersecurity Piscine plus a research annex: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor and Vaccine. Every project ships its README with a uniform data sheet, study and defence docs, tests and a Docker lab; a static portal lets you filter by area, open detail sheets and read the case study.',
+        points: [
+          {
+            title: 'One data sheet per project',
+            desc: 'All nine READMEs open with the same block (what it does, stack, points of interest, verification) and close with Key learnings, ethics notes and a docs/04_APRENDIZAJE.md as the final step.',
+          },
+          {
+            title: 'A monorepo with real QA',
+            desc: 'data/projects.json is the portal source; scripts/check_site.py validates schema, READMEs, relative links and the absence of personal paths or secrets; CI runs QA and unit suites on Linux.',
+          },
+          {
+            title: '230 verified checks',
+            desc: '26 Arachnida tests, 80 ft_otp, 9/9 ft_onion, 16/16 Reverse me, 24 Stockholm, 27 Iron Dome, 22 Inquisitor and 26 Vaccine, with the Docker labs verified locally and CI green.',
+          },
+        ],
+        mediaLabel: 'Portal: home with the filterable catalogue of the 9 projects',
+        mediaAlt: '42 Cybersecurity Piscine portal home with its headline, figures (8 modules, 9 projects, 230 checks) and the first project cards',
+        highlights: ['8 modules', '230 checks', '0 dependencies', 'CI + axe'],
+        bullets: [
+          { value: '8', label: 'piscine modules + 1 research annex' },
+          { value: '230', label: 'verified checks across suites and labs' },
+          { value: '0', label: 'external dependencies in the Python modules' },
+          { value: '100%', label: 'suites green · axe with zero violations' },
+        ],
+        stack: ['Python 3', 'C11', 'libpcap', 'Docker', 'Tor', 'nginx', 'SQLite', 'MariaDB', 'ChaCha20', 'GitHub Actions'],
+        demoLabel: 'Open the portal',
+        repoLabel: 'View monorepo on GitHub',
+        caseLabel: 'Case study',
+        note: 'Public monorepo (MIT) · static portal served in this portfolio · mirror on GitHub Pages.',
       },
       cursus: {
         title: 'Under the hood — 42 Cursus',

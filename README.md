@@ -28,6 +28,22 @@ WebSockets + PostgreSQL; private source): authoritative server, pure shared rule
 - Case study: https://nol3.vercel.app/transpoker/caso-estudio/
 - Portfolio card: https://nol3.vercel.app/#transpoker
 
+## Project: Piscina de Ciberseguridad 42
+
+**Piscina de Ciberseguridad 42** — monorepo with the 8 modules of the 42 cybersecurity piscine plus a research
+annex (Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor and Vaccine): 230 verified
+checks, uniform READMEs, study and defence docs per project, tests, Docker labs and a static portal with a
+filterable catalogue and case study. Public repo, MIT license.
+
+- Portal (served from this portfolio): https://nol3.vercel.app/piscina-ciberseguridad-42/
+- Case study: https://nol3.vercel.app/piscina-ciberseguridad-42/caso-estudio/
+- Source code: https://github.com/Nol3/piscina-ciberseguridad-42
+- Releases per module: https://github.com/Nol3/piscina-ciberseguridad-42/releases
+- Portfolio card: https://nol3.vercel.app/#piscina-ciberseguridad-42
+
+The portal is copied into `public/piscina-ciberseguridad-42/` (same static files as
+`Nol3/piscina-ciberseguridad-42/docs/`); the card image is `public/projects/piscina-ciberseguridad-42.png`.
+
 ## Development
 
 ```bash
