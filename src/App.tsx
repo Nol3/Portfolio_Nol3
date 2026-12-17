@@ -3,7 +3,6 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import CursorGlow from './components/CursorGlow';
 import BackToTop from './components/BackToTop';
-import Terminal from './components/Terminal';
 import About from './components/About';
 import Approach from './components/Approach';
 import Experience from './components/Experience';
@@ -57,7 +56,6 @@ function App() {
         <Approach />
         <Experience />
         <Skills />
-        <Terminal />
         <Evidence />
         <Contact />
       </main>

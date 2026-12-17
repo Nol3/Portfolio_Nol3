@@ -19,7 +19,7 @@ const Header = () => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 60);
 
-      const ids = ['contact', 'evidence', 'terminal', 'skills', 'experience', 'approach', 'about', 'projects', 'hero'];
+      const ids = ['contact', 'evidence', 'skills', 'experience', 'approach', 'about', 'projects', 'hero'];
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el && window.scrollY + 120 >= el.offsetTop) {

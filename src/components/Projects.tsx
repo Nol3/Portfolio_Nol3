@@ -54,7 +54,6 @@ const Featured = () => {
       initial="hidden"
       whileInView="visible"
       viewport={inView}
-      className="mb-12"
       id="f1-steward"
     >
       <TiltCard
@@ -247,7 +246,6 @@ const TransPokerFeatured = () => {
       initial="hidden"
       whileInView="visible"
       viewport={inView}
-      className="mb-12"
       id="transpoker"
     >
       <TiltCard
@@ -480,7 +478,6 @@ const PokeforgeSpotlight = () => {
       initial="hidden"
       whileInView="visible"
       viewport={inView}
-      className="mt-12"
       id="pokeforge"
     >
       <TiltCard
@@ -621,7 +618,6 @@ const PiscinaSpotlight = () => {
       initial="hidden"
       whileInView="visible"
       viewport={inView}
-      className="mt-12"
       id="piscina-ciberseguridad-42"
     >
       <TiltCard
@@ -773,7 +769,6 @@ const ScannerSpotlight = () => {
       initial="hidden"
       whileInView="visible"
       viewport={inView}
-      className="mt-12"
       id="escaner-de-vulnerabilidades"
     >
       <TiltCard
@@ -921,7 +916,6 @@ const TripSpotlight = () => {
       initial="hidden"
       whileInView="visible"
       viewport={inView}
-      className="mb-12"
       id="trip-recommendator"
     >
       <TiltCard
@@ -1117,21 +1111,19 @@ const Projects = () => {
           <span className="title-accent" />
         </div>
 
-        {/* Featured projects */}
-        <Featured />
-        <TransPokerFeatured />
-
-        {/* Escáner de Vulnerabilidades — ficha y caso de estudio */}
-        <ScannerSpotlight />
-
-        {/* TripRecommendator — rediseño con catálogo verificado y plan de día */}
-        <TripSpotlight />
-
-        {/* PokéForge — spotlight debajo de los proyectos ya publicados */}
-        <PokeforgeSpotlight />
-
-        {/* Piscina de Ciberseguridad 42 — monorepo + portal estático */}
-        <PiscinaSpotlight />
+        {/* Tarjetas de proyectos: un único ritmo vertical (48 px) entre todas */}
+        <div className="space-y-12">
+          <Featured />
+          <TransPokerFeatured />
+          {/* Escáner de Vulnerabilidades — ficha y caso de estudio */}
+          <ScannerSpotlight />
+          {/* TripRecommendator — rediseño con catálogo verificado y plan de día */}
+          <TripSpotlight />
+          {/* PokéForge — spotlight debajo de los proyectos ya publicados */}
+          <PokeforgeSpotlight />
+          {/* Piscina de Ciberseguridad 42 — monorepo + portal estático */}
+          <PiscinaSpotlight />
+        </div>
 
         {/* GitHub CTA */}
         <div className="mt-12 text-center">

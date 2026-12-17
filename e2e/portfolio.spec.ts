@@ -86,7 +86,7 @@ test.describe('Portfolio Nol3 — home', () => {
   test('el recorrido abre por Proyectos (01) y el rail de la Piscina 42 despliega su panel', async ({ page }) => {
     await page.goto('/?lang=es');
     const order = await page.evaluate(() => {
-      const ids = ['hero', 'projects', 'about', 'approach', 'experience', 'skills', 'terminal', 'evidence', 'contact'];
+      const ids = ['hero', 'projects', 'about', 'approach', 'experience', 'skills', 'evidence', 'contact'];
       return ids.map((id) => {
         const el = document.getElementById(id);
         return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1;

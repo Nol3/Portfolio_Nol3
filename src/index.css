@@ -249,22 +249,7 @@
     opacity: 1;
   }
 
-  /* Terminal window */
-  .terminal-shell {
-    font-variant-ligatures: none;
-    text-shadow: 0 0 6px rgba(56, 189, 248, 0.18);
-  }
-
-  .terminal-scroll::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  .terminal-scroll::-webkit-scrollbar-thumb {
-    background: rgba(59, 130, 246, 0.35);
-    border-radius: 6px;
-  }
-
-  /* Thin scanline sweep used over the terminal */
+  /* Thin scanline sweep (rail de la Piscina) */
   .scanline {
     position: absolute;
     left: 0;
