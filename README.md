@@ -18,6 +18,16 @@ steward with signed PDF dossiers and deterministic incident triage (kinematics, 
 The interactive demo lives in `public/demos/f1-steward/` (static build with preloaded fixtures,
 no keys or backend exposed). The landing page lives in `public/f1-steward/index.html`.
 
+## Featured project: TransPoker
+
+**TransPoker** — real-time multiplayer poker, culo and mentiroso PWA (React 19 + Hono 5 +
+WebSockets + PostgreSQL; private source): authoritative server, pure shared rules engine,
+2,598,960 exhaustive hands, 26 Chromium/WebKit e2e tests and a 100-connection load test.
+
+- Live app: https://transpoker-nol3.fly.dev
+- Case study: https://nol3.vercel.app/transpoker/caso-estudio/
+- Portfolio card: https://nol3.vercel.app/#transpoker
+
 ## Development
 
 ```bash

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caso de estudio TransPoker: póker multijugador en tiempo real, servidor autoritativo y PWA</title>
+  <meta name="description" content="Caso de estudio de TransPoker: monorepo TypeScript con motor de reglas puro, servidor autoritativo Hono + WebSockets, PWA instalable, Postgres para historial y replay, 26 e2e en Chromium y WebKit, load test de 100 conexiones y límites medidos." />
+  <meta name="keywords" content="TransPoker, caso de estudio, póker multijugador, TypeScript, React, Hono, WebSockets, PWA, Postgres, Drizzle, motor de reglas, tiempo real, Fly.io" />
+  <meta name="author" content="Alejandro Cárdenas Parejo" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#050a18" />
+  <link rel="canonical" href="https://nol3.vercel.app/transpoker/caso-estudio/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TransPoker" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Caso de estudio TransPoker: póker multijugador en tiempo real, sin atajos" />
+  <meta property="og:description" content="Motor de reglas puro, servidor autoritativo, WebSockets, PWA, Postgres y auditoría con 0 P0/P1 abiertos. Decisiones de ingeniería, pruebas y límites reales." />
+  <meta property="og:url" content="https://nol3.vercel.app/transpoker/caso-estudio/" />
+  <meta property="og:image" content="https://nol3.vercel.app/projects/transpoker.png" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="900" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta property="article:modified_time" content="2026-12-17" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caso de estudio TransPoker" />
+  <meta name="twitter:description" content="Póker, culo y mentiroso multijugador en tiempo real: motor puro, servidor autoritativo, PWA y pruebas que matan el socket." />
+  <meta name="twitter:image" content="https://nol3.vercel.app/projects/transpoker.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Cómo construí TransPoker: póker multijugador en tiempo real, sin atajos",
+      "description": "Caso de estudio técnico de TransPoker: arquitectura, decisiones de ingeniería, pruebas, auditoría de seguridad y límites medidos.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "es-ES",
+      "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "publisher": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nol3.vercel.app/transpoker/caso-estudio/"},
+      "image": "https://nol3.vercel.app/projects/transpoker.png",
+      "about": {
+        "@type": "WebApplication",
+        "name": "TransPoker",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web, iOS, Android (PWA)",
+        "url": "https://transpoker-nol3.fly.dev/",
+        "programmingLanguage": "TypeScript",
+        "description": "Póker Texas Hold'em, culo y mentiroso multijugador en tiempo real con servidor autoritativo, motor de reglas puro y PWA instalable."
+      },
+      "keywords": "TransPoker, póker multijugador, TypeScript, React, Hono, WebSockets, PWA, Postgres, Drizzle, motor de reglas, tiempo real"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿TransPoker se juega con dinero real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo usa fichas virtuales: sin pasarela de pago no hay dinero real ni regulación de juego. Se indica en la interfaz."}},
+        {"@type": "Question", "name": "¿Por qué el servidor es autoritativo?", "acceptedAnswer": {"@type": "Answer", "text": "El cliente envía intenciones y el servidor valida, aplica y proyecta view(state, seat). Las cartas de los demás jugadores no existen en el payload, así que no se pueden filtrar desde el navegador."}},
+        {"@type": "Question", "name": "¿Cómo se comprueba que el motor de póker es correcto?", "acceptedAnswer": {"@type": "Answer", "text": "El evaluador se contrasta con las 2.598.960 manos exhaustivas, se añade fuzz de 10.000 manos sin perder fichas y el motor se prueba con 77 tests más uno skipped; el servidor tiene 43 tests y hay 26 pruebas e2e en Chromium y WebKit."}},
+        {"@type": "Question", "name": "¿Qué pasa si se reinicia el servidor o cae Postgres?", "acceptedAnswer": {"@type": "Answer", "text": "Las salas viven en memoria en una sola instancia: un redeploy drena hasta 20 segundos y luego pierde las partidas en curso, algo avisado en la interfaz. El historial de póker vive en Postgres; si la base no está disponible, /health indica history: unavailable y la app reintenta la conexión cada 30 segundos."}},
+        {"@type": "Question", "name": "¿Se puede probar la demo pública?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, en https://transpoker-nol3.fly.dev. Está desplegada en Fly.io (Fráncfort) en una máquina de prueba que puede tardar unos segundos en despertar; el código fuente es privado."}}
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://nol3.vercel.app/"},
+        {"@type": "ListItem", "position": 2, "name": "TransPoker", "item": "https://nol3.vercel.app/#transpoker"},
+        {"@type": "ListItem", "position": 3, "name": "Caso de estudio", "item": "https://nol3.vercel.app/transpoker/caso-estudio/"}
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: #050a18;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono, .eyebrow, .chip, code, footer, .crumb, .meta { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: #7dd3fc; text-decoration: none; }
+    a:hover { color: #bae6fd; text-decoration: underline; }
+    :focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 72px; }
+    .crumb { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: #94a3b8; }
+    .crumb .b { color: #60a5fa; }
+    .crumb .c { color: #22d3ee; }
+    .crumb .sep { color: #94a3b8; }
+    .eyebrow { color: #7dd3fc; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; margin: 28px 0 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 12px 0; color: #fff; }
+    h1 .grad { background: linear-gradient(135deg, #60a5fa, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2 { margin-top: 42px; font-size: 1.4rem; line-height: 1.25; color: #fff; }
+    h2::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 12px; border-radius: 2px; background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+    h3 { margin-top: 26px; font-size: 1.05rem; color: #e2e8f0; }
+    p, li { color: #cbd5e1; }
+    p.lead { color: #e2e8f0; font-size: 1.1rem; }
+    .meta { color: #94a3b8; font-size: 12px; margin: 8px 0 0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+    .btn { display: inline-block; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #e2e8f0; font-weight: 500; font-size: 14px; }
+    .btn:hover { border-color: rgba(255,255,255,.3); text-decoration: none; color: #fff; }
+    .btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .btn.primary:hover { background: #2563eb; }
+    .btn.cyan { border-color: rgba(6,182,212,.4); background: rgba(6,182,212,.1); color: #67e8f9; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .chip { font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(59,130,246,.25); background: rgba(59,130,246,.08); color: #93c5fd; }
+    .chip.ok { border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.1); color: #6ee7b7; }
+    .card { border: 1px solid #1e293b; background: #0c1428; border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+    .card h3 { margin-top: 0; }
+    .note { border-left: 3px solid #3b82f6; padding: 12px 14px; background: rgba(59,130,246,.08); color: #e2e8f0; font-size: .95rem; border-radius: 0 10px 10px 0; }
+    .warn { border-left-color: #f59e0b; background: rgba(245,158,11,.08); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92rem; border: 1px solid #1e293b; border-radius: 12px; overflow: hidden; display: block; overflow-x: auto; }
+    th, td { border-bottom: 1px solid #1e293b; border-left: 1px solid #1e293b; padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #0c1428; color: #fff; font-weight: 600; }
+    td:first-child, th:first-child { border-left: 0; }
+    tr:last-child td { border-bottom: 0; }
+    code { background: #0c1428; border: 1px solid #1e293b; border-radius: 5px; padding: 1px 5px; font-size: .86em; color: #93c5fd; word-break: break-word; }
+    pre { background: #0c1428; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.55; }
+    pre code { border: 0; padding: 0; background: transparent; }
+    details { border: 1px solid #1e293b; border-radius: 12px; padding: 13px 16px; margin: 10px 0; background: #0c1428; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+    summary:hover { color: #bae6fd; }
+    figure { margin: 18px 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #1e293b; border-radius: 14px; }
+    figcaption { color: #94a3b8; font-size: 12px; margin-top: 6px; }
+    footer { margin-top: 46px; color: #94a3b8; font-size: 12px; border-top: 1px solid #1e293b; padding-top: 16px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    @media (max-width: 640px) { .wrap { padding-top: 24px; } h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="crumb" href="https://nol3.vercel.app/">
+      <span class="b">&lt;</span>AC<span class="c">.</span>dev<span class="b"> /&gt;</span>
+      <span class="sep">/</span><span>proyectos</span><span class="sep">/</span><span>transpoker</span><span class="sep">/</span><span>caso-estudio</span>
+    </a>
+
+    <p class="eyebrow">Caso de estudio · TransPoker</p>
+    <h1>Cómo construí <span class="grad">TransPoker</span>: póker multijugador en tiempo real, sin atajos</h1>
+    <p class="lead">Una PWA para jugar al póker, al culo y al mentiroso con amigos desde el móvil. El servidor decide, el motor de reglas es puro y compartido, y el cliente solo dibuja la vista de su asiento. Detrás hay WebSockets, Postgres, backups restaurados de verdad y pruebas que intentan romper la partida matando el socket.</p>
+    <p class="meta">Alejandro Cárdenas Parejo · Actualizado el 17 de diciembre de 2026 · Lectura ~7 min</p>
+    <div class="cta">
+      <a class="btn primary" href="https://transpoker-nol3.fly.dev" target="_blank" rel="noopener noreferrer">Abrir TransPoker ↗</a>
+      <a class="btn" href="https://nol3.vercel.app/#transpoker">Ficha en el portfolio</a>
+      <a class="btn cyan" href="https://nol3.vercel.app/f1-steward/caso-estudio/">Caso de estudio de F1-Steward</a>
+    </div>
+    <div class="chips">
+      <span class="chip ok">26 e2e · Chromium + WebKit</span>
+      <span class="chip">2.598.960 manos exhaustivas</span>
+      <span class="chip">100 WS · 100 acciones · 0 rechazos</span>
+      <span class="chip">Lighthouse local 100 / 100 / 96</span>
+      <span class="chip">3 juegos en la misma mesa</span>
+    </div>
+
+    <figure>
+      <img src="/projects/transpoker.png" alt="Mesa de TransPoker en producción con cuatro jugadores, cartas comunitarias y panel de probabilidades" width="1440" height="900" loading="lazy" decoding="async" />
+      <figcaption>Mesa de póker en producción: cuatro asientos, cartas comunitarias y probabilidad de mano en vivo.</figcaption>
+    </figure>
+
+    <div class="note"><strong>Fichas virtuales, no dinero real.</strong> TransPoker es un proyecto personal y una PWA para jugar con amigos; no hay pasarela de pago ni apuestas con dinero. El código fuente es privado; la demo pública está en Fly.io y la máquina puede tardar unos segundos en despertar o pararse por estar en periodo de prueba.</div>
+
+    <h2>El problema: una partida entre amigos no perdona el estado duplicado</h2>
+    <p>Hacer una mesa de póker en el navegador es fácil si el cliente hace trampa. Lo difícil es que el servidor sea la única fuente de verdad, que las reglas vivan en un solo sitio y que el móvil aguante bloqueos de pantalla, cambios de Wi-Fi a 5G o que alguien cierre la pestaña a mitad de una mano. Si cada lado decide por su cuenta, aparecen cartas duplicadas, botes que no cuadran y acciones que se aplican dos veces.</p>
+    <p>TransPoker se diseñó con una regla incómoda: <strong>si no se puede probar matando el socket, no está hecho</strong>. Todo lo demás —motor puro, protocolo con secuencia, proyección por asiento, contenedor único, backups— sale de ahí.</p>
+
+    <h2>Arquitectura: cuatro paquetes, una sola mesa</h2>
+    <div class="card">
+      <h3>01 · <code>packages/game-engine</code> — reglas puras, cero dependencias</h3>
+      <p>El estado es una función de (baraja, acciones): un <code>reduce</code> puro y una proyección <code>view(state, seat)</code>. Evaluador de la mejor mano de cinco entre siete, botes, showdown, ciegas, ante, bomb pot, straddle, pausa y banco de tiempo. Póker, Culo y Mentiroso comparten mesa, turnos y contrato.</p>
+    </div>
+    <div class="card">
+      <h3>02 · <code>packages/shared</code> — protocolo y Zod en el borde</h3>
+      <p>Un protocolo propio con <code>seq</code> y <code>actionId</code> que resuelve huecos de mensajes y acciones duplicadas. Todo mensaje entrante se valida antes de tocar el motor; los errores son códigos tipados y el estado completo nunca cruza el cable.</p>
+    </div>
+    <div class="card">
+      <h3>03 · <code>apps/server</code> — Hono 5 + WebSockets crudos + Drizzle</h3>
+      <p>El servidor autoritativo: salas en memoria por instancia, cola por sala, timers, tickets de un solo uso, rate limits, <code>pino</code> con redacción de secretos, métricas Prometheus en <code>/metrics</code> y Postgres para el historial y el replay. Un solo proceso sirve la API y la web compilada.</p>
+    </div>
+    <div class="card">
+      <h3>04 · <code>apps/web</code> — React 19 + Vite 8 + PWA</h3>
+      <p>Interfaz móvil primero (390×844), Zustand, Motion, Tailwind 4 y service worker que cachea solo el armazón: nunca <code>/api</code> ni el WebSocket. Instalable en iOS y Android con guía por plataforma, sin TWA ni Capacitor en v1.</p>
+    </div>
+
+    <h2>Tres decisiones que sostienen el resto</h2>
+    <h3>1. El cliente envía intenciones; el servidor decide</h3>
+    <p>El cliente no recibe el estado completo: recibe <code>view(state, seat)</code>, donde las cartas de los demás sencillamente no existen. El pollo de la baraja no se puede inspeccionar en el navegador porque no llega. Los bots son configuración del servidor, no lógica del cliente.</p>
+    <h3>2. Una regla, un sitio</h3>
+    <p>El motor es TypeScript puro y compartido; servidor y cliente usan los mismos tipos, pero solo el servidor aplica acciones. El evaluador se contrasta con las <strong>2.598.960 manos exhaustivas</strong> y un fuzz de 10.000 manos comprueba que no se pierde ni se crea una ficha. La reproducibilidad es exacta: misma baraja + mismas acciones = misma mano, así que el replay y el historial salen casi gratis.</p>
+    <h3>3. Producción, no una demo</h3>
+    <p>Imagen Docker multi-stage con usuario no root, migraciones versionadas con checksum, backups diarios a las 03:17 UTC que se restauran en un Postgres temporal antes de darse por buenos, secretos en Fly y alertas de salud básicas. La auditoría final (<code>docs/23-auditoria-final.md</code>) deja <strong>0 hallazgos P0/P1 abiertos</strong> y <code>pnpm audit --prod</code> sin vulnerabilidades conocidas.</p>
+    </div>
+
+    <h2>Lo que dicen los números (y lo que no)</h2>
+    <p>Todas las cifras siguientes salen de la auditoría final y de las verificaciones ejecutadas el 15 de diciembre de 2026 en local, con el build de producción; no son estimaciones.</p>
+    <table>
+      <thead><tr><th>Métrica</th><th>Valor</th><th>Cómo se mide</th></tr></thead>
+      <tbody>
+        <tr><td>Reglas de póker</td><td><strong>2.598.960</strong> manos exhaustivas</td><td>Evaluador contrastado contra el total de combinaciones; fuzz de 10.000 manos sin perder fichas</td></tr>
+        <tr><td>Tests</td><td>motor 77 passed + 1 skipped · shared 13 · servidor 43</td><td>Suite con Vitest; <code>EXHAUSTIVE=1</code> recorre las 2.598.960 manos (78 passed)</td></tr>
+        <tr><td>E2E</td><td><strong>26 passed</strong> (13 Chromium + 13 WebKit, 39,8 s)</td><td>Playwright en navegador real; incluye dos navegadores, desconexión y reconexión</td></tr>
+        <tr><td>Load test</td><td><strong>100 WS · 100 acciones · 0 rechazos</strong> · 10,1 acciones/s</td><td>25 mesas × 4 jugadores, handshake <code>hello</code> real; 0 cierres inesperados, RSS ~97 MiB</td></tr>
+        <tr><td>Lighthouse local</td><td>100 rendimiento · 100 accesibilidad · 96 buenas prácticas · 91 SEO</td><td>Perfil móvil emulado sobre el build de producción; FCP/LCP 0,8 s, TBT 50 ms, CLS 0</td></tr>
+        <tr><td>Bundle</td><td>JS entrada 332,67 kB (gzip 99,42 kB) · CSS 49,52 kB (gzip 8,84 kB)</td><td>Build de producción; presupuesto por debajo de 100 kB gzip de JS inicial</td></tr>
+        <tr><td>Auditoría</td><td><strong>0 P0 · 0 P1 abiertos</strong></td><td>Checklist de seguridad, <code>pnpm audit --prod</code> y revisión de headers/CSP/secretos</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn"><strong>El Lighthouse es local y emulado, no field data.</strong> El rendimiento en un móvil físico real (red 4G/Wi-Fi, Safari iOS) no estaba medido en la sesión de cierre: quedó como prueba manual pendiente. El 100 de rendimiento no es una promesa de Core Web Vitals en producción.</div>
+
+    <h2>Límites que están escritos en el propio producto</h2>
+    <ul>
+      <li><strong>Una sola máquina y salas en memoria:</strong> un redeploy drena hasta 20 s y luego pierde las partidas en curso; la interfaz lo avisa. No hay migración en caliente de mesas.</li>
+      <li><strong>Fly.io de prueba:</strong> la máquina de la app se para a los 5 minutos sin tarjeta; la URL pública está disponible mientras está arrancada. El Postgres de Fly no es gestionado y su autostop debe quedar desactivado.</li>
+      <li><strong>Videollamada en Jitsi público:</strong> depende de un tercero y conoce el nombre de la sala; no hay grabación ni backend de vídeo propio.</li>
+      <li><strong>Sin push nativo ni tiendas:</strong> PWA instalable primero; TWA/Capacitor quedaron pospuestos.</li>
+      <li><strong>Historial solo de póker:</strong> Culo y Mentiroso no persisten manos; el replay y el historial en Postgres son del póker.</li>
+      <li><strong>Código privado:</strong> la demo es pública, pero el repositorio no; no hay enlace a código fuente en esta página.</li>
+      <li><strong>Sin dinero real:</strong> fichas virtuales; sin pasarela de pago no hay regulación de juego.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿TransPoker se juega con dinero real?</summary>
+      <p>No. Solo usa fichas virtuales: sin pasarela de pago no hay dinero real ni regulación de juego. Se indica en la interfaz.</p>
+    </details>
+    <details>
+      <summary>¿Por qué el servidor es autoritativo?</summary>
+      <p>El cliente envía intenciones y el servidor valida, aplica y proyecta <code>view(state, seat)</code>. Las cartas de los demás jugadores no existen en el payload, así que no se pueden filtrar desde el navegador.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se comprueba que el motor de póker es correcto?</summary>
+      <p>El evaluador se contrasta con las 2.598.960 manos exhaustivas, se añade fuzz de 10.000 manos sin perder fichas y el motor se prueba con 77 tests más uno skipped; el servidor tiene 43 tests y hay 26 pruebas e2e en Chromium y WebKit.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si se reinicia el servidor o cae Postgres?</summary>
+      <p>Las salas viven en memoria en una sola instancia: un redeploy drena hasta 20 segundos y luego pierde las partidas en curso, algo avisado en la interfaz. El historial de póker vive en Postgres; si la base no está disponible, <code>/health</code> indica <code>history: unavailable</code> y la app reintenta la conexión cada 30 segundos.</p>
+    </details>
+    <details>
+      <summary>¿Se puede probar la demo pública?</summary>
+      <p>Sí, en <a href="https://transpoker-nol3.fly.dev" target="_blank" rel="noopener noreferrer">transpoker-nol3.fly.dev</a>. Está desplegada en Fly.io (Fráncfort) en una máquina de prueba que puede tardar unos segundos en despertar; el código fuente es privado.</p>
+    </details>
+
+    <h2>Probar y comparar</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://transpoker-nol3.fly.dev" target="_blank" rel="noopener noreferrer">Probar TransPoker ↗</a>
+      <a class="btn" href="https://nol3.vercel.app/#transpoker">Volver a la ficha del portfolio</a>
+      <a class="btn cyan" href="https://nol3.vercel.app/f1-steward/caso-estudio/">Ver caso de estudio de F1-Steward</a>
+      <a class="btn" href="https://github.com/Nol3">Perfil de GitHub</a>
+    </div>
+    <p>Si te interesa el otro extremo del portfolio —un sistema con RAG, telemetría, vídeo forense y triaje determinista— el <a href="https://nol3.vercel.app/f1-steward/caso-estudio/">caso de estudio de F1-Steward</a> cuenta sus decisiones y sus límites con la misma honestidad.</p>
+
+    <footer>
+      Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://transpoker-nol3.fly.dev" target="_blank" rel="noopener noreferrer">transpoker-nol3.fly.dev</a> · Código privado · Fichas virtuales, sin dinero real.
+    </footer>
+  </main>
+</body>
+</html>

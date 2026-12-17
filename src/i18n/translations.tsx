@@ -270,6 +270,7 @@ export const translations = {
         ],
         stack: ['TypeScript', 'React 19', 'Vite 8', 'Tailwind 4', 'Zustand', 'Hono 5', 'WebSockets', 'Zod 4', 'PostgreSQL', 'PWA', 'Playwright', 'Docker', 'Fly.io'],
         demoLabel: 'Abrir la app',
+        caseLabel: 'Caso de estudio',
         note: 'Código privado · demo pública en Fly.io (la máquina puede tardar unos segundos en despertar).',
       },
       cursus: {
@@ -771,6 +772,7 @@ export const translations = {
         ],
         stack: ['TypeScript', 'React 19', 'Vite 8', 'Tailwind 4', 'Zustand', 'Hono 5', 'WebSockets', 'Zod 4', 'PostgreSQL', 'PWA', 'Playwright', 'Docker', 'Fly.io'],
         demoLabel: 'Open the app',
+        caseLabel: 'Case study',
         note: 'Private source · public demo on Fly.io (the machine may take a few seconds to wake up).',
       },
       cursus: {

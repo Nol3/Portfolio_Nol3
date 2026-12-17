@@ -7,6 +7,7 @@ const PAGES = [
   { name: 'home', path: '/' },
   { name: 'landing', path: '/f1-steward/' },
   { name: 'case-study', path: '/f1-steward/caso-estudio/' },
+  { name: 'transpoker-case-study', path: '/transpoker/caso-estudio/' },
   { name: 'demo', path: '/demos/f1-steward/' },
 ];
 

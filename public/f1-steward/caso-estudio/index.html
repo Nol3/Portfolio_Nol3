@@ -58,7 +58,7 @@
       "mainEntity": [
         {"@type": "Question", "name": "¿F1-Steward decide sanciones oficiales?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un steward explicable de investigación: propone PENALTY, NFA o REVIEW con evidencia y la decisión final la firma una persona. No está afiliado a la FIA ni a la Fórmula 1."}},
         {"@type": "Question", "name": "¿El triaje de telemetría usa un LLM?", "acceptedAnswer": {"@type": "Answer", "text": "No en la ruta por defecto. La cinemática, los predicados con procedencia, las reglas simbólicas, el panel de tres comisarios y las citas FTS5 son deterministas; el LLM queda para el RAG y el agente de carrera, con presupuesto y aprobación humana."}},
-        {"@type": "Question", "name": "¿Qué límites tiene el benchmark de triaje?", "acceptedAnswer": {"@type": "Answer", "text": "El set sintético de regresión es n=8 (8/8 en modo completo, 5/8 solo con telemetría) y el set real de FastF1 es n=4 con etiquetas de categoría FIA: 1/4. No es una muestra representativa de la FIA; el corpus local no incluye el Apéndice L ni las DSG."}},
+        {"@type": "Question", "name": "¿Qué límites tiene el benchmark de triaje?", "acceptedAnswer": {"@type": "Answer", "text": "El set sintético de regresión es n=8 (8/8 en modo completo, 5/8 solo con telemetría) y el set real de FastF1 es n=5 (Singapur 2026 y Azerbaiyán 2026) con etiquetas de categoría FIA: 2/5. No es una muestra representativa de la FIA; el corpus local no incluye el Apéndice L ni las DSG."}},
         {"@type": "Question", "name": "¿Puedo ejecutarlo en local?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El repositorio es MIT; con uv sync y la demo pública estática se puede ver el workbench sin claves, y el backend FastAPI se arranca en local con el README del proyecto."}}
       ]
     }
@@ -215,18 +215,18 @@
         <tr><td>Cobertura</td><td><strong>76,97 %</strong></td><td>5948 sentencias, 1370 sin cubrir; 45 módulos ≥15 sentencias, media 83,9 %</td></tr>
         <tr><td>CI</td><td>2 jobs: <code>test</code> + <code>frontend</code></td><td>ruff, pytest con cobertura, ramas de <code>graph.py</code>, verificador de números y <code>npm ci && npm run build</code></td></tr>
         <tr><td>Triaje sintético</td><td>n=8: full 8/8 · rules_only 8/8 · telemetry_only 5/8 · title_prior 6/8</td><td>Set de regresión; <code>title_prior</code> demuestra la fuga de etiqueta que no usamos por defecto</td></tr>
-        <tr><td>Triaje real</td><td><strong>n=4: 1/4</strong></td><td>Casos de la sprint de Singapur 2026 extraídos de FastF1 y etiquetados con mensajes FIA (categoría/disposición, no sanción final)</td></tr>
+        <tr><td>Triaje real</td><td><strong>n=5: 2/5</strong></td><td>Casos de la sprint de Singapur 2026 y la carrera de Azerbaiyán 2026 extraídos de FastF1 y etiquetados con mensajes FIA (categoría/disposición, no sanción final)</td></tr>
         <tr><td>Forense</td><td>n=9: detección 8/9 · contacto afirmado 1/9 · categoría 1/4</td><td>El modelo se abstiene cuando no ve contacto; el control negativo falla y se declara</td></tr>
         <tr><td>Coste forense</td><td>~$0,0038 por análisis · 113 s en frío · 0,04 s con caché</td><td>Medición local; un número medido tiene fecha de caducidad</td></tr>
       </tbody>
     </table>
-    <div class="note warn"><strong>El dato más importante es el 1/4 real.</strong> En los cuatro casos reales de dos coches, el triaje solo acierta uno: la telemetría pública tiene ~11,8 m de resolución, el instante del mensaje FIA no es el del contacto y una etiqueta de categoría no equivale a una sanción final. El set sintético 8/8 no se presenta como precisión real; el set real sirve para enseñar el dominio donde el sistema todavía se queda corto. Hay un roadmap con el siguiente paso: ≥30 casos reales revisados por personas.</div>
+    <div class="note warn"><strong>El dato más importante es el 2/5 real.</strong> En los cinco casos reales de dos coches, el triaje acierta dos: la telemetría pública tiene ~11,8 m de resolución, el instante del mensaje FIA no es el del contacto y una etiqueta de categoría no equivale a una sanción final. El set sintético 8/8 no se presenta como precisión real; el set real sirve para enseñar el dominio donde el sistema todavía se queda corto. Hay un roadmap con el siguiente paso: ≥30 casos reales revisados por personas.</div>
 
     <h2>Límites que están escritos en el propio producto</h2>
     <ul>
       <li>No es un oráculo ni una sanción oficial; no hay afiliación con la FIA ni con la Fórmula 1.</li>
       <li>El corpus local no incluye el Apéndice L ni las DSG; si no hay fuente, no se inventa una cita y se avisa.</li>
-      <li>El set de triaje es pequeño: n=8 sintético y n=4 real; no es una muestra representativa.</li>
+      <li>El set de triaje es pequeño: n=8 sintético y n=5 real; no es una muestra representativa.</li>
       <li>El panel de comisarios es determinista; un <code>llm_voter</code> opcional que falle degrada a <code>REVIEW</code>; la firma humana es obligatoria.</li>
       <li>La demo pública es estática con fixtures precargados: no expone claves ni backend. El backend se arranca en local.</li>
     </ul>
@@ -242,7 +242,7 @@
     </details>
     <details>
       <summary>¿Qué límites tiene el benchmark de triaje?</summary>
-      <p>El set sintético de regresión es n=8 (8/8 en modo completo, 5/8 solo con telemetría) y el set real de FastF1 es n=4 con etiquetas de categoría FIA: 1/4. No es una muestra representativa de la FIA; el corpus local no incluye el Apéndice L ni las DSG.</p>
+      <p>El set sintético de regresión es n=8 (8/8 en modo completo, 5/8 solo con telemetría) y el set real de FastF1 es n=5 (Singapur 2026 y Azerbaiyán 2026) con etiquetas de categoría FIA: 2/5. No es una muestra representativa de la FIA; el corpus local no incluye el Apéndice L ni las DSG.</p>
     </details>
     <details>
       <summary>¿Puedo ejecutarlo en local?</summary>

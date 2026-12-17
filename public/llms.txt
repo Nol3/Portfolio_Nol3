@@ -10,3 +10,12 @@
 - Source (MIT): https://github.com/Nol3/F1-Steward
 - Papers/evals: https://github.com/Nol3/F1-Steward/blob/main/docs/triage_eval.md
 - Release: https://github.com/Nol3/F1-Steward/releases/tag/v1.1.0
+
+
+# TransPoker — póker multijugador en tiempo real
+
+> Póker Texas Hold'em, culo y mentiroso para jugar con amigos desde el móvil: servidor autoritativo, motor de reglas puro y PWA.
+
+- Demo: https://transpoker-nol3.fly.dev/
+- Caso de estudio: https://nol3.vercel.app/transpoker/caso-estudio/
+- Ficha: https://nol3.vercel.app/#transpoker

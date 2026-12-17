@@ -47,7 +47,7 @@ test.describe('F1-Steward — landing y demo', () => {
     expect(types).toEqual(expect.arrayContaining(['Article', 'FAQPage', 'BreadcrumbList']));
     const article = blocks.map((block) => JSON.parse(block)).find((item) => item['@type'] === 'Article');
     expect(article.headline).toMatch(/F1-Steward/);
-    await expect(page.locator('body')).toContainText(/1\/4/);
+    await expect(page.locator('body')).toContainText(/2\/5/);
     await expect(page.locator('body')).toContainText(/545/);
     await expect(page.locator('a[href="https://nol3.vercel.app/demos/f1-steward/"]').first()).toBeVisible();
     await expect(page.locator('a[href="https://github.com/Nol3/F1-Steward"]').first()).toBeVisible();

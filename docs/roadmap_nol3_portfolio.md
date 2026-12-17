@@ -34,7 +34,7 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 | Search Console | Propiedad verificada con archivo; sitemap enviado; `/` **indexada**; landing, demo y caso de estudio pendientes; cupo diario agotado al pedir indexación el 17-dic |
 | Bing Webmaster Tools | Alta por importación de Search Console; sitemap **Success** (4 URLs); 3 URLs enviadas por URL Submission (17-dic) |
 | Demo | 4 pestañas; 4 ejemplos de triaje (3 sintéticos + 1 FastF1 real Monza 2024 VER/NOR); descarga JSON; sin claves ni backend |
-| Fuente de métricas F1 | `src/i18n/translations.tsx` (ES/EN) + `public/f1-steward/index.html` + home `index.html` + caso de estudio: **545 tests / 76,97 %**; 32 casos de evaluación + set real n=4 |
+| Fuente de métricas F1 | `src/i18n/translations.tsx` (ES/EN) + `public/f1-steward/index.html` + home `index.html` + caso de estudio: **545 tests / 76,97 %**; 32 casos de evaluación + set real n=5 |
 
 ## 2 · Mapa del repo: dónde tocar cada cosa
 
@@ -43,7 +43,7 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 | App y secciones | `src/App.tsx` · `src/components/{Header,Hero,About,Experience,Projects,Skills,Terminal,Evidence,Contact,Footer,CountUp}.tsx` |
 | Textos ES/EN | `src/i18n/translations.tsx` (ficha F1-Steward, TransPoker, límites, bullets 545/76,97) |
 | Landing F1-Steward | `public/f1-steward/index.html` (H1, tabla comparativa, FAQ visible, JSON-LD `SoftwareApplication` + `FAQPage`, CTA al caso de estudio) |
-| Caso de estudio | `public/f1-steward/caso-estudio/index.html` (contenido largo, `Article` + `FAQPage` + `BreadcrumbList`, tabla de cifras, límites, 1/4 real, FAQ y enlaces) |
+| Caso de estudio | `public/f1-steward/caso-estudio/index.html` (contenido largo, `Article` + `FAQPage` + `BreadcrumbList`, tabla de cifras, límites, 2/5 real, FAQ y enlaces) |
 | Demo estática | `public/demos/f1-steward/` (build de `F1_steward/frontend` con `VITE_DEMO_MODE=1`; no editar a mano: reconstruir y copiar) |
 | SEO / archivos raíz | `index.html`, `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt`, `public/site.webmanifest`, `public/og-image.png`, `public/CV_Alejandro_Cardenas_{ES,EN}.pdf` |
 | Verificación Google | `public/googlec341ecc98db2c4a8.html` (contenido: `google-site-verification: googlec341ecc98db2c4a8.html`) — **no borrar** |
@@ -58,10 +58,10 @@ Fecha de corte: **2026-12-17**. Fuente de verdad del estado y del trabajo pendie
 - **Sin claves ni backend en la demo pública**: fixtures precargados; la demo estática no llama a
   APIs reales; los enlaces a GitHub/landing sí.
 - **Cifras sincronizadas**: 545 tests · 76,97 % cobertura · 45 módulos/media 83,9 % · 5948
-  sentencias/1370 sin cubrir · bench sintético n=8 (8/8, 5/8, 6/8) y real n=4 (1/4) · forense n=9
+  sentencias/1370 sin cubrir · bench sintético n=8 (8/8, 5/8, 6/8) y real n=5 (2/5) · forense n=9
   (8/9, 1/9, 1/4). Si cambia F1, actualizar `translations.tsx` (ES y EN), landing, caso de estudio,
   home y `llms.txt` si aplica.
-- **Honestidad**: n=4 real = **1/4** y límites visibles; no llamar oráculo ni sanción oficial; no
+- **Honestidad**: n=5 real = **2/5** y límites visibles; no llamar oráculo ni sanción oficial; no
   afiliación FIA/F1; no garantizar #1 en Google; no inventar ratings ni premios.
 - **Accesibilidad**: mantener contrastes (`bg-blue-600`, `bg-sky-700`, `text-slate-400` aprox.),
   botones/idioma con `aria-label` que **incluya** el texto visible, breadcrumbs sin `aria-label`
@@ -124,7 +124,7 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
 - [x] **P0-02 Landing `/f1-steward/`**: H1, canonical, OG/Twitter, `SoftwareApplication` con
   `featureList`, `FAQPage` + FAQ visible, CTA al caso de estudio y `demo`.
 - [x] **P0-03 Caso de estudio `/f1-steward/caso-estudio/`**: `Article` + `FAQPage` +
-  `BreadcrumbList`, canonical, OG/Twitter, arquitectura, decisiones, tabla de cifras, 1/4 real,
+  `BreadcrumbList`, canonical, OG/Twitter, arquitectura, decisiones, tabla de cifras, 2/5 real,
   límites, FAQ y enlaces; enlazado desde landing, sitemap, `llms.txt`; cubierto por E2E, axe y
   Lighthouse.
 - [x] **P0-04 SEO técnico**: sitemap con **4 URLs**, `robots.txt`, `llms.txt`, `site.webmanifest`,

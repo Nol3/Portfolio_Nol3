@@ -75,6 +75,7 @@ const PROJECTS: Omit<Project, 'title' | 'description' | 'tags'>[] = [
 
 const F1_CASE = '/f1-steward/';
 const TP_DEMO = 'https://transpoker-nol3.fly.dev';
+const TP_CASE = '/transpoker/caso-estudio/';
 
 const LEGEND_DOT: Record<string, string> = {
   blue: 'bg-blue-400',
@@ -412,6 +413,13 @@ const TransPokerFeatured = () => {
             <ExternalLink size={15} />
             {p.demoLabel}
             <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+          </a>
+          <a
+            href={TP_CASE}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-cyan-500/25 bg-cyan-500/[0.07] text-cyan-200 hover:border-cyan-400/40 hover:text-white text-sm font-medium transition-colors"
+          >
+            {p.caseLabel}
+            <ArrowUpRight size={14} />
           </a>
           <p className="lg:ml-auto inline-flex items-start gap-2 text-[11px] font-mono text-slate-400 max-w-sm leading-relaxed">
             <Lock size={11} className="mt-0.5 flex-shrink-0" />

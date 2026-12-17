@@ -10,6 +10,7 @@ const pages = targets.length
       { name: 'home', url: `${base}/` },
       { name: 'landing', url: `${base}/f1-steward/` },
       { name: 'case-study', url: `${base}/f1-steward/caso-estudio/` },
+      { name: 'transpoker-case-study', url: `${base}/transpoker/caso-estudio/` },
       { name: 'demo', url: `${base}/demos/f1-steward/` },
     ];
 
