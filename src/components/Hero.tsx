@@ -202,6 +202,7 @@ const Hero = () => {
                   alt={t.hero.photoAlt}
                   width={260}
                   height={260}
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
               </div>

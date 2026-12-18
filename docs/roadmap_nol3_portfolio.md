@@ -189,8 +189,15 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
   `npm run check:bundle`, `npm run test:e2e` y `npm run audit:axe` (Lighthouse queda fuera de CI
   porque depende de la URL desplegada). En Windows local se sigue usando Edge; en Linux CI usa el
   Chromium instalado por Playwright (`playwright.config.ts` ya no fija canal en Linux).
-- [ ] **P1-08 Imágenes/vídeos**: `loading="lazy"` donde aplique, posters optimizados y sin
-  recursos pesados en la home; comprobar con Lighthouse si la home baja de 90.
+- [~] **P1-08 Imágenes/vídeos** (optimización hecha el 2026-12-18; falta Lighthouse en vivo):
+  `loading="lazy"` + `decoding="async"` verificados en las tarjetas de `Projects.tsx`;
+  `fetchPriority="high"` añadido a la foto del `Hero.tsx`; generadas versiones WebP de los PNG pesados
+  de la home y servidas con `<picture>` (manteniendo los PNG para fallback, OG y E2E):
+  `pokeforge-card` 961→78 KiB, `pokeforge-card-2` 500→55 KiB, `transpoker` 273→22 KiB,
+  `piscina-ciberseguridad-42` 135→49 KiB, `vuln_scanner` 131→37 KiB; `f1_lab_poster.jpg` recomprimido
+  como JPEG progresivo 106→61 KiB (total 2106→302 KiB, ~86 % menos). `npm run lint` y `tsc -b --noEmit`
+  OK; **pendiente** ejecutar `npm run build`, `npm run test:e2e` y Lighthouse en vivo desde Windows o CI
+  (en WSL faltaba `@rollup/rollup-linux-x64-gnu`).
 
 ### P2 — evolución y monitorización
 
@@ -211,9 +218,11 @@ Estados: `[x]` hecho · `[~]` parcial · `[ ]` pendiente · `[B]` bloqueo humano
   0 rechazos, Lighthouse local 100/100/96), límites y FAQ; enlazado desde la ficha de la home,
   `sitemap.xml` (5 URLs), `llms.txt` y README; E2E `transpoker.spec.ts` 2/2, axe 5/5, Lighthouse
   en vivo 99/100/100/100. Queda como siguiente patrón para futuros proyectos.
-- [ ] **P2-06 Mantener sincronía con F1**: cuando F1 cambie tests/cobertura/benchmarks, ejecutar
+- [~] **P2-06 Mantener sincronía con F1**: cuando F1 cambie tests/cobertura/benchmarks, ejecutar
   `grep -rn "545\|76,97\|76.97"` en Portfolio y actualizar todos los sitios; el verificador de
-  números de F1 no revisa el Portfolio, así que es responsabilidad manual.
+  números de F1 no revisa el Portfolio, así que es responsabilidad manual. **Verificado el 2026-12-18**:
+  `545 tests / 76,97 %` coinciden con `F1_steward/docs/roadmap_f1_steward.md` en `translations.tsx` (ES/EN),
+  `index.html`, `public/f1-steward/`, `public/demos/f1-steward/` y tests E2E.
 
 ## 6 · Search Console y SEO: estado exacto y runbook
 

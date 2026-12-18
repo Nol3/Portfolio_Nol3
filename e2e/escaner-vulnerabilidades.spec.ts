@@ -33,8 +33,11 @@ test.describe('Escáner de Vulnerabilidades — spotlight y caso de estudio', ()
     await expect(report).toHaveAttribute('alt', /Executive Summary/);
     await expect(figures.nth(2)).toContainText('Informe PDF real');
 
-    const ld = await page.locator('script[type="application/ld+json"]').first().innerText();
-    expect(JSON.parse(ld)['@type']).toBe('Article');
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = blocks.map((raw) => JSON.parse(raw)['@type']);
+    expect(types).toContain('Article');
+    expect(types).toContain('FAQPage');
+    expect(types).toContain('BreadcrumbList');
 
     await page.setViewportSize({ width: 390, height: 844 });
     const overflowX = await page.evaluate(

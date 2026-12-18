@@ -100,12 +100,29 @@
             "description": "Steward de F1 explicable y open source: RAG sobre reglamentos FIA con citas verificadas, agente de telemetría FastF1 con LangGraph y HITL, steward forense con expediente PDF firmado y triaje determinista con reglas, panel de tres comisarios y FTS5. 545 tests y CI verde.",
             "programmingLanguage": ["Python", "TypeScript"],
             "url": "https://nol3.vercel.app/demos/f1-steward/",
-            "sameAs": ["https://github.com/Nol3/F1-Steward"]
+            "sameAs": [
+              "https://github.com/Nol3/F1-Steward",
+              "https://nol3.vercel.app/f1-steward/",
+              "https://nol3.vercel.app/f1-steward/caso-estudio/"
+            ]
           }
         },
         {
           "@type": "ListItem",
           "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "name": "TransPoker",
+            "applicationCategory": "GameApplication",
+            "description": "Póker Texas Hold'em, culo y mentiroso multijugador en tiempo real: PWA instalable con React 19, servidor autoritativo Hono + WebSockets, motor de reglas puro y compartido, y despliegue en Fly.io.",
+            "programmingLanguage": ["TypeScript"],
+            "url": "https://transpoker-nol3.fly.dev/",
+            "sameAs": ["https://nol3.vercel.app/transpoker/caso-estudio/"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "item": {
             "@type": "SoftwareApplication",
             "name": "Escáner de Vulnerabilidades",
@@ -118,7 +135,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "item": {
             "@type": "WebApplication",
             "name": "TripRecommendator",
@@ -126,24 +143,31 @@
             "description": "Recomendador de viaje con catálogo verificado de 51 ciudades y 255 lugares (fuente y fecha de verificación), tiempos a pie reales sobre OpenStreetMap y un plan de día explicable que se recalcula con tiempo, energía y movilidad. Sin LLM en el camino crítico.",
             "programmingLanguage": ["JavaScript", "Node.js"],
             "url": "https://trip-recommendator-two.vercel.app/",
-            "sameAs": ["https://github.com/Nol3/TripRecommendator"]
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@type": "WebApplication",
-            "name": "TransPoker",
-            "applicationCategory": "GameApplication",
-            "description": "Póker Texas Hold'em, culo y mentiroso multijugador en tiempo real: PWA instalable con React 19, servidor autoritativo Hono + WebSockets, motor de reglas puro y compartido, y despliegue en Fly.io.",
-            "programmingLanguage": ["TypeScript"],
-            "url": "https://transpoker-nol3.fly.dev/"
+            "sameAs": [
+              "https://github.com/Nol3/TripRecommendator",
+              "https://nol3.vercel.app/trip-recommendator/caso-estudio/"
+            ]
           }
         },
         {
           "@type": "ListItem",
           "position": 5,
+          "item": {
+            "@type": "WebApplication",
+            "name": "PokéForge AI",
+            "applicationCategory": "DesignApplication",
+            "description": "Creador de criaturas originales con IA (FLUX.2 o Nano Banana) y cartas TCG coleccionables con holo interactivo, stats y ataques deterministas, colección GitHub y export PNG 1575×2200.",
+            "programmingLanguage": ["TypeScript"],
+            "url": "https://poke-api-9egb.vercel.app/",
+            "sameAs": [
+              "https://github.com/Nol3/PokeApi_Globant",
+              "https://nol3.vercel.app/pokeforge/caso-estudio/"
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
           "item": {
             "@type": "SoftwareApplication",
             "name": "Piscina de Ciberseguridad 42",
@@ -152,7 +176,10 @@
             "description": "Monorepo con los 8 módulos de la piscina de ciberseguridad de 42: Arachnida, ft_otp, ft_onion, Reverse me, Stockholm, Iron Dome, Inquisitor y Vaccine; 230 comprobaciones verificadas, READMEs uniformes y portal estático.",
             "programmingLanguage": ["Python", "C", "Shell", "SQL"],
             "url": "https://nol3.vercel.app/piscina-ciberseguridad-42/",
-            "sameAs": ["https://github.com/Nol3/piscina-ciberseguridad-42"]
+            "sameAs": [
+              "https://github.com/Nol3/piscina-ciberseguridad-42",
+              "https://nol3.vercel.app/piscina-ciberseguridad-42/caso-estudio/"
+            ]
           }
         }
       ]
@@ -173,7 +200,62 @@
     <title>Alejandro Cárdenas — Ingeniero de Software · Ciberseguridad, Redes, DevOps e IA aplicada</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <header>
+        <p><a href="/">Alejandro Cárdenas Parejo</a> — Ingeniero de Software · Ciberseguridad, Redes, DevOps e IA aplicada</p>
+        <nav aria-label="Navegación principal">
+          <a href="#projects">Proyectos</a> ·
+          <a href="#about">Sobre mí</a> ·
+          <a href="#experience">Experiencia</a> ·
+          <a href="#evidence">Evidencia verificable</a> ·
+          <a href="#contact">Contacto</a>
+        </nav>
+      </header>
+      <main>
+        <section id="hero">
+          <h1>Alejandro Cárdenas</h1>
+          <p>Ingeniero de Software × Ciberseguridad, Redes y DevOps, con IA aplicada. Common Core de 42 Málaga y Máster en Ciberseguridad (Universidad de Deusto).</p>
+          <p>De raw sockets en C y drivers de kernel a microservicios contenerizados y agentes LLM con citas verificables.</p>
+        </section>
+        <section id="projects">
+          <h2>01 — Proyectos destacados</h2>
+          <ul>
+            <li>
+              <strong>F1-Steward</strong> — RAG sobre reglamentos FIA con citas verificables, agente de telemetría FastF1 (LangGraph + HITL), steward forense con PDF firmado y triaje determinista (545 tests, CI verde).
+              <a href="/f1-steward/">Landing</a> · <a href="/f1-steward/caso-estudio/">Caso de estudio</a> · <a href="/demos/f1-steward/">Demo</a>
+            </li>
+            <li>
+              <strong>TransPoker</strong> — Póker Texas Hold'em, culo y mentiroso multijugador en tiempo real (PWA React 19, servidor autoritativo Hono + WebSockets, Fly.io).
+              <a href="/transpoker/caso-estudio/">Caso de estudio</a>
+            </li>
+            <li>
+              <strong>Escáner de Vulnerabilidades</strong> — Motor TCP SYN en C con raw sockets, FastAPI/Celery y Next.js; CPE-first contra NVD, prioridad 0–100 (CVSS, EPSS, CISA KEV), RBAC/TOTP y 170 tests backend.
+              <a href="/escaner-de-vulnerabilidades/caso-estudio/">Caso de estudio</a>
+            </li>
+            <li>
+              <strong>TripRecommendator</strong> — Recomendador de viaje con catálogo verificado de 51 ciudades y 255 lugares, tiempos a pie reales sobre OpenStreetMap y plan de día explicable sin LLM en el camino crítico.
+              <a href="/trip-recommendator/caso-estudio/">Caso de estudio</a>
+            </li>
+            <li>
+              <strong>PokéForge AI</strong> — Creador de criaturas originales con IA (FLUX.2 / Nano Banana) y cartas TCG coleccionables con holo interactivo y export PNG 1575×2200.
+              <a href="/pokeforge/caso-estudio/">Caso de estudio</a>
+            </li>
+            <li>
+              <strong>Piscina de Ciberseguridad 42</strong> — Monorepo con los 8 módulos de la piscina de ciberseguridad de 42 y 230 comprobaciones verificadas.
+              <a href="/piscina-ciberseguridad-42/">Portal</a> · <a href="/piscina-ciberseguridad-42/caso-estudio/">Caso de estudio</a>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <footer>
+        <p>
+          <a href="https://github.com/Nol3">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/alejandro-cardenas-parejo/">LinkedIn</a> ·
+          <a href="mailto:alejandrocp.dev@gmail.com">alejandrocp.dev@gmail.com</a> ·
+          <a href="/llms.txt">llms.txt</a>
+        </p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

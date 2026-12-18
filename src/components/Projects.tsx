@@ -302,15 +302,18 @@ const TransPokerFeatured = () => {
             {/* Right: screenshot + stack + games */}
             <div className="space-y-4">
               <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] bg-[#070c19]">
-                <img
-                  src="/projects/transpoker.png"
-                  alt={p.mediaAlt}
-                  width={1440}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full aspect-[16/10] object-cover object-top"
-                />
+                <picture>
+                  <source srcSet="/projects/transpoker.webp" type="image/webp" />
+                  <img
+                    src="/projects/transpoker.png"
+                    alt={p.mediaAlt}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[16/10] object-cover object-top"
+                  />
+                </picture>
                 <p className="px-4 py-3 text-[11px] font-mono text-slate-400 border-t border-white/[0.06] bg-white/[0.015]">
                   ↳ {p.mediaLabel}
                 </p>
@@ -438,27 +441,33 @@ const CardShowcase = ({
       onPointerCancel={reset}
     >
       <div className="pf-stage-glow pointer-events-none absolute -inset-12 rounded-full blur-2xl" aria-hidden />
-      <img
-        src={back}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        decoding="async"
-        width={805}
-        height={1128}
-        className="pf-card-back absolute right-[-3%] top-[5%] hidden w-[62%] sm:block"
-      />
+      <picture className="contents">
+        <source srcSet={back.replace(/\.png$/, '.webp')} type="image/webp" />
+        <img
+          src={back}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          decoding="async"
+          width={805}
+          height={1128}
+          className="pf-card-back absolute right-[-3%] top-[5%] hidden w-[62%] sm:block"
+        />
+      </picture>
       <div ref={tiltRef} className="pf-card-tilt relative mx-auto w-[88%] sm:w-[72%]">
         <div className="pf-card-float relative">
-          <img
-            src={card}
-            alt={alt}
-            width={1050}
-            height={1470}
-            loading="lazy"
-            decoding="async"
-            className="w-full rounded-[5%] shadow-[0_34px_70px_-22px_rgba(0,0,0,0.9)]"
-          />
+          <picture>
+            <source srcSet={card.replace(/\.png$/, '.webp')} type="image/webp" />
+            <img
+              src={card}
+              alt={alt}
+              width={1050}
+              height={1470}
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-[5%] shadow-[0_34px_70px_-22px_rgba(0,0,0,0.9)]"
+            />
+          </picture>
           <div className="pf-card-holo" aria-hidden />
         </div>
       </div>
@@ -683,15 +692,18 @@ const PiscinaSpotlight = () => {
                 className="group block rounded-2xl overflow-hidden border border-cyan-400/20 bg-[#070b14] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)]"
                 aria-label={`${p.title} — ${p.demoLabel}`}
               >
-                <img
-                  src="/projects/piscina-ciberseguridad-42.png"
-                  alt={p.mediaAlt}
-                  width={1440}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-500"
-                />
+                <picture>
+                  <source srcSet="/projects/piscina-ciberseguridad-42.webp" type="image/webp" />
+                  <img
+                    src="/projects/piscina-ciberseguridad-42.png"
+                    alt={p.mediaAlt}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </picture>
               </a>
               <p className="mt-4 text-center text-[11px] font-mono text-slate-400">↳ {p.mediaLabel}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -834,15 +846,18 @@ const ScannerSpotlight = () => {
                 className="group block rounded-2xl overflow-hidden border border-blue-400/20 bg-[#070b14] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)]"
                 aria-label={`${p.title} — ${p.caseLabel}`}
               >
-                <img
-                  src="/projects/vuln_scanner.png"
-                  alt={p.mediaAlt}
-                  width={1440}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-500"
-                />
+                <picture>
+                  <source srcSet="/projects/vuln_scanner.webp" type="image/webp" />
+                  <img
+                    src="/projects/vuln_scanner.png"
+                    alt={p.mediaAlt}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </picture>
               </a>
               <p className="mt-4 text-center text-[11px] font-mono text-slate-400">↳ {p.mediaLabel}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">

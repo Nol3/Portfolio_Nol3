@@ -53,6 +53,65 @@
     "keywords": "escáner de vulnerabilidades, CPE, NVD, EPSS, CISA KEV, raw sockets, FastAPI, Celery, Next.js, GPL-3.0"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿El escáner soporta puertos UDP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Actualmente solo soporta escaneo TCP SYN con sockets crudos. UDP se rechaza explícitamente en la API, el esquema de validación y el motor C para no anunciar funcionalidades no implementadas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué significa matching CPE-first y por qué importa la confianza?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El backend consulta primero NVD usando virtualMatchString con el producto CPE y la versión exacta extraída del banner (confianza 0.95). Solo si no hay resultados recurre a keywordSearch (confianza 0.55), reduciendo falsos positivos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula la prioridad explicable de 0 a 100?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Combina cuatro factores visibles en la UI y en el PDF: CVSS base (50 %), EPSS de FIRST (20 %), presencia en CISA KEV (25 %) y confianza del match (5 %). Cada hallazgo incluye una frase priority_reason que explica el orden."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se evita escanear objetivos no autorizados?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La política de objetivos verifica que cada IP pertenezca al CIDR del activo y cumpla la allowlist configurable (SCAN_ALLOWED_CIDRS). Los rangos loopback, link-local y reservados se bloquean por defecto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Existe una demo pública del escáner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Al ser una herramienta de escaneo de red, no se expone una instancia pública. La demo es local mediante Docker (./run.sh en Linux/macOS o .\\run.bat en Windows) y su uso está restringido a sistemas propios o con autorización escrita."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://nol3.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Escáner de Vulnerabilidades", "item": "https://nol3.vercel.app/#escaner-de-vulnerabilidades" },
+      { "@type": "ListItem", "position": 3, "name": "Caso de estudio", "item": "https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/" }
+    ]
+  }
+  </script>
   <style>
     :root { --bg:#050914; --panel:rgba(255,255,255,.025); --line:rgba(255,255,255,.08); --muted:#94a3b8; --text:#e2e8f0; --cyan:#22d3ee; --blue:#3b82f6; }
     * { box-sizing:border-box; }
@@ -291,6 +350,32 @@
 cd Escaner-de-vulnerabilidades
 ./run.sh          # o .\run.bat en Windows</code></pre>
       <p>El lanzador genera <code>SECRET_KEY</code>, crea la contraseña inicial de admin y guarda solo su hash bcrypt en <code>backend/.env</code>; la contraseña se imprime una vez. Después: <code>http://localhost:3000</code>, API en <code>http://localhost:8000</code> y Swagger en <code>/docs</code>. Antes de exponerlo fuera de tu máquina, sigue la checklist de <a href="https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Preguntas frecuentes</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>¿El escáner soporta puertos UDP?</h3>
+          <p>No. Actualmente solo soporta escaneo TCP SYN con sockets crudos. UDP se rechaza explícitamente en la API, el esquema de validación y el motor C para no anunciar funcionalidades no implementadas.</p>
+        </div>
+        <div class="card">
+          <h3>¿Qué significa matching CPE-first y por qué importa la confianza?</h3>
+          <p>El backend consulta primero NVD usando <code>virtualMatchString</code> con el producto CPE y la versión exacta extraída del banner (confianza 0.95). Solo si no hay resultados recurre a <code>keywordSearch</code> (confianza 0.55), reduciendo falsos positivos.</p>
+        </div>
+        <div class="card">
+          <h3>¿Cómo se calcula la prioridad explicable de 0 a 100?</h3>
+          <p>Combina cuatro factores visibles en la UI y en el PDF: CVSS base (50 %), EPSS de FIRST (20 %), presencia en CISA KEV (25 %) y confianza del match (5 %). Cada hallazgo incluye una frase <code>priority_reason</code> que explica el orden.</p>
+        </div>
+        <div class="card">
+          <h3>¿Cómo se evita escanear objetivos no autorizados?</h3>
+          <p>La política de objetivos verifica que cada IP pertenezca al CIDR del activo y cumpla la allowlist configurable (<code>SCAN_ALLOWED_CIDRS</code>). Los rangos loopback, link-local y reservados se bloquean por defecto.</p>
+        </div>
+        <div class="card">
+          <h3>¿Existe una demo pública del escáner?</h3>
+          <p>No. Al ser una herramienta de escaneo de red, no se expone una instancia pública. La demo es local mediante Docker (<code>./run.sh</code> en Linux/macOS o <code>.\run.bat</code> en Windows) y su uso está restringido a sistemas propios o con autorización escrita.</p>
+        </div>
+      </div>
     </section>
 
     <section>
