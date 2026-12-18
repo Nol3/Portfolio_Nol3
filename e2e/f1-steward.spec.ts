@@ -36,7 +36,7 @@ test.describe('F1-Steward — landing y demo', () => {
 
   test('el caso de estudio tiene Article + FAQPage + BreadcrumbList y enlaces a demo y repo', async ({ page }) => {
     await page.goto('/f1-steward/caso-estudio/');
-    await expect(page).toHaveTitle(/Caso de estudio F1-Steward/);
+    await expect(page).toHaveTitle(/Caso de estudio · F1-Steward/);
     await expect(page.locator('h1')).toContainText(/F1-Steward/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

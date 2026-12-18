@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.describe('TripRecommendator — caso de estudio', () => {
   test('la página tiene Article + FAQPage + BreadcrumbList, cifras y enlaces', async ({ page }) => {
     await page.goto('/trip-recommendator/caso-estudio/');
-    await expect(page).toHaveTitle(/Caso de estudio TripRecommendator/);
+    await expect(page).toHaveTitle(/Caso de estudio · TripRecommendator/);
     await expect(page.locator('h1')).toContainText(/TripRecommendator/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

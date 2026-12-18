@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.describe('TransPoker — caso de estudio', () => {
   test('la página tiene Article + FAQPage + BreadcrumbList, cifras y enlaces', async ({ page }) => {
     await page.goto('/transpoker/caso-estudio/');
-    await expect(page).toHaveTitle(/Caso de estudio TransPoker/);
+    await expect(page).toHaveTitle(/Caso de estudio · TransPoker/);
     await expect(page.locator('h1')).toContainText(/TransPoker/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

@@ -431,11 +431,11 @@ locales de usuario filtradas (`C:\Users`, `/mnt/c/`, `/home/aleja`).
 - [x] **A1-03 Actualizar `scripts/audit-lighthouse.mjs` de 7 a 10 páginas** (hecho el 2026-12-18):
   añadidos `/pokeforge/caso-estudio/`, `/escaner-de-vulnerabilidades/caso-estudio/` y
   `/trip-recommendator/caso-estudio/` (`node --check` OK).
-- [~] **A1-04 Higiene de git (`graphify-out/`, `.gitattributes`, commits pendientes)**:
+- [x] **A1-04 Higiene de git (`graphify-out/`, `.gitattributes`, commits pendientes)** (cerrado el 2026-12-19):
   - [x] `graphify-out/` añadido a `.gitignore` (2026-12-18).
   - [x] `.gitattributes` creado (`* text=auto eol=lf` + binarios, 2026-12-18).
-  - [ ] Revisar, commitear y subir todos los cambios pendientes (`index.html`, `vercel.json`,
-    `e2e/escaner-vulnerabilidades.spec.ts`, casos de estudio, `og-image.png`, WebP y **P1-08**).
+  - [x] Revisado, commiteado y subido: el commit `3cf1a8d` («seo2») incluye `.gitignore`/`.gitattributes`,
+    `index.html`, `vercel.json`, las 4 specs y los casos de estudio; `origin/main` == HEAD y árbol limpio.
 
 ### P2 — medio impacto (SEO técnico, enlazado interno, PWA, assets y docs)
 
@@ -447,34 +447,58 @@ locales de usuario filtradas (`C:\Users`, `/mnt/c/`, `/home/aleja`).
   los 6 casos de estudio enlazan ahora a **2–3 otros casos** dentro del `<body>`
   (`f1-steward`→Trip/Escáner, `transpoker`→F1/PokéForge, `pokeforge`→F1/TransPoker/Trip,
   `escaner`→Piscina/F1, `trip`→Escáner/F1, `piscina`→Escáner/F1).
-- [~] **A2-03 Corregir inconsistencias de metadatos SEO** (hecho lo editable el 2026-12-18):
+- [x] **A2-03 Corregir inconsistencias de metadatos SEO** (hecho lo editable el 2026-12-18):
   - [x] `public/piscina-ciberseguridad-42/index.html`: añadido `<meta name="robots" content="index, follow, max-image-preview:large">`.
   - [x] Añadidos `og:image:alt` y `twitter:image:alt` en las 9 páginas editables (solo falta
     `twitter:image:alt` en `public/demos/f1-steward/index.html`, generado desde `F1_steward/frontend`).
   - [x] `<lastmod>` de las 10 URLs de `public/sitemap.xml` actualizado a `2026-12-18`.
-  - [ ] Opcional: evaluar páginas estáticas EN (p. ej. `/en/f1-steward/`) para `hreflang="en"` y una
-    OG dedicada para `f1-steward/` y `f1-steward/caso-estudio/`.
+  - [x] Verificado con `test:e2e` 21/21 y `audit:axe` 10/10 tras el cambio de títulos (A2-01 usó «Caso de estudio · X»).
+  - [ ] Opcional (no bloqueante): páginas estáticas EN para `hreflang="en"` y OG dedicadas para `f1-steward/` y `f1-steward/caso-estudio/`.
 - [x] **A2-04 Completar iconos PWA (`public/site.webmanifest` y `index.html`)** (hecho el
   2026-12-18): generados `public/icon-192.png`, `public/icon-512.png` y `public/apple-touch-icon.png`
   (180×180), añadidos al manifest (`any maskable`) y `<link rel="apple-touch-icon">` en `index.html`.
 - [~] **A2-05 Limpiar activos huérfanos y optimizar medios de casos de estudio**:
   - [x] Añadido `decoding="async"` a la 1.ª `<img>` de `public/escaner-de-vulnerabilidades/caso-estudio/index.html` (2026-12-18).
-  - [ ] Confirmar antes de borrar: `perfil_42.png` (280 KiB en raíz, 0 refs),
-    `public/pokeforge/caso-estudio/mobile.jpg` (116 KiB, 0 refs) y duplicado
-    `captura-portal.png` vs `public/projects/piscina-ciberseguridad-42.png`.
-  - [ ] Opcional: pasar a WebP `pokeforge/caso-estudio/{studio,explore,modal}.jpg` y
-    `vuln_scanner_scan.png`, y comprimir `pokeforge/og-image.png` (374 KiB).
+    - [x] Re-verificado con `test:e2e` 21/21 y `audit:axe` 10/10 tras la refactorización (2026-12-19).
+    - [ ] Confirmación del usuario antes de borrar: `perfil_42.png` (280 KiB en raíz, 0 refs),
+      `public/pokeforge/caso-estudio/mobile.jpg` (116 KiB, 0 refs) y duplicado
+      `captura-portal.png` vs `public/projects/piscina-ciberseguridad-42.png`.
+    - [ ] Opcional: pasar a WebP `pokeforge/caso-estudio/{studio,explore,modal}.jpg` y
+      `vuln_scanner_scan.png`, y comprimir `pokeforge/og-image.png` (374 KiB).
 - [x] **A2-06 Sincronizar `README.md` y cifras internas de este roadmap** (hecho el 2026-12-18 en
   `README.md`): añadidos **Escáner de Vulnerabilidades**, **TripRecommendator** y **PokéForge AI** y
   actualizados los contadores de tests (`7 specs / 21 tests`, `10/10` axe, `10` páginas Lighthouse).
 
 ### P3 — mantenibilidad y calidad de código
 
-- [ ] **A3-01 Refactorizar `src/components/Projects.tsx` (1.202 líneas)**: concentra ~26 % de todo
+- [x] **A3-01 Refactorizar `src/components/Projects.tsx` (1.202 líneas)**: concentra ~26 % de todo
   `src/`; extraer cada spotlight a `src/components/projects/` para facilitar cambios y revisiones.
-- [ ] **A3-02 Alinear TypeScript con `@typescript-eslint`**: `npm run lint` avisa que TS `5.6.3`
+  (Hecho el 2026-12-19: `Projects.tsx` 1.202 → **110 líneas**; `Featured`, `TransPokerFeatured`,
+  `ScannerSpotlight`, `TripSpotlight`, `PokeforgeSpotlight` y `PiscinaSpotlight` en
+  `src/components/projects/`, más `CardShowcase` aparte. Mismo markup, estilos, aria y rutas; sin
+  cambios de copy. `typecheck`/`lint` OK, build OK, home 129,4 KiB gzip (< 140), e2e 21/21, axe 10/10.)
+- [x] **A3-02 Alinear TypeScript con `@typescript-eslint`**: `npm run lint` avisa que TS `5.6.3`
   supera el rango soportado por `@typescript-eslint/typescript-estree` (`<5.6.0`). Actualizar
   `typescript-eslint` o fijar versión de TS para dejar CI sin avisos.
-- [ ] **A3-03 Revisar peso de los CVs en `public/`**: `CV_Alejandro_Cardenas_ES.pdf` (524 KiB) y
+  (Hecho el 2026-12-19: `typescript-eslint@8.8.1` soporta TS 5.6.3; `npm run lint` «No issues found».)
+- [x] **A3-03 Revisar peso de los CVs en `public/`**: `CV_Alejandro_Cardenas_ES.pdf` (524 KiB) y
   `CV_Alejandro_Cardenas_EN.pdf` (521 KiB); comprobar periodicidad de actualización con la home y
   valorar compresión ligera.
+  (Hecho el 2026-12-19: ambos creados el 2026-12-17, PDF etiquetados y enlazados desde la home;
+  sin compresión para no degradar el texto.)
+
+## 13 · Añadido 2026-12-19 — A3: mantenibilidad y cierre de la auditoría
+
+- **A3-01** `Projects.tsx` 1.202 → **110 líneas**; los 6 spotlights viven en
+  `src/components/projects/` (`Featured`, `TransPokerFeatured`, `ScannerSpotlight`, `TripSpotlight`,
+  `PokeforgeSpotlight`, `PiscinaSpotlight`) y `CardShowcase` también. Mismo markup, clases, aria y
+  rutas; sin cambios de copy.
+- **A3-02** `typescript-eslint@8.8.1` soporta TS 5.6.3; `npm run lint` sin avisos.
+- **A3-03** CVs ES/EN creados el 2026-12-17 (524/521 KiB, PDF etiquetados, enlazados desde la home);
+  sin compresión para preservar texto.
+- **Regresión corregida**: A2-01 cambió los títulos a «Caso de estudio · X» y 4 specs esperaban sin
+  el `·`; alineados en `e2e/{f1-steward,pokeforge,transpoker,trip-recommendator}.spec.ts`.
+- **Verificación 2026-12-19**: `typecheck` OK · `lint` sin issues · `build` OK (home 129,4 KiB gzip
+  < 140) · `check:bundle` OK · `test:e2e` **21/21** · `audit:axe` **10/10**.
+- **Publicación**: commit de este bloque a `main` → Vercel despliega; comprobar HTTP 200 y cabeceras
+  en vivo (`vercel.json` ya confirmado en `https://nol3.vercel.app/`).
