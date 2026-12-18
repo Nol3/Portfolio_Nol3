@@ -41,7 +41,13 @@ filterable catalogue and case study. Public repo, MIT license.
 - Portfolio card: https://nol3.vercel.app/#piscina-ciberseguridad-42
 
 The portal is copied into `public/piscina-ciberseguridad-42/` (same static files as
-`Nol3/piscina-ciberseguridad-42/docs/`); the card image is `public/projects/piscina-ciberseguridad-42.png`.
+`Nol3/piscina-ciberseguridad-42/docs/`); the card image is `public/projects/piscina-ciberseguridad-42.png` (served as WebP via `<picture>`).
+
+## Other featured case studies
+
+- **Escáner de Vulnerabilidades** — authorized assessment workbench: TCP SYN engine in C (raw sockets), FastAPI/Celery, Next.js, CPE-first NVD matching, explainable priority 0–100 (CVSS, EPSS, CISA KEV), RBAC/TOTP and PDF/CSV reports. Case study: https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/ · Source (GPL-3.0): https://github.com/Nol3/Escaner-de-vulnerabilidades
+- **TripRecommendator** — travel recommender with a verified catalog (51 cities, 255 places), real walking times (Valhalla/OSM) and an explainable day plan without an LLM on the critical path. App: https://trip-recommendator-two.vercel.app/ · Case study: https://nol3.vercel.app/trip-recommendator/caso-estudio/ · Source (GPL-3.0): https://github.com/Nol3/TripRecommendator
+- **PokéForge AI** — AI creature creator (FLUX.2 / Nano Banana) and collectible TCG cards with interactive holo and 1575×2200 PNG export. App: https://poke-api-9egb.vercel.app/ · Case study: https://nol3.vercel.app/pokeforge/caso-estudio/ · Source: https://github.com/Nol3/PokeApi_Globant
 
 ## Development
 
@@ -55,10 +61,10 @@ npm run lint
 ## Testing and audits
 
 ```bash
-npm run test:e2e          # Playwright: home, navegación/idioma, landing, demo + triaje FastF1
-npm run audit:axe         # axe-core (WCAG 2 A/AA + 2.1 A/AA) sobre home, landing, caso de estudio y demo
+npm run test:e2e          # Playwright: 7 specs (21 tests) across home and case studies
+npm run audit:axe         # axe-core (WCAG 2 A/AA + 2.1 A/AA) across all 10 sitemap pages
 npm run audit:bundle      # build + presupuesto de tamaño gzip de home y demo
-npm run audit:lighthouse  # Lighthouse (performance, accessibility, best-practices, SEO)
+npm run audit:lighthouse  # Lighthouse (performance, accessibility, best-practices, SEO) across 10 pages
 npm run audit             # E2E + axe + bundle + Lighthouse
 ```
 

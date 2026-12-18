@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Caso de estudio TransPoker: póker multijugador en tiempo real, servidor autoritativo y PWA</title>
-  <meta name="description" content="Caso de estudio de TransPoker: monorepo TypeScript con motor de reglas puro, servidor autoritativo Hono + WebSockets, PWA instalable, Postgres para historial y replay, 26 e2e en Chromium y WebKit, load test de 100 conexiones y límites medidos." />
+  <title>Caso de estudio · TransPoker (tiempo real y PWA)</title>
+  <meta name="description" content="TransPoker: póker multijugador con motor de reglas puro, servidor autoritativo Hono + WebSockets, Postgres, PWA, 26 e2e y load test de 100 WS." />
   <meta name="keywords" content="TransPoker, caso de estudio, póker multijugador, TypeScript, React, Hono, WebSockets, PWA, Postgres, Drizzle, motor de reglas, tiempo real, Fly.io" />
   <meta name="author" content="Alejandro Cárdenas Parejo" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -17,15 +17,18 @@
   <meta property="og:title" content="Caso de estudio TransPoker: póker multijugador en tiempo real, sin atajos" />
   <meta property="og:description" content="Motor de reglas puro, servidor autoritativo, WebSockets, PWA, Postgres y auditoría con 0 P0/P1 abiertos. Decisiones de ingeniería, pruebas y límites reales." />
   <meta property="og:url" content="https://nol3.vercel.app/transpoker/caso-estudio/" />
-  <meta property="og:image" content="https://nol3.vercel.app/projects/transpoker.png" />
-  <meta property="og:image:width" content="1440" />
-  <meta property="og:image:height" content="900" />
+  <meta property="og:image" content="https://nol3.vercel.app/transpoker/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Caso de estudio TransPoker — póker multijugador en tiempo real y PWA" />
   <meta property="article:published_time" content="2026-12-17" />
   <meta property="article:modified_time" content="2026-12-17" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Caso de estudio TransPoker" />
   <meta name="twitter:description" content="Póker, culo y mentiroso multijugador en tiempo real: motor puro, servidor autoritativo, PWA y pruebas que matan el socket." />
-  <meta name="twitter:image" content="https://nol3.vercel.app/projects/transpoker.png" />
+  <meta name="twitter:image" content="https://nol3.vercel.app/transpoker/og-image.png" />
+  <meta name="twitter:image:alt" content="Caso de estudio TransPoker — póker multijugador en tiempo real y PWA" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -38,7 +41,7 @@
       "author": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
       "publisher": {"@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/"},
       "mainEntityOfPage": {"@type": "WebPage", "@id": "https://nol3.vercel.app/transpoker/caso-estudio/"},
-      "image": "https://nol3.vercel.app/projects/transpoker.png",
+      "image": "https://nol3.vercel.app/transpoker/og-image.png",
       "about": {
         "@type": "WebApplication",
         "name": "TransPoker",
@@ -260,7 +263,7 @@
       <a class="btn cyan" href="https://nol3.vercel.app/f1-steward/caso-estudio/">Ver caso de estudio de F1-Steward</a>
       <a class="btn" href="https://github.com/Nol3">Perfil de GitHub</a>
     </div>
-    <p>Si te interesa el otro extremo del portfolio —un sistema con RAG, telemetría, vídeo forense y triaje determinista— el <a href="https://nol3.vercel.app/f1-steward/caso-estudio/">caso de estudio de F1-Steward</a> cuenta sus decisiones y sus límites con la misma honestidad.</p>
+    <p>Si te interesa el otro extremo del portfolio —un sistema con RAG, telemetría, vídeo forense y triaje determinista— el <a href="https://nol3.vercel.app/f1-steward/caso-estudio/">caso de estudio de F1-Steward</a> cuenta sus decisiones y sus límites con la misma honestidad. También puedes ver <a href="https://nol3.vercel.app/pokeforge/caso-estudio/">PokéForge AI</a> (otra PWA creativa con React y canvas).</p>
 
     <footer>
       Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://transpoker-nol3.fly.dev" target="_blank" rel="noopener noreferrer">transpoker-nol3.fly.dev</a> · Código privado · Fichas virtuales, sin dinero real.

@@ -408,3 +408,73 @@ Runbook (cuando pase la cuota de 24 h):
   ancho completo) → a 390 px `scrollWidth == clientWidth`. Nuevo `e2e/escaner-vulnerabilidades.spec.ts`
   (spotlight + caso con 3 figuras + sin overflow a 390) añadido a `package.json` (`test:e2e`), y el caso
   del Escáner entra en `e2e/accessibility.spec.ts` (axe 10/10).
+
+## 12 · Auditoría del proyecto (2026-12-18) — puntos de mejora
+
+Hallazgos verificados inspeccionando las 10 páginas HTML, `public/`, `src/`, `scripts/`, `e2e/`,
+`.github/workflows/ci.yml` y `git status`. Lo positivo ya verificado: JSON-LD sintácticamente válido
+en las 10 páginas (`errs=[]`), `h1_count=1` en todas, `canonical` presente en las 10, `alt` y
+`width`/`height` en todas las `<img>`, 0 enlaces `target="_blank"` sin `rel="noopener"`, y sin rutas
+locales de usuario filtradas (`C:\Users`, `/mnt/c/`, `/home/aleja`).
+
+### P1 — alto impacto (SEO social, seguridad, cobertura de auditorías e higiene git)
+
+- [x] **A1-01 Conectar los 4 `og-image.png` (1200×630) sin referenciar** (hecho el 2026-12-18):
+  enlazados en `transpoker`, `pokeforge`, `escaner-de-vulnerabilidades` y `trip-recommendator`
+  (`og:image`, `og:image:type`, `og:image:width`/`height` 1200×630, `twitter:image` e `image` del
+  JSON-LD; JSON-LD validado en los 4 casos).
+- [x] **A1-02 Crear `vercel.json` con cabeceras de seguridad y caché HTTP** (hecho el 2026-12-18):
+  `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`,
+  `Permissions-Policy`, `Strict-Transport-Security`, `Content-Security-Policy` compatible con Google
+  Fonts/EmailJS y `Cache-Control` largo/`immutable` para `/assets/*`, `/demos/f1-steward/assets/*` y
+  `/projects/*` (JSON validado). Falta verificar cabeceras en vivo tras desplegar.
+- [x] **A1-03 Actualizar `scripts/audit-lighthouse.mjs` de 7 a 10 páginas** (hecho el 2026-12-18):
+  añadidos `/pokeforge/caso-estudio/`, `/escaner-de-vulnerabilidades/caso-estudio/` y
+  `/trip-recommendator/caso-estudio/` (`node --check` OK).
+- [~] **A1-04 Higiene de git (`graphify-out/`, `.gitattributes`, commits pendientes)**:
+  - [x] `graphify-out/` añadido a `.gitignore` (2026-12-18).
+  - [x] `.gitattributes` creado (`* text=auto eol=lf` + binarios, 2026-12-18).
+  - [ ] Revisar, commitear y subir todos los cambios pendientes (`index.html`, `vercel.json`,
+    `e2e/escaner-vulnerabilidades.spec.ts`, casos de estudio, `og-image.png`, WebP y **P1-08**).
+
+### P2 — medio impacto (SEO técnico, enlazado interno, PWA, assets y docs)
+
+- [x] **A2-01 Acortar `<title>` y `<meta name="description">`** (hecho el 2026-12-18): ajustados en
+  todas las páginas editables (`title` **45–52 car.**, `description` **142–154 car.**; `piscina`
+  portal `67 / 145`). Queda solo `public/demos/f1-steward/index.html` (73 / 301), que es generado
+  desde `F1_steward/frontend` y no debe editarse a mano.
+- [x] **A2-02 Añadir enlazado interno cruzado («Proyectos relacionados»)** (hecho el 2026-12-18):
+  los 6 casos de estudio enlazan ahora a **2–3 otros casos** dentro del `<body>`
+  (`f1-steward`→Trip/Escáner, `transpoker`→F1/PokéForge, `pokeforge`→F1/TransPoker/Trip,
+  `escaner`→Piscina/F1, `trip`→Escáner/F1, `piscina`→Escáner/F1).
+- [~] **A2-03 Corregir inconsistencias de metadatos SEO** (hecho lo editable el 2026-12-18):
+  - [x] `public/piscina-ciberseguridad-42/index.html`: añadido `<meta name="robots" content="index, follow, max-image-preview:large">`.
+  - [x] Añadidos `og:image:alt` y `twitter:image:alt` en las 9 páginas editables (solo falta
+    `twitter:image:alt` en `public/demos/f1-steward/index.html`, generado desde `F1_steward/frontend`).
+  - [x] `<lastmod>` de las 10 URLs de `public/sitemap.xml` actualizado a `2026-12-18`.
+  - [ ] Opcional: evaluar páginas estáticas EN (p. ej. `/en/f1-steward/`) para `hreflang="en"` y una
+    OG dedicada para `f1-steward/` y `f1-steward/caso-estudio/`.
+- [x] **A2-04 Completar iconos PWA (`public/site.webmanifest` y `index.html`)** (hecho el
+  2026-12-18): generados `public/icon-192.png`, `public/icon-512.png` y `public/apple-touch-icon.png`
+  (180×180), añadidos al manifest (`any maskable`) y `<link rel="apple-touch-icon">` en `index.html`.
+- [~] **A2-05 Limpiar activos huérfanos y optimizar medios de casos de estudio**:
+  - [x] Añadido `decoding="async"` a la 1.ª `<img>` de `public/escaner-de-vulnerabilidades/caso-estudio/index.html` (2026-12-18).
+  - [ ] Confirmar antes de borrar: `perfil_42.png` (280 KiB en raíz, 0 refs),
+    `public/pokeforge/caso-estudio/mobile.jpg` (116 KiB, 0 refs) y duplicado
+    `captura-portal.png` vs `public/projects/piscina-ciberseguridad-42.png`.
+  - [ ] Opcional: pasar a WebP `pokeforge/caso-estudio/{studio,explore,modal}.jpg` y
+    `vuln_scanner_scan.png`, y comprimir `pokeforge/og-image.png` (374 KiB).
+- [x] **A2-06 Sincronizar `README.md` y cifras internas de este roadmap** (hecho el 2026-12-18 en
+  `README.md`): añadidos **Escáner de Vulnerabilidades**, **TripRecommendator** y **PokéForge AI** y
+  actualizados los contadores de tests (`7 specs / 21 tests`, `10/10` axe, `10` páginas Lighthouse).
+
+### P3 — mantenibilidad y calidad de código
+
+- [ ] **A3-01 Refactorizar `src/components/Projects.tsx` (1.202 líneas)**: concentra ~26 % de todo
+  `src/`; extraer cada spotlight a `src/components/projects/` para facilitar cambios y revisiones.
+- [ ] **A3-02 Alinear TypeScript con `@typescript-eslint`**: `npm run lint` avisa que TS `5.6.3`
+  supera el rango soportado por `@typescript-eslint/typescript-estree` (`<5.6.0`). Actualizar
+  `typescript-eslint` o fijar versión de TS para dejar CI sin avisos.
+- [ ] **A3-03 Revisar peso de los CVs en `public/`**: `CV_Alejandro_Cardenas_ES.pdf` (524 KiB) y
+  `CV_Alejandro_Cardenas_EN.pdf` (521 KiB); comprobar periodicidad de actualización con la home y
+  valorar compresión ligera.

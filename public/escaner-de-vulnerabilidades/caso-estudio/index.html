@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caso de estudio · Escáner de Vulnerabilidades — CPE-first, prioridad explicable y alcance autorizado</title>
-  <meta name="description" content="Cómo convertí un prototipo en un workbench de evaluación autorizada: motor C con sockets crudos, enriquecimiento CPE-first contra NVD, prioridad explicable (CVSS, EPSS, KEV y confianza), seguridad de sesiones y un PDF con resumen ejecutivo y alcance.">
+  <title>Caso de estudio · Escáner de Vulnerabilidades</title>
+  <meta name="description" content="Workbench de evaluación autorizada: motor TCP SYN en C, CPE-first contra NVD, prioridad explicable (CVSS, EPSS, KEV), RBAC/TOTP e informes PDF." />
   <meta name="author" content="Alejandro Cárdenas Parejo">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050914">
@@ -16,16 +16,18 @@
   <meta property="og:title" content="Caso de estudio · Escáner de Vulnerabilidades">
   <meta property="og:description" content="Motor C con sockets crudos, CPE-first contra NVD, prioridad explicable con EPSS y CISA KEV, alcance autorizado y PDF con resumen ejecutivo.">
   <meta property="og:url" content="https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/">
-  <meta property="og:image" content="https://nol3.vercel.app/projects/vuln_scanner.png">
-  <meta property="og:image:width" content="1440">
-  <meta property="og:image:height" content="900">
+  <meta property="og:image" content="https://nol3.vercel.app/escaner-de-vulnerabilidades/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Dashboard de VulnScanner con métricas de postura de seguridad y distribución por severidad">
   <meta property="article:published_time" content="2026-12-17">
   <meta property="article:modified_time" content="2026-12-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Caso de estudio · Escáner de Vulnerabilidades">
   <meta name="twitter:description" content="De puertos abiertos a CVEs priorizados con una razón visible: CPE-first, EPSS, KEV y confianza del match.">
-  <meta name="twitter:image" content="https://nol3.vercel.app/projects/vuln_scanner.png">
+  <meta name="twitter:image" content="https://nol3.vercel.app/escaner-de-vulnerabilidades/og-image.png">
+  <meta name="twitter:image:alt" content="Caso de estudio Escáner de Vulnerabilidades — CPE-first, EPSS y CISA KEV">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +40,7 @@
     "author": { "@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/" },
     "publisher": { "@type": "Person", "name": "Alejandro Cárdenas Parejo", "url": "https://nol3.vercel.app/" },
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/" },
-    "image": "https://nol3.vercel.app/projects/vuln_scanner.png",
+    "image": "https://nol3.vercel.app/escaner-de-vulnerabilidades/og-image.png",
     "about": {
       "@type": "SoftwareApplication",
       "name": "Escáner de Vulnerabilidades",
@@ -207,7 +209,7 @@
 
   <main class="wrap">
     <figure>
-      <img src="/projects/vuln_scanner.png" alt="Dashboard de VulnScanner: postura de seguridad, activos, escaneos, puertos abiertos, críticos y gráfico de vulnerabilidades por severidad" width="1440" height="900">
+      <img src="/projects/vuln_scanner.png" alt="Dashboard de VulnScanner: postura de seguridad, activos, escaneos, puertos abiertos, críticos y gráfico de vulnerabilidades por severidad" width="1440" height="900" decoding="async">
       <figcaption>Dashboard rediseñado con la identidad visual del portfolio: métricas, severidad y accesos a activos/escaneos.</figcaption>
     </figure>
 
@@ -385,6 +387,8 @@ cd Escaner-de-vulnerabilidades
         <li><a href="https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/README.md" target="_blank" rel="noopener noreferrer">README con quick start, modelo de prioridad y limitaciones</a></li>
         <li><a href="https://github.com/Nol3/Escaner-de-vulnerabilidades/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md: divulgación, controles y checklist de despliegue</a></li>
         <li><a href="/#escaner-de-vulnerabilidades">Ficha en el portfolio</a></li>
+        <li><a href="/piscina-ciberseguridad-42/caso-estudio/">Otro caso de seguridad: Piscina de Ciberseguridad 42</a></li>
+        <li><a href="/f1-steward/caso-estudio/">Otro caso con decisión explicable: F1-Steward</a></li>
       </ul>
     </section>
   </main>

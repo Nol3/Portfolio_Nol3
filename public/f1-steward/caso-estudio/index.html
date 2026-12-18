@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Caso de estudio F1-Steward: steward de F1 explicable, RAG, FastF1 y triaje determinista</title>
-  <meta name="description" content="Caso de estudio de F1-Steward: cómo se construyó un steward de F1 open source con RAG verificado, agente FastF1 con HITL, steward forense con PDF firmado y triaje determinista. Arquitectura, decisiones, 545 tests, 76,97 % de cobertura y límites medidos." />
+  <title>Caso de estudio · F1-Steward (RAG FIA y FastF1)</title>
+  <meta name="description" content="Cómo construí F1-Steward: RAG sobre reglamentos FIA, agente FastF1 con LangGraph/HITL, forense con PDF firmado y triaje determinista. 545 tests." />
   <meta name="keywords" content="F1-Steward, caso de estudio, steward F1, RAG FIA, FastF1, LangGraph, HITL, triaje determinista, FastAPI, React, human-in-the-loop, FTS5, open source" />
   <meta name="author" content="Alejandro Cárdenas Parejo" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -20,12 +20,14 @@
   <meta property="og:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Caso de estudio F1-Steward — steward de F1 explicable con RAG, FastF1 y triaje determinista" />
   <meta property="article:published_time" content="2026-12-16" />
   <meta property="article:modified_time" content="2026-12-17" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Caso de estudio F1-Steward" />
   <meta name="twitter:description" content="Cómo construí un steward de F1 explicable: RAG verificado, FastF1 con HITL, forense con PDF firmado y triaje determinista. Cifras y límites." />
   <meta name="twitter:image" content="https://nol3.vercel.app/demos/f1-steward/og-image.png" />
+  <meta name="twitter:image:alt" content="Caso de estudio F1-Steward — steward de F1 explicable con RAG, FastF1 y triaje determinista" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -257,6 +259,7 @@
       <a class="btn" href="https://github.com/Nol3/F1-Steward/blob/main/docs/api_triage.md">API de triaje</a>
     </div>
     <p>Si quieres ver el siguiente nivel de detalle: el <a href="https://github.com/Nol3/F1-Steward/blob/main/docs/roadmap_f1_steward.md">roadmap de F1-Steward</a> separa lo hecho de lo pendiente, incluyendo el benchmark real con etiquetas humanas y el corpus del Apéndice L.</p>
+    <p>Otros casos relacionados: <a href="https://nol3.vercel.app/trip-recommendator/caso-estudio/">TripRecommendator</a> (planificación determinista explicable) y <a href="https://nol3.vercel.app/escaner-de-vulnerabilidades/caso-estudio/">Escáner de Vulnerabilidades</a> (prioridad explicable 0–100 y PDF de alcance).</p>
 
     <footer>
       Proyecto de <a href="https://nol3.vercel.app/">Alejandro Cárdenas Parejo</a> · <a href="https://github.com/Nol3/F1-Steward">github.com/Nol3/F1-Steward</a> · Licencia MIT · Sin logos ni metraje de F1.

@@ -32,3 +32,6 @@ reports/
 test-results/
 playwright-report/
 playwright/.cache/
+
+# Salida local de herramientas
+graphify-out/
