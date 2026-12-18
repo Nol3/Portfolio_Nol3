@@ -457,12 +457,13 @@ locales de usuario filtradas (`C:\Users`, `/mnt/c/`, `/home/aleja`).
 - [x] **A2-04 Completar iconos PWA (`public/site.webmanifest` y `index.html`)** (hecho el
   2026-12-18): generados `public/icon-192.png`, `public/icon-512.png` y `public/apple-touch-icon.png`
   (180×180), añadidos al manifest (`any maskable`) y `<link rel="apple-touch-icon">` en `index.html`.
-- [~] **A2-05 Limpiar activos huérfanos y optimizar medios de casos de estudio**:
+- [x] **A2-05 Limpiar activos huérfanos y optimizar medios de casos de estudio** (solo mejoras opcionales pendientes):
   - [x] Añadido `decoding="async"` a la 1.ª `<img>` de `public/escaner-de-vulnerabilidades/caso-estudio/index.html` (2026-12-18).
     - [x] Re-verificado con `test:e2e` 21/21 y `audit:axe` 10/10 tras la refactorización (2026-12-19).
-    - [ ] Confirmación del usuario antes de borrar: `perfil_42.png` (280 KiB en raíz, 0 refs),
-      `public/pokeforge/caso-estudio/mobile.jpg` (116 KiB, 0 refs) y duplicado
-      `captura-portal.png` vs `public/projects/piscina-ciberseguridad-42.png`.
+    - [x] Borrados el 2026-12-19 tras tu confirmación: `perfil_42.png` (274 KiB) y
+      `public/pokeforge/caso-estudio/mobile.jpg` (116 KiB), ambos sin referencias reales.
+    - [ ] Duplicado `captura-portal.png` vs `public/projects/piscina-ciberseguridad-42.png`: se dejan
+      ambos porque cada uno se referencia (caso del portal y spotlight de la home).
     - [ ] Opcional: pasar a WebP `pokeforge/caso-estudio/{studio,explore,modal}.jpg` y
       `vuln_scanner_scan.png`, y comprimir `pokeforge/og-image.png` (374 KiB).
 - [x] **A2-06 Sincronizar `README.md` y cifras internas de este roadmap** (hecho el 2026-12-18 en
