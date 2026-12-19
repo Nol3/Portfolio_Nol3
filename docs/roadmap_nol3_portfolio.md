@@ -432,10 +432,13 @@ locales de usuario filtradas (`C:\Users`, `/mnt/c/`, `/home/aleja`).
   añadidos `/pokeforge/caso-estudio/`, `/escaner-de-vulnerabilidades/caso-estudio/` y
   `/trip-recommendator/caso-estudio/` (`node --check` OK).
 - [x] **A1-04 Higiene de git (`graphify-out/`, `.gitattributes`, commits pendientes)** (cerrado el 2026-12-19):
-  - [x] `graphify-out/` añadido a `.gitignore` (2026-12-18).
+  - [x] `graphify-out/` añadido a `.gitignore` (2026-12-18) y **sacado del índice** el 2026-12-19
+    (`git rm -r --cached graphify-out`): seguía trackeado (23 ficheros, 2,4 MB) desde `248e813` porque
+    `.gitignore` no desindexa lo ya commiteado. Los ficheros siguen en disco.
   - [x] `.gitattributes` creado (`* text=auto eol=lf` + binarios, 2026-12-18).
-  - [x] Revisado, commiteado y subido: el commit `3cf1a8d` («seo2») incluye `.gitignore`/`.gitattributes`,
-    `index.html`, `vercel.json`, las 4 specs y los casos de estudio; `origin/main` == HEAD y árbol limpio.
+  - [x] Revisado y subido: `248e813` (SEO), `3cf1a8d` (seo2), `f1c1afc` (spotlights + specs) y
+    `625dc24` (huérfanos) están en `origin/main`; el CI rojo de `3cf1a8d` (títulos «Caso de estudio · X»)
+    se arregló en `f1c1afc` y los runs de `f1c1afc` y `625dc24` están en verde.
 
 ### P2 — medio impacto (SEO técnico, enlazado interno, PWA, assets y docs)
 
@@ -503,3 +506,28 @@ locales de usuario filtradas (`C:\Users`, `/mnt/c/`, `/home/aleja`).
   < 140) · `check:bundle` OK · `test:e2e` **21/21** · `audit:axe` **10/10**.
 - **Publicación**: commit de este bloque a `main` → Vercel despliega; comprobar HTTP 200 y cabeceras
   en vivo (`vercel.json` ya confirmado en `https://nol3.vercel.app/`).
+
+## 14 · Revisión 2026-12-19 — cambios SEO: estado real y correcciones
+
+- **Los cambios SEO de Gemini ya estaban commiteados y subidos** (`248e813` SEO, `3cf1a8d` seo2,
+  `f1c1afc` spotlights + specs, `625dc24` huérfanos; `origin/main` == HEAD == `625dc24`; CI en verde
+  en `f1c1afc` y `625dc24`; Vercel sirve el build de `625dc24`). El único CI rojo fue `3cf1a8d`: las
+  4 specs esperaban el título viejo «Caso de estudio X» y se alinearon en `f1c1afc`.
+- **Verificación local (2026-12-19)**: `lint` OK · `typecheck` OK · `build` OK · `check:bundle` OK
+  (home 129,4 KiB JS + 10,4 KiB CSS, demo 117,7) · `test:e2e` **21/21** · `audit:axe` **10/10**.
+- **Verificación en vivo (`https://nol3.vercel.app`)**: las 10 URLs del sitemap HTTP 200; en las 10
+  páginas 0 errores de consola, 0 peticiones fallidas, 0 imágenes rotas, 0 overflow horizontal,
+  canonical == `og:url`, JSON-LD válido y 1 H1; toggle EN/ES OK; demo Triage FastF1 bajo la CSP nueva
+  OK (40,66 m, JSON, versión); Lighthouse aislado home **91**/100/100/100 (variación normal vs 94 del
+  17-dic), landing 99/100/100/100, demo 85–98 según pasada.
+- **Corregido aquí**: `graphify-out/` seguía trackeado (23 ficheros, 2,4 MB) desde `248e813` pese a
+  `.gitignore`; se sacó del índice con `git rm -r --cached graphify-out` (sigue en disco) y se actualizó
+  `A1-04`.
+- **Pendiente detectado — espejo de la Piscina desincronizado**: los retoques SEO de
+  `public/piscina-ciberseguridad-42/{index.html,caso-estudio/index.html}` (`description`, `robots`,
+  `twitter:image:alt` y enlaces cruzados) se hicieron solo en el portfolio; `piscina-ciberseguridad-42/docs/`
+  mantiene la versión anterior → `scripts/sync_portal.py --check` falla (2 ficheros difieren) y una
+  sincronización normal sobrescribiría esos cambios. Portar ambos HTML al monorepo y commitear allí.
+- **Observaciones menores**: mensajes de `f1c1afc` y `625dc24` con mojibake (`huÃ©rfanos`, `lÃ­neas`;
+  cosmético, no se reescribe historia publicada); el fallback no-JS de `index.html` enlaza
+  `#about/#experience/#evidence/#contact` pero solo define `#hero` y `#projects`.
