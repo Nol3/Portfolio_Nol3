@@ -523,11 +523,30 @@ locales de usuario filtradas (`C:\Users`, `/mnt/c/`, `/home/aleja`).
 - **Corregido aquí**: `graphify-out/` seguía trackeado (23 ficheros, 2,4 MB) desde `248e813` pese a
   `.gitignore`; se sacó del índice con `git rm -r --cached graphify-out` (sigue en disco) y se actualizó
   `A1-04`.
-- **Pendiente detectado — espejo de la Piscina desincronizado**: los retoques SEO de
+- **Resuelto en §15 — espejo de la Piscina desincronizado**: los retoques SEO de
   `public/piscina-ciberseguridad-42/{index.html,caso-estudio/index.html}` (`description`, `robots`,
   `twitter:image:alt` y enlaces cruzados) se hicieron solo en el portfolio; `piscina-ciberseguridad-42/docs/`
-  mantiene la versión anterior → `scripts/sync_portal.py --check` falla (2 ficheros difieren) y una
-  sincronización normal sobrescribiría esos cambios. Portar ambos HTML al monorepo y commitear allí.
+  mantenía la versión anterior → `scripts/sync_portal.py --check` fallaba (2 ficheros diferían). Se
+  portaron ambos HTML al monorepo y el espejo se regeneró (commit monorepo `a54f976`).
 - **Observaciones menores**: mensajes de `f1c1afc` y `625dc24` con mojibake (`huÃ©rfanos`, `lÃ­neas`;
-  cosmético, no se reescribe historia publicada); el fallback no-JS de `index.html` enlaza
-  `#about/#experience/#evidence/#contact` pero solo define `#hero` y `#projects`.
+  cosmético, no se reescribe historia publicada); el fallback no-JS de `index.html` enlazaba
+  `#about/#experience/#evidence/#contact` sin que existieran esas secciones (corregido en §15).
+
+## 15 · Cierre 2026-12-19 (2.ª tanda) — botón Volver al portfolio, espejo y Lighthouse 10/10
+
+- **Botón «← Volver al portfolio»** en la cabecera del subsitio de la Piscina (`docs/index.html` y
+  `docs/caso-estudio/index.html` del monorepo; `.nav-portfolio` en `docs/assets/styles.css`; destino
+  `https://nol3.vercel.app/`). Estilo cian como el botón de GitHub y sin margen en móvil; verificado
+  en vivo a 1280 y 390 px (visible arriba, sin overflow, 0 errores de consola). Se añadió en el
+  **origen** (monorepo) y el espejo se regeneró con `scripts/sync_portal.py`.
+- **Espejo de la Piscina sincronizado**: `docs/index.html` y `docs/caso-estudio/index.html` reciben los
+  metadatos SEO que solo estaban en el portfolio y `sync_portal.py --check` → OK (8 ficheros, SHA-256
+  idéntico). Commits: monorepo `a54f976` (CI y Pages en verde) y portfolio `e89631f` (CI en verde).
+- **Fallback no-JS**: `index.html` deja solo el enlace `#projects` en la nav; fuera `#about`,
+  `#experience`, `#evidence` y `#contact`, que no existían sin JavaScript.
+- **Lighthouse 10 páginas (aislado, 2026-12-19)**: `10/10` dentro de umbral; accesibilidad, buenas
+  prácticas y SEO **100** en todas; rendimiento **95–100** (home 95, landing 98, F1 99, TransPoker 98,
+  PokéForge 98, Escáner 100, Trip 98, demo 98, Piscina 100, caso Piscina 100); LCP ≤ 1,9 s y CLS ≤ 0,043.
+  Informe `docs/informe_lighthouse_2026-12-19.md`; JSON en `RAG_F1/docs/auditoria_2026-12-19/lighthouse/`.
+- **Verificación local**: `lint` OK · `test:e2e` 21/21 · `audit:axe` 10/10 · `check:bundle` OK;
+  monorepo: `build_site_data --check`, `check_site.py` y 4 tests de `sync_portal` OK.
